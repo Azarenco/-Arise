@@ -3003,7 +3003,7 @@ function hatch(s, uid){
   const shiny = !P.ev && Math.random() < 0.05;
   const isNew = !s.pets.some(p=>p.id===P.id && !!p.shiny===shiny);
   const pi = {uid:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), id:P.id, stage:0, food:0, stars:0, shiny};
-  s.pets.push(pi); s.codex = s.codex||{}; s.codex[P.id+(shiny?'*':'')] = 1;
+  s.pets.push(pi); s.codex = s.codex||{}; s.codex[P.id+(shiny?'*':'')] = today();
   if (!s.petAct.length) s.petAct.push(pi.uid);
   return {ok:true, pi, isNew};
 }
@@ -4122,7 +4122,7 @@ function codexPetSheet(id){ const P = PET[id]; const sh = S.codex && S.codex[id+
     <div class="chips" style="justify-content:center; margin:8px 0"><span class="chip" style="color:${RAR_P[P.rar].col}">${RAR_P[P.rar].n}</span><span class="chip">${esc(EGGS[P.egg]?EGGS[P.egg].n:'Huevo de evento')}</span>${sh?'<span class="chip" style="color:var(--gold)">✨ Brillante descubierta</span>':''}</div></div>
     <div class="win"><b>Bonus</b><p class="small" style="margin:4px 0">Cría / Joven / Adulta: ${P.v.join(' / ')}${esc(P.txt)}</p><p class="tiny" style="margin:0">Cada estrella suma un 20 %; la versión brillante, un 10 % más.</p></div>
     <p class="small" style="text-align:center">${own.length?`Tienes ${own.length} ${own.length===1?'ejemplar':'ejemplares'}${best?` · la mejor con ${'⭐'.repeat(best)}`:''}.`:'Ya no tienes ningún ejemplar, pero sigue en tu Codex.'}</p>
-    <p class="tiny" style="text-align:center">Descubierta el ${esc(dLabel(S.codex[id]))}.</p>`; }
+    ${typeof S.codex[id]==='string' ? `<p class="tiny" style="text-align:center">Descubierta el ${esc(dLabel(S.codex[id]))}.</p>` : ''}`; }
 
 // ===================== ARISE v3.5 · CRÓNICAS DEL BESTIARIO =====================
 const BOSS_LORE = {
@@ -4390,7 +4390,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '3.7.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '3.7.1'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ic = (n, cls='') => ICONS[n] ? `<svg class="ic ${cls}" viewBox="0 0 512 512" aria-hidden="true"><path d="${ICONS[n]}"/></svg>` : '';
