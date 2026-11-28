@@ -910,6 +910,24 @@ main{padding:4px 14px 20px}
 #rsheet-stage{display:flex; justify-content:center} #rsheet-stage .rstage{margin:0 0 6px !important; translate:none !important}
 #rsheet-stage{margin-right:0 !important; width:100% !important; max-width:none !important}
 .sheet-x{float:none !important; margin:-6px -4px -38px auto !important; display:grid !important}
+
+.dlr{margin:6px 0} .dlr b{display:block; font-size:12.5px; color:var(--tx)} .dlr span{display:block; font-size:11.5px; color:var(--tx2); font-style:italic}
+button.ptile{cursor:pointer}
+
+.lorebox{margin-top:12px; padding:12px; border:1px solid color-mix(in srgb, var(--gold) 40%, var(--line)); background:linear-gradient(180deg, color-mix(in srgb, var(--gold) 7%, var(--panel)), var(--panel))} .lorebox b{display:block; font-family:var(--f-ep); color:var(--gold); margin-bottom:4px} .lorebox p{margin:0; font-size:13px; font-style:italic; line-height:1.5; color:var(--tx)} .lorebox.unk p{color:var(--tx3)}
+
+/* v3.6 · brillantes bicolores y ficha de mascota */
+.pet.shiny .pet-ic .ic path{fill:var(--shf, url(#fShiny))}
+.pet.plg{width:96px; height:96px}
+.ps-head{display:flex; gap:14px; align-items:center; margin:0 0 10px; padding-right:40px} .ps-art{flex:none} .ps-info h3{margin:0 0 4px; padding-right:0 !important} .ps-info small{display:block; font-size:12px; color:var(--tx2); margin-top:4px}
+.psb{margin-top:10px; padding:10px; border:1px solid var(--line); background:color-mix(in srgb, var(--panel) 80%, transparent)} .psb b{display:block; font-size:14px} .psb small{display:block; font-size:11.5px; color:var(--tx2); margin-top:3px} .psb .spread b{display:inline}
+.psb.vio{border-color:color-mix(in srgb, var(--vio) 45%, var(--line)); background:color-mix(in srgb, var(--vio) 7%, var(--panel))} .psb.vio b{color:#c49bff}
+.psb.grow{border-color:color-mix(in srgb, #3ddc97 40%, var(--line))} .psb.grow b{color:#3ddc97}
+.psb.stars{border-color:color-mix(in srgb, var(--gold) 45%, var(--line)); background:color-mix(in srgb, var(--gold) 6%, var(--panel))} .psb.stars b{color:var(--gold)}
+
+/* brillantes: menos resplandor y más detalle */
+.pet.shiny .pet-aura{opacity:.45}
+.pet.shiny .pet-ic{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.65)) drop-shadow(0 0 4px color-mix(in srgb, var(--c2) 45%, transparent)) !important}
 </style>
 </head>
 <body>
@@ -2542,7 +2560,7 @@ function screenExp(){
       <div class="tiny">${e.team.map(x=>esc(SHADOWS[x][0].split(',')[0])).join(', ')} · éxito ${e.ch} %</div></div></div>
       <div class="hp" style="margin-top:10px"><i style="width:${pr}%; background:linear-gradient(90deg, #4b2fa8, var(--vio))"></i><span class="etimer" data-end="${e.end}">${done?'Han vuelto':fmtLeft(e.end-Date.now())}</span></div>
       ${done?`<button class="btn primary vio wide" style="margin-top:10px" data-act="expcol" data-v="${e.id}">Recoger</button>`: S.bag.retirada>0 ? `<button class="btn sm vio" style="margin-top:10px" data-act="retreat" data-v="${e.id}">Usar Pergamino de Retirada (50 % del botín)</button>`:''}</section>`; }
-  h += `<div class="tier-h"><h3>Destinos</h3><button class="btn sm" data-act="regions">📜 El mundo</button></div><p class="tiny" style="margin:-6px 0 8px">Mientras están fuera, tus sombras no farmean AFK.</p>
+  h += `<div class="tier-h"><h3>Destinos</h3><button class="btn sm" data-act="regions">📜 El mundo</button></div><p class="tiny" style="margin:6px 2px 12px">Mientras están fuera, tus sombras no farmean AFK.</p>
     <div class="field" style="margin:0 0 8px"><label for="expf">Filtrar</label><select id="expr" data-chg="expr" aria-label="Región"><option value="todo" ${EXPR==='todo'?'selected':''}>Todas las regiones</option>${Object.entries(REGIONS).map(([k,R])=>`<option value="${k}" ${EXPR===k?'selected':''}>${R.n}</option>`).join('')}</select><select id="expf" data-chg="expf"><option value="todo" ${EXPF==='todo'?'selected':''}>Todas las expediciones</option>${EXPF_OPTS.map(o=>`<option value="${o}" ${EXPF===o?'selected':''}>${o}</option>`).join('')}</select></div><div class="dgrid">`;
   for (const D of DESTS.filter(D=>(EXPF==='todo' || lootKinds(D).includes(EXPF)) && (EXPR==='todo' || D.reg===EXPR))) { const lock = curRank(S) < D.rank;
     h += `<button class="dcard ${lock?'lock':''}" data-act="expdest" data-v="${D.id}" ${lock?'disabled':''}><span class="expic">${ic(lock?'padlock':D.ic)}</span><b>${esc(D.n)}</b>${D.reg?`<span class="dreg" style="color:${REGIONS[D.reg].c}">${esc(REGIONS[D.reg].n)}</span>`:''}<small>${D.v3?`${fmtH(durHours(D,0))}–${fmtH(durHours(D,4))}`:D.h+' h'} · ${esc(D.d)}</small>${EXP_EGGS[D.id]?`<span class="degg">${(EXP_EGGS[D.id]===EGG_ORDER?['evento']:EXP_EGGS[D.id]).map(g=>eggSVG(g,0,'mini')).join('')}<small>${EXP_EGGS[D.id]===EGG_ORDER?'Cualquier huevo':EXP_EGGS[D.id].map(g=>EGGS[g].n.replace(/Huevo (del |de |)/,'')).join(' · ')}</small></span>`:''}${lock?'':'<span class="dgo">›</span>'}${lock?`<small class="dlock">Rango ${RANKS[D.rank]}</small>`:''}</button>`; }
@@ -3109,7 +3127,7 @@ function codexSheet(){
   const groups = [...EGG_ORDER.map(g=>[g, EGGS[g].n]), ['evento','Eventos']];
   return `<h3>Codex del Santuario</h3><p class="small muted">${Object.keys(S.codex||{}).filter(k=>!k.endsWith('*')).length} de ${PETS.length} especies · ${Object.keys(S.codex||{}).filter(k=>k.endsWith('*')).length} shiny.</p>` +
     groups.map(([g,n])=>`<div class="tier-h"><h3>${esc(n)}</h3></div><div class="pgrid">${PETS.filter(p=>p.egg===g).map(p=>{ const has = S.codex && S.codex[p.id]; const sh = S.codex && S.codex[p.id+'*'];
-      return `<div class="ptile ${has?'':'unk'}" style="--rc:${RAR_P[p.rar].col}">${has?petArt({id:p.id, stage:2, shiny:!!sh},'md'):`<span class="pet-sil">${ic(p.ic)}</span>`}<small>${has?esc(p.n):'???'}</small><span class="tiny" style="color:${RAR_P[p.rar].col}">${RAR_P[p.rar].n}${sh?' · ✨':''}</span></div>`; }).join('')}</div>`).join('');
+      return `<${has?'button data-act="codexpet" data-v="'+p.id+'"':'div'} class="ptile ${has?'':'unk'}" style="--rc:${RAR_P[p.rar].col}">${has?petArt({id:p.id, stage:2, shiny:!!sh},'md'):`<span class="pet-sil">${ic(p.ic)}</span>`}<small>${has?esc(p.n):'???'}</small><span class="tiny" style="color:${RAR_P[p.rar].col}">${RAR_P[p.rar].n}${sh?' · ✨':''}</span></${has?'button':'div'}>`; }).join('')}</div>`).join('');
 }
 function hatchCine(r){ const P = PET[r.pi.id];
   return `<div class="hatch">${petArt(r.pi,'xl')}</div><div class="big-num" style="font-size:30px; color:${RAR_P[P.rar].col}">${r.pi.shiny?'✨ ¡Shiny! ✨':'¡Ha nacido!'}</div><h2 style="margin:4px 0">${esc(P.n)}</h2>
@@ -4060,7 +4078,7 @@ if (typeof armItemSheet === 'function') { const _a = armItemSheet; armItemSheet 
 const DEST_LORE = {
   bosque:'Los árboles más viejos de Sylvaren murmuran el nombre de quien pasa bajo ellos. Nadie sabe si avisan o amenazan.',
   senda:'Prados plateados donde la luna menguante deja caer su luz como rocío. Las Bayas Lunares crecen solo donde ella mira.',
-  estrellas:'En este claro cayeron tres estrellas la noche de la primera Puerta. Su luz aún late bajo la hierba.',
+  estrellas:'En este claro cayeron tres estrellas la noche de la primera Grieta. Su luz aún late bajo la hierba.',
   mina:'Las minas de Orrvek se excavaron buscando oro y encontraron maná. Los mineros que bajaron más hondo no subieron.',
   puesto:"El último puesto de guardia antes del mar de dunas. Los vigías de Khar'adun aún encienden su fuego cada noche, aunque nadie lo vea.",
   mercsub:'Un laberinto de túneles bajo la arena donde se vende todo. El único precio que no se negocia es el de salir.',
@@ -4084,7 +4102,7 @@ if (typeof expSheet === 'function') { const _e = expSheet; expSheet = function()
   return h.replace('</h3>', `</h3><p class="dlore">${D.reg?`<b style="color:${REGIONS[D.reg].c}">${esc(REGIONS[D.reg].n)}</b> · `:''}${esc(D.lore)}</p>`); }; }
 if (typeof regionsSheet === 'function') { regionsSheet = function(){ return `<h3>📜 El mundo de ARISE</h3><p class="small muted">Las seis regiones donde tus sombras se adentran.</p>
   ${Object.entries(REGIONS).map(([k,R])=>`<div class="regl" style="--rc:${R.c}"><div class="spread"><b>${ic(R.ic)} ${esc(R.n)}</b><span class="tiny">${esc(R.clima)}</span></div><p class="small" style="margin:6px 0">${esc(R.lore)}</p>
-    ${DESTS.filter(D=>D.reg===k).map(D=>`<p class="tiny" style="margin:4px 0"><b style="color:var(--tx)">${esc(D.n)}</b>: ${esc(D.lore||'')}</p>`).join('')}</div>`).join('')}`; }; }
+    ${DESTS.filter(D=>D.reg===k).map(D=>`<div class="dlr"><b>${esc(D.n)}</b><span>${esc(D.lore||'')}</span></div>`).join('')}</div>`).join('')}`; }; }
 
 // Colores de los objetos del Catálogo y de la Bolsa (la Oferta del día y el Mercader mantienen los suyos)
 const SHOP_C = {freeze:'#7fd0ff', refugio:'#7fd0ff', portal:'#7fd0ff', vendas:'#ff7a9a', dxp:'#f4c652', doro:'#f4c652', pess:'#c49bff', ess5:'#a98bff', cofre:'#ffb35c',
@@ -4096,8 +4114,283 @@ function tintShop(){ document.querySelectorAll('.win:not(.deal):not(.merch) .sho
 // Las runas de evento muestran su evento en vez de repetir «Evento»
 for (const R of RUNES) if (R.r==='evento' && R.ev && EVENTS[R.ev]) R.st = EVENTS[R.ev].n;
 
+// «Puerta» → «Grieta» en la historia de las regiones
+for (const k in REGIONS) REGIONS[k].lore = REGIONS[k].lore.replace(/Antes de las Puertas/g,'Antes de las Grietas').replace(/la primera Puerta/g,'la primera Grieta');
+// Ficha de una especie desde el Codex
+function codexPetSheet(id){ const P = PET[id]; const sh = S.codex && S.codex[id+'*']; const own = (S.pets||[]).filter(p=>p.id===id); const best = own.reduce((a,p)=>Math.max(a,p.stars||0),0);
+  return `<div style="text-align:center"><div class="petsheet-art">${petArt({id, stage:2, shiny:!!sh},'xl')}</div><h3>${esc(P.n)}</h3>
+    <div class="chips" style="justify-content:center; margin:8px 0"><span class="chip" style="color:${RAR_P[P.rar].col}">${RAR_P[P.rar].n}</span><span class="chip">${esc(EGGS[P.egg]?EGGS[P.egg].n:'Huevo de evento')}</span>${sh?'<span class="chip" style="color:var(--gold)">✨ Brillante descubierta</span>':''}</div></div>
+    <div class="win"><b>Bonus</b><p class="small" style="margin:4px 0">Cría / Joven / Adulta: ${P.v.join(' / ')}${esc(P.txt)}</p><p class="tiny" style="margin:0">Cada estrella suma un 20 %; la versión brillante, un 10 % más.</p></div>
+    <p class="small" style="text-align:center">${own.length?`Tienes ${own.length} ${own.length===1?'ejemplar':'ejemplares'}${best?` · la mejor con ${'⭐'.repeat(best)}`:''}.`:'Ya no tienes ningún ejemplar, pero sigue en tu Codex.'}</p>
+    <p class="tiny" style="text-align:center">Descubierta el ${esc(dLabel(S.codex[id]))}.</p>`; }
+
+// ===================== ARISE v3.5 · CRÓNICAS DEL BESTIARIO =====================
+const BOSS_LORE = {
+  // ---- Rango E ----
+  lobo:"Bajó de los pasos de Vel'Ghar el invierno en que se congeló la fortaleza. Desde entonces no ha dejado de tener hambre, y dicen que aúlla con la voz de los refugiados a los que nadie abrió.",
+  goblin:"Se proclamó chamán tras encontrar un bastón en la ciénaga de Ul'Morth. Nadie le ha explicado que era un remo. Aun así, sus maldiciones funcionan, y eso es lo que más le preocupa a todo el mundo.",
+  // ---- Rango D ----
+  arana:"Teje sus redes en el borde de las Grietas, donde la realidad se deshilacha. Cada hilo atrapa algo distinto: insectos, cazadores… y a veces un recuerdo que no era de nadie.",
+  hueco:"Juró defender la Torre Caída hasta su último aliento. Se le acabó el aliento hace siglos, pero el juramento no, así que sigue en pie, vacío por dentro, haciendo guardia ante una puerta que ya no existe.",
+  orco:"Perdió el colmillo en un duelo contra el último herrero libre de Brak'ar. Desde entonces lleva el diente del herrero colgado al cuello, y cada vez que lo toca se vuelve más fuerte… y más rencoroso.",
+  harpia:"Anida en los acantilados de Mah'er, donde el viento grita más que ella. Los pescadores aseguran que imita la voz de sus hijos para atraerlos al borde.",
+  banshee:"Fue una plañidera de los Reyes de Arvel que lloró tanto en sus funerales que se quedó para siempre en el pantano. Ahora llora por adelantado a los que todavía no han muerto.",
+  troll:"Lleva tanto tiempo en las cavernas de Orrvek que tiene musgo en lugar de pelo y estalactitas en las uñas. Si lo despiertas, lo primero que hace es comerse la cueva. Lo segundo, a ti.",
+  // ---- Rango C ----
+  minotauro:"El Laberinto Rojo se construyó para encerrarlo, pero el arquitecto murió antes de dibujar la salida. Ahora ni el propio minotauro sabe salir, y eso lo ha vuelto muy, muy irritable.",
+  bruja:"Guardó su alma repartida entre mil espejos para que nadie pudiera robársela. Funcionó: ni siquiera ella sabe ya en cuál está la de verdad, y cada reflejo cree ser la auténtica.",
+  gargola:"Coronaba la catedral de Naer'ys cuando la ciudad se hundió. Pasó tres siglos bajo el agua mirando hacia arriba, y la primera vez que volvió a ver el cielo decidió que no le gustaba.",
+  elfo:"Último arquero de la Arboleda Umbría de Sylvaren. Juró que no fallaría un solo disparo hasta vengar a su pueblo, y lleva tantos años sin fallar que ha olvidado contra quién era la venganza.",
+  serpiente:"Nada bajo las dunas de Khar'adun como otros animales nadan en el agua. Los mercaderes del Bazar la llaman la Recaudadora: cada caravana que cruza su desierto le paga con un camello.",
+  espectro:"Murió en la Biblioteca Prohibida intentando terminar un libro que no tenía final. Sigue ordenando estanterías y castiga con furia a quien dobla una página.",
+  rosa:"Caballero de Vel'Ghar, prometido a una princesa que murió de frío. Lleva su rosa en el pecho desde entonces: está marchita, pero cada vez que lucha vuelve a florecer un instante.",
+  ogro:"Se comió una caravana entera, después el mercado al que iba la caravana y después al mercader que vino a quejarse. En las colinas de Khar'adun dicen que ya no ataca por maldad: es que siempre tiene un poco de hambre.",
+  // ---- Rango B ----
+  golem:"Lo forjaron los herreros de Brak'ar con la obsidiana del primer volcán. Le dieron una sola orden, «protege la fragua», y la fragua lleva siglos abandonada, pero él no ha recibido ninguna otra.",
+  kraken:"Duerme bajo Naer'ys desde antes de que la ciudad se hundiera; algunos dicen que fue él quien la hundió al darse la vuelta en sueños. Cuando sube a respirar, en Mah'er suben las mareas.",
+  grifo:"Reinaba sobre las cumbres heladas de Vel'Ghar antes de que existiera el reino. Nunca ha aceptado a otro rey y, por si acaso, ataca a cualquiera que lleve corona.",
+  conde:"Llegó a Ul'Morth buscando una ciénaga donde nunca saliera el sol, y la encontró. Organiza bailes cada luna nueva; los invitados llegan por su propio pie, pero ninguno se va.",
+  secta:"Su secta se arrancó los ojos para no ver el Eclipse, y desde entonces dicen verlo todo. Él fue el primero en hacerlo, y asegura que lo que vio entonces fue la Sombra Primera devolviéndole la mirada.",
+  quimera:"Nació en la Grieta Primordial cuando tres bestias cruzaron a la vez. Sus cabezas no se ponen de acuerdo en nada excepto en una cosa: tienes que morir.",
+  hielo:"Reunió a todos los trolls de las grutas de Ithra bajo un mismo estandarte. Es el único troll que ha aprendido a contar, y lo usa para contar cazadores derrotados.",
+  asesino:"Nadie conoce su cara porque nadie que la haya visto ha vivido para describirla. En el Bazar Subterráneo su nombre no se pronuncia: se escribe en un papel y se quema.",
+  tormenta:"Hija de un sacerdote de Naer'ys, quiso detener la marea que hundió su ciudad y se convirtió en la tormenta. Todavía grita su nombre cada vez que cae un rayo sobre Mah'er.",
+  gigante:"Duerme en las Fauces de Brak'ar y despierta cada siete días con las erupciones. Los herreros aprovechaban su calor para forjar; ahora es él quien forja, y lo que forja son cenizas.",
+  // ---- Rango A ----
+  lich:"Fue el más sabio de los Reyes de Arvel y el único que se negó a morir. Guarda su vida en una filacteria escondida en la Biblioteca Prohibida, entre los libros que el mundo quiso olvidar.",
+  wyrm:"Hijo menor de Vharokk. Mientras su padre duerme, él vuela sobre Brak'ar escupiendo ceniza, impaciente por heredar una montaña de oro que su padre no piensa soltar.",
+  behemot:"Las fraguas de Kurzhal lo construyeron para la última guerra, que nunca llegó a librarse. Lleva siglos esperando la orden de avanzar, y cualquier cazador le parece un buen motivo.",
+  hidra:"Vive en el delta pantanoso entre Ul'Morth y Mah'er. Cada cabeza recuerda a un cazador distinto que intentó cortarla, y todas juntas cuentan la historia de su derrota.",
+  velo:"Gobernó Khar'adun desde detrás de un velo rojo que nadie levantó jamás. La noche en que la arena se tragó su reino, ella fue la única que no se sorprendió.",
+  arena:"Cuando las dunas de Khar'adun se tragaron las ciudades, la arena se las quedó y con ellas se dio forma. Dentro de él aún se oyen las campanas y las plazas del reino perdido.",
+  arcangel:"Bajó del cielo para cerrar la primera Grieta y no pudo. La vergüenza le quemó las alas, y ahora guarda la entrada de la Grieta Primordial para que nadie vea su fracaso.",
+  demonio:"Ofreció a los herreros de Brak'ar el secreto del acero eterno a cambio de una fragua. Le dieron la más grande, y desde ella ha forjado cadenas para todo el que hizo el trato.",
+  fenix:"Ardió tantas veces que olvidó cómo era su fuego original. Ahora renace en llamas negras que no dan calor, y cada vez que muere se lleva un poco de luz del mundo consigo.",
+  sabio:"Vivía en la Torre Blanca de Saltyr, el faro de Mah'er, estudiando las estrellas. Descubrió por qué se abren las Grietas, y la verdad fue tan terrible que decidió que nadie más debía saberla.",
+  cristal:"Gobierna las grutas de Ithra desde un trono de cuarzo. Su cuerpo canta con el viento como los cristales que lo rodean, y su canción es la que congeló Vel'Ghar.",
+  bestias:"Se crió entre lobos en los bosques de Sylvaren y aprendió a hablar con todas las bestias. Cuando llegaron las Grietas, las bestias le eligieron rey para que hablara por ellas.",
+  // ---- Rango S ----
+  monarca:"Nadie sabe de dónde viene ni qué quiere. Solo se sabe que, cuando llega, la noche no termina, y que los Reyes de Arvel se arrodillan a su paso.",
+  primigenio:"Antes que Vharokk, antes que los volcanes, antes que el mundo, ya estaba él en el fondo del abismo. Vharokk es solo uno de sus hijos, y no el más fuerte.",
+  mares:"Reina sobre todo lo que se ahogó: barcos, ciudades, la propia Naer'ys. Los barcos del Puerto Fantasma vuelven cargados con sus ofrendas… o con sus avisos.",
+  eclipse:"Se alzó con su ciudadela el día en que la luna devoró el sol. Desde entonces, sobre Ul'Morth nunca vuelve a ser del todo de día.",
+  estrellas:"Las estrellas que caen en Sylvaren no se pierden: huyen de él. Se alimenta de luz, y cada noche hay un poco menos de cielo.",
+  laberinto:"Construyó el Laberinto Rojo y luego otros mil, cada uno dentro del anterior. Se dice que el mundo entero es solo una de sus pruebas y que nadie la ha superado todavía.",
+  milbrazos:"Lo forjaron todos los herreros de Brak'ar juntos, uno por cada brazo. Cuando se despertó, el primer brazo que movió fue el que apagó las fraguas para siempre.",
+  arbol:"Fue el corazón de Sylvaren, el árbol del que nacieron todos los demás. Una Grieta se abrió entre sus raíces y desde entonces respira veneno en lugar de vida.",
+  espectral:"El último rey de Naer'ys sigue reinando en su ciudad bajo el agua. Celebra audiencias con súbditos que son solo algas y espera a que alguien le traiga la noticia de que puede descansar.",
+  arconte:"Fue enviado a juzgar al mundo cuando se abrió la primera Grieta. Lleva siglos deliberando y, por la forma en que te mira, ya ha tomado una decisión.",
+  leviatan:"Las profecías de Mah'er dicen que cuando despierte, el mar se tragará la costa entera. Los acantilados tiemblan cada vez que se da la vuelta en sueños.",
+  ceniza:"Gobierna lo que queda de Brak'ar: humo, ceniza y el recuerdo de las fraguas. Su corona es de hierro fundido y aún no se ha enfriado.",
+  herrero:"El primer herrero del mundo, el que enseñó a los de Brak'ar a trabajar el metal. Lo olvidaron cuando dejó de serles útil, y él nunca ha olvidado que lo olvidaron.",
+  sombra1:"Antes de que hubiera cazadores, antes de que hubiera Grietas, estaba ella. Todas las sombras que extraes llevan dentro un eco suyo… y todas, tarde o temprano, vuelven a ella.",
+  // ---- Eventos ----
+  ev_cny:"Cada Año Nuevo Lunar baja de las nubes para comprobar si los cazadores siguen honrando las viejas tradiciones. Respeta a quien estudia su lengua y castiga a quien la olvida.",
+  ev_inv:"El rey de Vel'Ghar que cerró las puertas a los refugiados. El hielo lo convirtió en lo que temía, y cada solsticio de invierno sale de su fortaleza a buscar un perdón que nunca encuentra.",
+  ev_sol:"Sacerdote del sol en los templos de Khar'adun. En el solsticio de verano, su fe arde tanto que la arena se vuelve cristal a su paso.",
+  ev_animas:"Guarda la frontera entre los vivos y los muertos en Ul'Morth. La Noche de las Ánimas, la frontera se abre y él sale a contar quién falta.",
+  ev_aniv:"Apareció el mismo día en que despertaste como cazador. Dice ser tu primer recuerdo del Sistema y vuelve cada año para comprobar en qué te has convertido.",
+  ev_foc:"Un ninot de cartón piedra al que alguien olvidó plantar en la Cremà. Lleva tres siglos esperando su hoguera, y como no llega, ha decidido traer la mascletà él mismo.",
+  ev_fenix:"El hermano luminoso del Fénix Negro. Renace cada primavera en el Claro de las Estrellas Caídas, y su fuego cura todo lo que el otro quema.",
+  ev_estrellas:"Anuncia la llegada del Devorador de Estrellas. Cada lluvia de estrellas es su manera de avisar al mundo… o de pedir ayuda.",
+  ev_cosecha:"La bruja que cuida los Prados de la Luna Menguante. En la luna de la cosecha exige su parte, y quien no la paga encuentra sus campos plateados por la mañana.",
+  ev_mercado:"Dueño del Bazar Subterráneo de Khar'adun, aunque nadie le vendió el bazar. Dice que todo tiene precio; en su caso, el precio suele ser el tuyo."
+};
+const bossSeen = id => !!((S.kills||{})[id] || Object.values(S.weeks||{}).some(w=>(w.bosses||[]).some(b=>b.id===id)));
+if (typeof bossInfoSheet === 'function') { const _bi = bossInfoSheet; bossInfoSheet = function(id, back){ const h = _bi(id, back); const L = BOSS_LORE[id]; if (!L) return h;
+  const box = bossSeen(id) ? `<div class="lorebox"><b>📜 Crónica</b><p>${esc(L)}</p></div>` : `<div class="lorebox unk"><b>📜 Crónica</b><p>Encuentra a este jefe en una Grieta para desvelar su historia.</p></div>`;
+  return h + box; }; }
+
+// ===================== ARISE v3.6 · LEYENDAS DEL CODEX, BRILLANTES BICOLORES Y FICHA ORDENADA =====================
+const PET_LORE = {
+  colibri:'Nace con el primer rayo de sol sobre los Prados de la Luna Menguante. Dicen que bebe luz en lugar de néctar, y que por eso madruga más que nadie.',
+  kitsune:'Los zorros del alba guardaban los caminos de Sylvaren antes de las Grietas. Cada mañana cuentan las monedas del bosque, y siempre les sale una de más.',
+  grulla:'Una vieja leyenda de Sylvaren dice que quien vea mil grullas al amanecer tendrá un deseo cumplido. Nadie ha llegado a contar más de una: siempre es la misma.',
+  lobezno:"Cachorro de la manada que bajó de Vel'Ghar con el gran invierno. Corre tanto que sus huellas se congelan antes de que levante la pata.",
+  grifo:"Una cría de los grifos de las cumbres. Todavía no se atreve a atacar coronas, pero ya mira mal a cualquiera que lleve sombrero.",
+  pegaso:'Cuentan que nació de una nube que se negó a llover. Lleva el viento consigo, y las expediciones que lo acompañan llegan antes de lo previsto.',
+  tortuga:'Lleva tantos siglos dormitando en Sylvaren que le ha crecido un pequeño bosque en el caparazón. Algunas setas de su lomo son más viejas que los Reyes de Arvel.',
+  jabali:'Hoza bajo las raíces doradas de Sylvaren buscando trufas, y lo que encuentra son monedas olvidadas. Es imposible saber si tiene suerte o si sabe algo que tú no sabes.',
+  ent:'Brote del mismo árbol que fue el corazón de Sylvaren, antes de que la Grieta lo corrompiera. Es pequeño, pero cada día crece un poco más recto.',
+  polilla:'Vuela solo cuando hay luna, atraída por la luz que dejan las estrellas caídas. En Ul\'Morth se dice que guía a los perdidos de vuelta a casa.',
+  gato:"Los gatos de Ul'Morth ven en la oscuridad cosas que los demás no ven. Este te sigue a todas partes, y a veces se queda mirando un rincón vacío con mucha atención.",
+  lince:'Nació el día del Eclipse y tiene un ojo de sol y otro de luna. Mientras duermes, vigila tus sombras para que nadie se las lleve.',
+  golem:"Un aprendiz de herrero de Orrvek lo hizo con las sobras de un gólem de verdad. Cabe en un bolsillo, pero está convencido de que es enorme.",
+  dragoforja:'Nació dentro de una fragua apagada de Brak\'ar y la encendió con su primer estornudo. Los herreros que quedan lo adoran: ahorra muchísimo carbón.',
+  lagarto:"Las salamandras de Brak'ar nadan en la lava como los peces en el agua. Esta salió del volcán siguiendo el olor del hierro forjado y decidió quedarse contigo.",
+  ibice:'Sube por las paredes de las Minas de Orrvek como si fueran suelo llano. Los mineros lo seguían para encontrar las vetas más ricas… y los atajos de salida.',
+  armadillo:"Rueda por las dunas de Khar'adun como una piedra viva. Su caparazón ha resistido tormentas de arena, mordiscos de serpiente y la mirada de la Emperatriz del Velo.",
+  mamut:"El último de una manada que vagaba por la tundra de Vel'Ghar antes del hielo eterno. Es pequeño para ser mamut y enorme para todo lo demás.",
+  calamar:'Vive en los charcos de tinta que gotean de la Biblioteca Prohibida. Ha leído tantos libros prohibidos que ahora escribe solo con los tentáculos.',
+  tanuki:'Se coló en la Torre Blanca de Saltyr disfrazado de pergamino y aprendió todo lo que pudo antes de que lo descubrieran. Todavía se disfraza para estudiar.',
+  dragonjade:'Un dragón de los antiguos templos de Mah\'er, tallado en jade y despertado por una oración. Respeta el saber por encima de todo, y se enfada con quien deja un libro a medias.',
+  erizo:'Recorre los campos después de la cosecha recogiendo lo que nadie quiere. Con lo que guarda en sus púas podría alimentar a un pueblo entero.',
+  topo:"Cavó un túnel desde las Minas de Orrvek hasta el Bazar Subterráneo sin querer. Ahora conoce todos los atajos, y todos los cofres escondidos por el camino.",
+  ciervo:'Aparece en los Prados de la Luna Menguante cuando termina la cosecha. Quien lo ve sabe que el trabajo del año ha merecido la pena.',
+  nutria:"Juega entre las ruinas de Naer'ys como si la ciudad fuera suya. Bucea hasta el templo hundido y vuelve con conchas, monedas y, a veces, una campana.",
+  koi:"Nadaba en los estanques sagrados de Naer'ys antes de que la ciudad se hundiera. Es el único ser que conoce el ritual de marea completo, y no piensa contarlo.",
+  kraken:"Hija de algo muy grande que duerme bajo Mah'er. Todavía cabe en una bañera, pero ya tira de los barcos con sus tentáculos para ver qué traen.",
+  hada:"Nació dentro de un cristal de Ithra que cantó demasiado alto. Habla en notas musicales, y cuando se enfada, los cristales de alrededor se agrietan.",
+  luciernaga:'Su luz se descompone en todos los colores, como un prisma vivo. En Vel\'Ghar las llaman «estrellas de bolsillo», y una sola basta para iluminar una gruta.',
+  unicornio:'Los unicornios de Ithra caminan sobre el hielo sin hacer ruido. Su cuerno refleja la luz de quien lo mira y, dicen, también lo que de verdad es.',
+  liebre:'Corre tan deprisa por las llanuras de Brak\'ar que deja un trueno detrás. Nadie la ha atrapado nunca: lo último que se ve de ella siempre es el destello.',
+  halcon:'Vuela dentro de las tormentas de Mah\'er en lugar de esquivarlas. Los pescadores lo siguen con la mirada: donde baja él, el mar se calma.',
+  raiju:'La bestia del rayo de las viejas leyendas. Duerme acurrucada en el ombligo de los cazadores durante las tormentas, y despierta con chispas en el pelaje.',
+  fortuna:'Baja con el Dragón del Año Nuevo Lunar para repartir sobres rojos. Siempre se queda alguno para él, pero es tan simpático que nadie se lo reprocha.',
+  polvora:'Nació en una mascletà de Brak\'ar a las dos de la tarde en punto. Huele a pólvora, nunca está quieta y cree que todo es mejor con un poco más de ruido.',
+  polluelo:'Un pequeño fénix del alba, nacido de la llama que cura. Donde se posa, el hielo se derrite y las sombras congeladas vuelven a moverse.',
+  leonsolar:"Cachorro de los leones del sol que guardaban los templos de Khar'adun. Ruge al mediodía, y la arena tiembla con un poco de respeto.",
+  estrella:'Un fragmento de estrella que se escapó del Devorador y cayó en tus manos. Brilla más cuanto más lejos está de casa, y casa es el cielo.',
+  espantapajaros:'Un espantapájaros de la Bruja de la Luna Roja que se cansó de asustar cuervos. Ahora cuida de tus Bayas Lunares, y a los cuervos les sigue cayendo fatal.',
+  murcielago:"Revolotea por la Cripta de los Reyes de Arvel desde hace siglos. Conoce cada pasadizo y cada tumba, y guía a tus sombras por la noche más oscura.",
+  caballerito:'Una sombra que se negó a ser solo una sombra. Lleva una armadura demasiado grande y una espada de madera, y está convencido de que algún día será el primero de tu ejército.',
+  urraca:'La mascota del Rey de los Ladrones, que un día decidió robarle a él. Te consigue gangas en todas las tiendas y no aceptará que le preguntes cómo.',
+  reno:"Tira del trineo del Rey del Invierno Eterno, pero lo abandonó para seguirte. Desde entonces, el invierno es un poco menos cruel con los cazadores."
+};
+// Cada brillante con sus dos colores, distintos para cada especie
+const SHINY_PAL = {colibri:['#ffd166','#ff5fa2'], kitsune:['#ff9f1c','#fff6e0'], grulla:['#ffffff','#ff4d6d'], lobezno:['#bde0fe','#4361ee'], grifo:['#f4a261','#fff3b0'], pegaso:['#caf0f8','#c77dff'],
+  tortuga:['#80ed99','#38a3a5'], jabali:['#ffd700','#b5651d'], ent:['#06d6a0','#ffd6e0'], polilla:['#e0aaff','#48cae4'], gato:['#7b2cbf','#f72585'], lince:['#ff6d00','#3c096c'],
+  golem:['#ced4da','#ff7b00'], dragoforja:['#ff4800','#ffd60a'], lagarto:['#ff006e','#ffbe0b'], ibice:['#e9d8a6','#52b788'], armadillo:['#d4a373','#8ecae6'], mamut:['#a8dadc','#e63946'],
+  calamar:['#7209b7','#4cc9f0'], tanuki:['#c08552','#90e0ef'], dragonjade:['#2dc653','#e0e1dd'], erizo:['#ffb703','#8338ec'], topo:['#9c6644','#ffd60a'], ciervo:['#d00000','#ffba08'],
+  nutria:['#00b4d8','#f8f9fa'], koi:['#ff7b00','#ffffff'], kraken:['#5a189a','#2ec4b6'], hada:['#ffafcc','#a2d2ff'], luciernaga:['#caffbf','#ff70a6'], unicornio:['#fdffb6','#bdb2ff'],
+  liebre:['#fff3b0','#4895ef'], halcon:['#adb5bd','#ffd000'], raiju:['#9d4edd','#ffea00'], fortuna:['#e63946','#ffd700'], polvora:['#ff5400','#457b9d'], polluelo:['#ff9e00','#ff006e'],
+  leonsolar:['#ffbd00','#ff5400'], estrella:['#ffffff','#4361ee'], espantapajaros:['#e9c46a','#2a9d8f'], murcielago:['#e5383b','#9d4edd'], caballerito:['#6c757d','#4cc9f0'], urraca:['#00f5d4','#3a0ca3'], reno:['#f1faee','#d90429']};
+(function shinyDefs(){ if (typeof document === 'undefined') return; const ns = 'http://www.w3.org/2000/svg'; const svg = document.createElementNS(ns,'svg'); svg.setAttribute('width','0'); svg.setAttribute('height','0'); svg.style.position = 'absolute'; svg.setAttribute('aria-hidden','true');
+  const defs = document.createElementNS(ns,'defs'); for (const [id,[a,b]] of Object.entries(SHINY_PAL)) { const g = document.createElementNS(ns,'linearGradient'); g.setAttribute('id','sh-'+id); g.setAttribute('x1','0'); g.setAttribute('y1','0'); g.setAttribute('x2','1'); g.setAttribute('y2','1');
+    for (const [o,c] of [['0.15',a],['0.85',b]]) { const s = document.createElementNS(ns,'stop'); s.setAttribute('offset',o); s.setAttribute('stop-color',c); g.appendChild(s); } defs.appendChild(g); }
+  svg.appendChild(defs); (document.body || document.documentElement).appendChild(svg); })();
+{ const _pa = petArt; petArt = function(pi, cls){ const h = _pa(pi, cls); if (!pi.shiny || !SHINY_PAL[pi.id]) return h; const [a,b] = SHINY_PAL[pi.id];
+    return h.replace(/style="--c1:[^;]*; --c2:[^"]*"/, `style="--c1:${a}; --c2:${b}; --shf:url(#sh-${pi.id})"`); }; }
+
+// Ficha de mascota ordenada, como la de las piezas
+petSheet = function(uid){
+  const pi = S.pets.find(p=>p.uid===uid); const P = PET[pi.id]; const on = S.petAct.includes(uid);
+  const cps = copiesOf(S, pi).length; const ev = P.ev; const evc = ev ? Math.floor((S.esq[ev]||0)/5) + (S.ofr[ev]||0) : 0;
+  const cost = STAR_COST[pi.stars||0]; const hasNormal = pi.shiny && S.pets.some(p=>p.id===pi.id && !p.shiny && p.uid!==uid);
+  const pct = pi.stage<2 ? Math.min(100, pi.food/PET_FOOD[pi.stage]*100) : 100; const st = pi.stars||0;
+  return `<div class="ps-head"><div class="ps-art">${petArt(pi,'plg')}</div><div class="ps-info"><h3>${esc(P.n)}</h3>
+      <div class="chips"><span class="chip" style="color:${RAR_P[P.rar].col}">${RAR_P[P.rar].n}</span><span class="chip">${PET_STAGE[pi.stage]}</span>${pi.shiny?'<span class="chip" style="color:var(--gold)">✨ Brillante</span>':''}</div>
+      <small>${esc(EGGS[P.egg] ? EGGS[P.egg].n : 'Huevo de evento')}${on?' · <b style="color:var(--gold)">En el Altar</b>':''}</small></div></div>
+    <div class="psb vio"><b>✦ Bonus: +${fmtV(petVal(S,pi))}${esc(P.txt)}</b><small>Cría / Joven / Adulta: ${P.v.join(' / ')}${P.txt.trim().startsWith('%')?'\u00a0%':''} · cada estrella +20 %${pi.shiny?' · brillante +10 %':''}${ev?` · doble durante ${esc(EVENTS[ev].n)}`:''}</small></div>
+    ${pi.stage<2 ? `<div class="psb grow"><div class="spread"><b>🌱 Crecimiento</b><span class="tiny">${pi.food}/${PET_FOOD[pi.stage]} Bayas para ${PET_STAGE[pi.stage+1]}</span></div><span class="ach-bar" style="--gold:#3ddc97"><i style="width:${pct}%"></i></span>
+      <div class="row" style="gap:8px; margin-top:8px"><button class="btn sm" data-act="feed" data-v="${uid}" ${S.bayas?'':'disabled'}>Dar 1 Baya</button><button class="btn sm" data-act="feedall" data-v="${uid}" ${S.bayas?'':'disabled'}>Dar las que necesite</button></div></div>` : ''}
+    <div class="psb stars"><div class="spread"><b>⭐ Estrellas ${'★'.repeat(st)}${'☆'.repeat(3-st)}</b><span class="tiny">${st<3?`${Math.min(cps+evc,cost)}/${cost} ${cost===1?'copia':'copias'} para la ${st+1}.ª`:'Máximo alcanzado'}</span></div>
+      <small>Copias: ${cps}${ev?` · Esquirlas: ${S.esq[ev]||0} (5 = 1 copia) · Ofrendas: ${S.ofr[ev]||0}`:''}</small>
+      ${st<3 || hasNormal ? `<div class="row" style="gap:8px; margin-top:8px">${st<3?`<button class="btn sm gold" data-act="fuse" data-v="${uid}" ${cps+evc>=cost?'':'disabled'}>Fusionar</button>`:''}${hasNormal?`<button class="btn sm gold" data-act="shinyfuse" data-v="${uid}">Fusión brillante</button>`:''}</div>` : ''}</div>
+    <div class="row" style="gap:8px; margin-top:12px; justify-content:space-between"><button class="btn ${on?'':'primary vio'}" data-act="petact" data-v="${uid}">${on?'Quitar del Altar':'Poner en el Altar'}</button>${on?'':`<button class="btn sm red" data-act="petrel" data-v="${uid}">Liberar · +${BAYAS_REL[P.rar]} Bayas</button>`}</div>
+    ${PET_LORE[pi.id] ? `<div class="lorebox"><b>📜 Leyenda</b><p>${esc(PET_LORE[pi.id])}</p></div>` : ''}` + wallet(['bayas']);
+};
+// El Codex también cuenta la leyenda
+{ const _cx = codexPetSheet; codexPetSheet = function(id){ return _cx(id) + (PET_LORE[id] ? `<div class="lorebox"><b>📜 Leyenda</b><p>${esc(PET_LORE[id])}</p></div>` : ''); }; }
+
+// ===================== ARISE v3.7 · HISTORIAS DE LA ARMERÍA =====================
+const SET_LORE = {
+  hierro:"Forjado en las últimas fraguas libres de Brak'ar, con hierro que aún guarda el calor del volcán. Lo llevaban los reclutas que juraban defender las forjas… antes de que despertara Vharokk.",
+  titan:"Las Fraguas de Kurzhal lo crearon para los guardianes de la montaña. Pesa tanto que solo quien ha entrenado cada día puede levantarlo, y por eso pocos lo han llevado entero.",
+  coloso:"Bañado en la sangre del primer guerrero que plantó cara a Vharokk. El dragón lo derrotó, pero su armadura nunca se enfrió: todavía brilla carmesí cuando huele a batalla.",
+  rastreador:'Hecho con cuero y corteza de los árboles más viejos de Sylvaren. Quien lo viste deja huellas que el bosque borra tras él.',
+  halcon:'Los arqueros de la Arboleda Umbría lo tejieron con plumas de halcón nocturno. Fue suyo hasta que su pueblo cayó; el último que lo llevó se convirtió en el Elfo Oscuro.',
+  viento:'Dicen que los Claros de Elyndor no tienen suelo, solo viento. Este set se forjó allí, y quien lo lleva parece no tocar el suelo al correr.',
+  bastion:"El reino de Khar'adun levantaba muros contra la arena, y sus guardianes eran el último muro. Esta armadura aguantó la noche en que la arena se lo tragó todo.",
+  manantial:'El Oasis de Zaheer es el único lugar del desierto donde nunca falta agua. Sus guardianes llevaban este set para curar a los viajeros que llegaban medio muertos.',
+  eterno:"Lo vistieron los guardianes que se quedaron en las Dunas de Orrvek cuando todos huyeron. Siguen allí, enterrados de pie, y su armadura sigue esperando relevo.",
+  escriba:"Los escribas de Mah'er copiaban a mano las mareas, las estrellas y los nombres de los muertos. Este set guarda tinta en las costuras para no perder nunca una idea.",
+  archivista:"Perteneció a los archivistas del templo de Naer'ys. Cuando la ciudad se hundió, ellos salvaron los libros y no a sí mismos; el agua respetó sus túnicas.",
+  milcar:'En el Faro de Saltyr hay escritos mil caracteres que nadie ha sabido leer. Quien viste este set los ve moverse por la tela… y empieza a entenderlos.',
+  duelista:"La corte de Vel'Ghar resolvía sus disputas con duelos al amanecer sobre el hielo. Este set nunca perdió uno; su último dueño murió de frío esperando un rival.",
+  luna:'Forjado bajo la luna en los Picos de Ithra, donde la luz se refleja mil veces en el cristal. De noche brilla con luz propia, como si la luna lo hubiera elegido.',
+  solar:'La corona del rey de Vel\'Ghar antes de que el hielo lo cambiara todo. Este set era de su guardia real, y aún conserva el calor del último sol que vio el reino.'
+};
+const USET_LORE = {
+  k_:'El equipo con el que despertaste. No tiene historia… todavía. La historia la escribes tú.',
+  u_r_:"Los vigías de Ul'Morth no protegen ningún reino: vigilan que lo que duerme en la ciénaga siga durmiendo. Su equipo pasa de mano en mano, y nadie recuerda al primero que lo llevó.",
+  u_e_:'Los errantes de las Ciénagas de Arvel recorren el mundo sin rumbo fijo, aprendiendo un poco de todo. Su equipo no pertenece a ninguna clase, porque ellos tampoco.',
+  u_l_:"Dicen que en Ul'Morth el alba nunca llega del todo, y que quien la espera despierto toda la noche recibe este equipo como premio a su paciencia.",
+  u_m_:'Fue forjado por el Sistema el día en que despertó el primer cazador. Cada pieza recuerda un despertar distinto, y todas juntas recuerdan el tuyo.'
+};
+const ITEM_LORE = {
+  m_guerrero:'Vharokk se arrancó este hacha de su propia garra para dársela a su hijo. El Wyrm la perdió en una apuesta, y desde entonces el dragón no ha vuelto a fiarse de nadie.',
+  m_explorador:'Dicen que una flecha disparada con este arco aún no ha caído al suelo. Sigue volando, en algún lugar más allá de Sylvaren, buscando el horizonte.',
+  m_guardian:"El Primer Muro de Khar'adun no era de piedra: era un guardián con esta égida. Mientras él aguantó, la arena no pasó.",
+  m_erudito:"Escrito en Naer'ys antes del primer día, cuenta cómo empezó todo. Las últimas páginas están en blanco: se escriben solas a medida que el mundo avanza.",
+  m_noble:"El espejo en que se miraba el rey de Vel'Ghar. Muestra a quien lo mira tal y como será dentro de mil años; el rey vio hielo y no supo cambiarlo.",
+  u_constancia:'Un anillo sencillo de hierro que nadie quiere al principio. Se vuelve más valioso cada día que lo llevas, y nunca, nunca se rompe.',
+  u_colgante:'Lo llevaba un cazador que nunca formó grupo. Dicen que aprendió de cada Grieta lo que otros aprendían en equipo, y que el colgante recuerda todas sus lecciones.',
+  // ---- Firmas: lo que cada jefe deja de sí mismo ----
+  f_lobo:'Hechas con la piel gris del Lobo de Escarcha. Al calzarlas se oye, muy lejos, un aullido de hambre.',
+  f_goblin:'El chamán lo llevaba como amuleto de poder. Es un hueso de pescado, pero sus maldiciones funcionaban de verdad.',
+  f_arana:'Tejidos con el hilo que la Araña Reina recoge del borde de las Grietas. A veces atrapan recuerdos ajenos.',
+  f_hueco:'El yelmo está vacío por dentro, como su dueño. Cuando te lo pones, durante un instante juras proteger algo que no recuerdas.',
+  f_orco:'Hacha con el filo hecho del colmillo que el orco perdió. Cada golpe parece cobrarse aquella vieja deuda.',
+  f_harpia:'Plumas de los acantilados de Mah\'er. Si las acercas al oído, imitan la voz de alguien que quieres.',
+  f_banshee:'Empapado de las lágrimas de la plañidera de Arvel. Nunca termina de secarse.',
+  f_troll:'Arrancada de la espalda del troll de Orrvek, con su musgo todavía vivo. Hay que regarla de vez en cuando.',
+  f_minotauro:'Con ella el minotauro abrió mil paredes del Laberinto Rojo. Nunca encontró la salida, pero dejó muchos atajos.',
+  f_bruja:'Uno de los mil espejos de la bruja, convertido en anillo. Puede que guarde su alma. Mejor no comprobarlo.',
+  f_gargola:'Piedra de la catedral de Naer\'ys, pulida por tres siglos de mar. Pesan, pero nada se les resiste.',
+  f_elfo:'Tallado en los sauces negros de la Arboleda Umbría. No ha fallado un solo disparo en cien años.',
+  f_serpiente:'Escamas de la Recaudadora de Khar\'adun. Quien las lleva cruza el desierto sin pagar camellos.',
+  f_espectro:'El libro sin final que mató al bibliotecario. Si escribes en la última página, a la mañana siguiente estará en blanco.',
+  f_rosa:'El estoque del caballero que esperó a su princesa. Su empuñadura tiene grabada una rosa que nunca se marchita.',
+  f_ogro:'Un cinturón que nunca se ha cerrado del todo. El ogro de las colinas lo llevaba siempre en el último agujero.',
+  f_golem:'Obsidiana del primer volcán de Brak\'ar. Guarda la única orden que recibió el gólem: protege.',
+  f_kraken:'Escamas caídas del kraken bajo Naer\'ys. Huelen a mar profundo y a marea que sube.',
+  f_grifo:'Plumas de las cumbres heladas. Quien las lleva ya no puede ver una corona sin desconfiar.',
+  f_conde:'La capa con la que el conde abría sus bailes. El dobladillo arrastra niebla de Ul\'Morth.',
+  f_secta:'Báculo del sacerdote que vio a la Sombra Primera. Está ciego, como él, y aun así sabe adónde apuntar.',
+  f_quimera:'Las garras de tres bestias distintas, que nunca se ponen de acuerdo en qué atacar primero.',
+  f_hielo:'El yelmo del único troll que aprendió a contar. Lleva grabadas muchas marcas.',
+  f_asesino:'Dagas sin marca ni dueño. Si alguien las reconoce, ya es demasiado tarde.',
+  f_tormenta:'La diadema de la hija del sacerdote de Naer\'ys. En las noches de tormenta, se oye su nombre.',
+  f_gigante:'Guantes forjados con la lava de las Fauces. Siguen calientes cada siete días.',
+  f_lich:'Los guanteletes del más sabio de los Reyes de Arvel. Su filacteria no está aquí, por si te lo preguntabas.',
+  f_wyrm:'La capa de ceniza del hijo de Vharokk. Aún huele a la herencia que no le llegó.',
+  f_behemot:'El martillo construido para la guerra que nunca llegó. Por fin tiene a alguien a quien seguir.',
+  f_hidra:'Nueve escamas, una por cabeza. Cada una recuerda a un cazador distinto.',
+  f_velo:'La corona escondida tras el velo rojo de Khar\'adun. La única que sabía lo que iba a pasar aquella noche.',
+  f_arena:'Botas hechas con la arena viva del Titán. Dentro todavía suenan campanas de un reino perdido.',
+  f_arcangel:'Las alas quemadas del que no pudo cerrar la primera Grieta. Pesan más de lo que deberían.',
+  f_demonio:'El espadón forjado en la fragua que le dieron al demonio. Cada golpe tintinea como una cadena.',
+  f_fenix:'Una pluma de fuego negro que no quema ni da calor, pero tampoco se apaga.',
+  f_sabio:'El orbe en el que el Gran Sabio vio por qué se abren las Grietas. Está empañado por dentro.',
+  f_cristal:'El corazón del Emperador Gólem. Canta, y su canción hace bajar la temperatura.',
+  f_bestias:'El colmillo que el Rey de las Bestias recibió de los lobos que lo criaron.',
+  f_monarca:'La corona del que llega con la noche eterna. Los Reyes de Arvel la reconocerían en cualquier parte.',
+  f_primigenio:'Escamas del dragón que estaba antes que el mundo. Más antiguas que cualquier montaña.',
+  f_mares:'El tridente con el que el Monarca de los Mares Muertos gobierna todo lo que se ahogó.',
+  f_eclipse:'La diadema de la Emperatriz. Proyecta sombra incluso a mediodía.',
+  f_estrellas:'Un grimorio escrito con luz robada a las estrellas. Cada página brilla un poco menos que la anterior.',
+  f_laberinto:'Botas para recorrer laberintos que no terminan. Nunca te llevan dos veces por el mismo camino.',
+  f_milbrazos:'Guantes para mil manos, ajustados a dos. El coloso no los echa de menos: le quedan novecientos noventa y ocho.',
+  f_arbol:'Una raíz del árbol que fue el corazón de Sylvaren. Todavía late, despacio, buscando curarse.',
+  f_espectral:'La corona del último rey de Naer\'ys. Pesa como el agua de toda una ciudad.',
+  f_arconte:'La espada del juicio final. Ya ha decidido sobre ti; no te dirá qué.',
+  f_leviatan:'Un eslabón de la cadena que mantiene dormido al Leviatán. Mejor no tirar de ella.',
+  f_ceniza:'El arco del Monarca de la Ceniza, con una cuerda de hierro fundido que no se enfría.',
+  f_herrero:'El primer martillo del mundo. Con él se aprendió a forjar todo lo demás.',
+  f_sombra1:'Un jirón de la Sombra Primera. Todas tus sombras se giran hacia él cuando te lo pones.',
+  f_ev_cny:'Cada Año Nuevo Lunar, este sobre aparece con una moneda nueva dentro. Nadie sabe quién la pone.',
+  f_ev_inv:'El manto del rey que cerró las puertas. Abriga, pero nunca lo suficiente.',
+  f_ev_sol:'Sandalias del sacerdote del sol: dejan cristal donde antes había arena.',
+  f_ev_animas:'La linterna con la que el Señor de las Ánimas cuenta a los que faltan. Tú no estás en su lista. Todavía.',
+  f_ev_aniv:'Una insignia con la fecha de tu primer despertar. Cada año brilla un poco más.',
+  f_ev_foc:'La traca que el ninot guardaba para su propia cremà. Huele a pólvora y a marzo.',
+  f_ev_fenix:'Una pluma del fénix luminoso. Cura lo que toca, aunque sea solo un poco.',
+  f_ev_estrellas:'Un trozo de la lluvia de estrellas. Aún está tibio.',
+  f_ev_cosecha:'La hoz de la Bruja de la Luna Roja. Siega plata en lugar de trigo.',
+  f_ev_mercado:'La bolsa del Rey de los Ladrones. Nunca se llena del todo… ni se vacía.'
+};
+function itemLore(id){ const it = ITEMS[id]; if (!it) return '';
+  if (ITEM_LORE[id]) return ITEM_LORE[id];
+  if (it.set && SET_LORE[it.set]) return SET_LORE[it.set];
+  for (const pre in USET_LORE) if (id.startsWith(pre)) return USET_LORE[pre];
+  return ''; }
+const loreBox = (t, unk) => t ? `<div class="lorebox ${unk?'unk':''}"><b>📜 Historia</b><p>${esc(unk ? 'Consigue esta pieza para desvelar su historia.' : t)}</p></div>` : '';
+if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = function(uid){ const h = _is(uid); const iv = invGet(S,uid); return h + (iv ? loreBox(itemLore(iv.id)) : ''); }; }
+if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
+
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '3.4.2'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '3.7.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ic = (n, cls='') => ICONS[n] ? `<svg class="ic ${cls}" viewBox="0 0 512 512" aria-hidden="true"><path d="${ICONS[n]}"/></svg>` : '';
@@ -4486,7 +4779,7 @@ function screenSombras(){
   <section class="win vio"><div class="afk"><div class="chest ${p.full?'full':''}">${ic(p.full?'locked-chest':'open-treasure-chest')}</div>
     <div style="flex:1"><b style="font-family:var(--f-ep)">Almacén de las Sombras</b>
       <div class="small muted">${r.wage?'Sueldo de la Asociación: 5 de oro al día hasta tu primera sombra.':'Tus sombras farmean '+(Math.round(r.gold*10)/10).toLocaleString('es-ES')+' de oro y '+(Math.round(r.ess*10)/10).toLocaleString('es-ES')+' de Esencia al día.'}</div>
-      <div class="row" style="margin-top:6px; gap:14px"><span class="g row" style="gap:4px">${ic('two-coins')}${nf(p.gold)}</span><span class="e row" style="gap:4px">${ic('chemical-drop')}${(Math.floor((p.ess+(S.afk.ess||0))*10)/10).toLocaleString('es-ES')}</span><span class="tiny">${p.full?'Almacén lleno':'Lleno en '+Math.max(0,Math.ceil(24-p.hours))+' h'}</span></div>
+      <div class="row" style="margin-top:6px; gap:14px"><span class="g row" style="gap:4px">${ic('two-coins')}${nf(Math.floor(p.gold))}</span><span class="e row" style="gap:4px">${ic('chemical-drop')}${Math.floor(p.ess+(S.afk.ess||0))}</span><span class="tiny">${p.full?'Almacén lleno':'Lleno en '+Math.max(0,Math.ceil(24-p.hours))+' h'}</span></div>
       ${S.incense && S.incense > Date.now() ? `<div class="tiny" style="color:var(--gold)">Incienso de Sombras activo: farmeo doble ${Math.ceil((S.incense-Date.now())/3600e3)} h más.</div>` : ''}
       ${p.capLeft<=0&&!r.wage&&p.rawGold>=1?'<div class="tiny">Tope semanal alcanzado: lo AFK no pasa del 50 % del oro ganado jugando.</div>':''}</div>
     <button class="btn vio" data-act="afk">Recoger</button></div></section>
@@ -4807,7 +5100,7 @@ function act(name, v, el){
       cine(`<div style="font-size:90px; color:var(--gold); display:inline-block; filter:drop-shadow(0 0 20px var(--gold))">${ic(rw.ic||'open-treasure-chest')}</div><div class="big-num gold" style="font-size:30px">${esc(rw.n)}</div><div class="sysmsg" style="margin-top:14px">Recompensa canjeada. Disfrútala: te la has ganado.</div>`, {color:'gold', n:120}); SHOWING = true; break; }
     case 'addrew': { const n = $('#rn').value.trim(); if (!n) return toast('Escribe un nombre','red'); S.rewards.push({id:'c'+Date.now(), n, t:$('#rt').value, ic:'open-treasure-chest', custom:true}); save(); render(); break; }
     case 'delrew': S.rewards = S.rewards.filter(x=>x.id!==v); save(); render(); break;
-    case 'afk': { const p = afkPending(S); if (p.gold<1 && p.ess<1) { toast('<b>Almacén</b> Aún no hay nada que recoger.'); break; } const l = collectAfk(S); save(); render(); toast(`<b>Almacén</b> +${l.gold} de oro${l.ess?' · +'+l.ess+' de Esencia':''}.`,'vio'); break; }
+    case 'afk': { const p = afkPending(S); if (p.gold<1 && (p.ess+(S.afk.ess||0))<1) { toast('<b>Almacén</b> Aún no hay nada que recoger.'); break; } const l = collectAfk(S); save(); render(); toast(`<b>Almacén</b> +${l.gold} de oro${l.ess?' · +'+l.ess+' de Esencia':''}.`,'vio'); break; }
     case 'shadow': if (S.frags>0 && !(S.shadows[v]&&S.shadows[v].ext) && !canExtract(S,v)) openSheet(shadowSheet(v)); else openSheet(shadowSheet(v)); break;
     case 'extract': if (extract(S, v)) { closeSheet(); save(); render(); QUEUE.unshift({type:'arise', hid:v}); showNext(); } break;
     case 'frag': if (useFragment(S, v)) { const ev = tick(S); save(); openSheet(shadowSheet(v)); render(); handleEvents(ev); toast('<b>Sombra</b> Fragmento usado.', 'vio'); } break;
@@ -4846,6 +5139,7 @@ function act(name, v, el){
     case 'recallback': VIEWDAY = today(); render(); break;
     case 'achs': openSheet(achSheet()); break;
     case 'regions': openSheet(regionsSheet()); break;
+    case 'codexpet': openSheet(codexPetSheet(v)); break;
     case 'ctgo': { const r = claimContract(S, v); if (!r.ok) return toast(r.why,'red'); save(); render(); QUEUE.unshift({type:'room', loot:r.loot}); showNext(); break; }
     case 'ctswap': { const r = swapContract(S, v); if (!r.ok) return toast(r.why,'red'); save(); render(); toast('<b>Gremio</b> Contrato cambiado.', 'vio'); break; }
     case 'firma': { const r = forgeFirma(S, v); if (!r.ok) return toast(r.why,'red'); closeSheet(); save(); render(); QUEUE.unshift({type:'room', loot:r.loot}); showNext(); break; }
