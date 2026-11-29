@@ -3278,6 +3278,7 @@ function gateOpenHTML(ws){
     ${th?`<div class="go-th">${ic(th.ic)} <b>${esc(th.n)}</b><small>${esc(th.d)}</small></div>`:''}${sp?`<div class="go-th">${ic(sp.ic||'crossed-swords')} <b>${esc(sp.n)}</b><small>${esc(sp.d||'')}</small></div>`:''}
     ${bosses || '<p class="small">Esta semana no hay jefe: la horda espera en las salas.</p>'}
     <p class="go-msg">Prepárate, cazador: revisa tus runas y tu equipo antes de entrar.</p>
+    <button class="btn wide" data-act="exportfile" style="margin-bottom:8px">💾 Guardar copia de la semana</button>
     <button class="btn primary wide" data-act="gateok">Entrar en la Grieta</button></div></div>`;
 }
 const weekLabelShort = ws => { const a = dparse(ws), b2 = dparse(addD(ws,6)); return `${a.getDate()} al ${b2.getDate()} de ${MON[b2.getMonth()]}`; };
@@ -3410,6 +3411,7 @@ function ceboSheet(){ const m = merchWeek(S); return `<h3>Cebo del Mercader</h3>
 // ---- Tablón del Sistema ----
 function tablonItems(){
   const it = []; petInit(S);
+  if (!S.lastBackup || (dparse(today()) - dparse(S.lastBackup)) / 864e5 > 7) it.push(['book-cover', S.lastBackup ? 'Hace más de una semana de tu última copia' : 'Guarda una copia de tu partida en archivo', 'perfil', '#f4c652']);
   const eggsReady = (S.inc||[]).filter(i=>{ const p = incProgress(S,i); return p.cur >= p.need; }).length; if (eggsReady) it.push(['egg-clutch', eggsReady===1?'Un huevo listo para eclosionar':eggsReady+' huevos listos para eclosionar', 'sombras:san', '#4fd2c8']);
   const back = (S.exps||[]).filter(e=>Date.now()>=e.end).length; if (back) it.push(['treasure-map', back===1?'Una expedición ha vuelto':back+' expediciones han vuelto', 'sombras:exp', '#a98bff']);
   const ext = HABITS.filter(h=>canExtract(S,h.id)).length; if (ext) it.push(['two-shadows', ext===1?'Una sombra lista para extraer':ext+' sombras listas para extraer', 'sombras:army', '#a98bff']);
@@ -4393,11 +4395,12 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '3.8.1'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '3.8.2'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
 const ic = (n, cls='') => ICONS[n] ? `<svg class="ic ${cls}" viewBox="${ICON_VB[n]||'0 0 512 512'}" aria-hidden="true"><path d="${ICONS[n]}"/></svg>` : '';
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); } catch(e){}
 function restoreFromText(txt){
   try { let t = String(txt||''); const i = t.indexOf('ARISE1:'); if (i >= 0) t = t.slice(i+7); t = t.replace(/[^A-Za-z0-9+/=]/g, '');
     if (t.length < 100) throw new Error('vacío');
@@ -5163,7 +5166,7 @@ function act(name, v, el){
     case 'anvgo': { const r = fusePieces(S, FUSESEL); if (!r.ok) return toast(r.why,'red'); FUSESEL = []; closeSheet(); pushLog(S, 'Yunque: '+ITEMS[r.id].n+'.'); save(); render(); QUEUE.unshift({type:'room', loot:r.loot}); showNext(); break; }
     case 'gateshow': if (!$('#gateov')) showGate(gateOpenHTML(v)); break;
     case 'gateshow2': if (!$('#gateov')) showGate(gateCloseHTML(v)); break;
-    case 'goto': { const [t, sub] = v.split(':'); TAB = t; if (t==='hoy') { if (sub==='ayer') { HOYT = 'dia'; VIEWDAY = addD(today(),-1); } else { HOYT = sub; VIEWDAY = today(); } } if (t==='sombras') SHT = sub; if (t==='equipo') EQT = sub; if (t==='tienda') SHOPT = sub; render(); scrollTo(0,0); break; }
+    case 'goto': { const [t, sub] = v.split(':'); if (t==='perfil') { openSheet(profileSheet()); break; } TAB = t; if (t==='hoy') { if (sub==='ayer') { HOYT = 'dia'; VIEWDAY = addD(today(),-1); } else { HOYT = sub; VIEWDAY = today(); } } if (t==='sombras') SHT = sub; if (t==='equipo') EQT = sub; if (t==='tienda') SHOPT = sub; render(); scrollTo(0,0); break; }
     case 'reduced': { const ws = wstart(VIEWDAY); S.reduced = S.reduced||{}; if (S.reduced[ws]) delete S.reduced[ws]; else S.reduced[ws] = 1; const ev = tick(S); save(); render(); handleEvents(ev); toast('<b>Semana</b> '+(S.reduced[ws]?'Semana reducida: 3 sesiones de pesas.':'Vuelves a las 4 sesiones de pesas.'), 'vio'); break; }
     case 'cobre': openSheet(cobreSheet()); break;
     case 'cobreuse': { const r = useCobre(S, v); if (!r.ok) return toast(r.why,'red'); save(); render(); if (r.r && r.r.up) { closeSheet(); toast('<b>Runa</b> '+esc(RUNE[v].n)+' sube a nivel '+['I','II','III'][r.r.lv-1]+'.', 'vio'); particles({color:'gold', n:90}); } else { openSheet(cobreSheet()); toast('<b>Runa</b> +1 piedra para '+esc(RUNE[v].n)+'.', 'vio'); } break; }
@@ -5227,7 +5230,7 @@ function act(name, v, el){
     case 'export': { const code = 'ARISE1:' + btoa(unescape(encodeURIComponent(JSON.stringify(S))));
       (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(()=>toast('<b>Sistema</b> Código copiado.'), ()=>{ $('#imp').value = code; toast('<b>Sistema</b> Copia el código del campo de abajo.'); }); break; }
     case 'import': { restoreFromText($('#imp').value); break; }
-    case 'exportfile': { const code = 'ARISE1:' + btoa(unescape(encodeURIComponent(JSON.stringify(S)))); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([code], {type:'text/plain'})); a.download = 'arise-copia-' + today() + '.txt'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500); toast('<b>Sistema</b> Copia guardada en un archivo.'); break; }
+    case 'exportfile': { S.lastBackup = today(); const code = 'ARISE1:' + btoa(unescape(encodeURIComponent(JSON.stringify(S)))); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([code], {type:'text/plain'})); a.download = 'arise-copia-' + today() + '.txt'; S.lastBackup = today(); save(); render(); document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500); toast('<b>Sistema</b> Copia guardada en un archivo.'); break; }
     case 'reset': openSheet(`<h3>¿Reiniciar el progreso?</h3><p class="small muted">Se borra todo: nivel, oro, equipo, sombras y jefes derrotados. Si quieres conservar una copia, usa antes «Copiar código» en el perfil.</p><div class="row" style="flex-wrap:wrap; margin-top:12px"><button class="btn primary red" data-act="resetok">Sí, borrar todo</button><button class="btn" data-act="profile">Cancelar</button></div>`); break;
     case 'resetok': { S = null; PEND = {}; QUEUE = []; TAB = 'hoy'; try{ localStorage.removeItem(LS); }catch(e){} if (DOC) DOC.set({s:'null', at:Date.now()}).catch(()=>{}); closeSheet(); render(); scrollTo({top:0}); break; }
     case 'gateok': { const g = $('#gateov'); if (g) { g.classList.add('out'); setTimeout(()=>g.remove(), 450); } SHOWING = false; save(); setTimeout(()=>{ render(); showNext(); }, 460); break; }
