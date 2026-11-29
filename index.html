@@ -1870,9 +1870,10 @@ function battle(s, ws){
   const cur = () => bs.find(b=>!b.dead);
   for (let i=0;i<7;i++){ const d = addD(ws,i); if (d < s.start || inEstasis(s,d)) continue; const dy = dayR(s,d);
     if (dy) { const hs = Object.keys(dy.c).sort((a,b)=>(dy.t[a]||0)-(dy.t[b]||0));
-      for (const hid of hs) { const b = cur(); if (!b) break;
+      for (const hid of hs) { const b = cur() || bs[bs.length-1]; if (!b) break; const over = b.dead;
         const weak = (b.weak2 && b.dmg >= b.hp/2) ? b.weak2 : b.weak;
         let {dmg, crit, res, rune} = hitDmg(s,d,hid,weak,w,stats,b.id);
+        if (over) { log.push({d, hid, dmg, crit, res, rune, over:true}); continue; }
         const ex = markOf(dy,hid,'ejec'); if (ex && (b.hp-b.dmg) <= b.hp*(ex>=3?0.15:0.10)) { dmg = Math.max(dmg, b.hp-b.dmg); rune = true; }
         for (const e of fxAll) if (e.t==='hpcut' && e.h.includes(hid)) dmg += Math.round(b.hp*e.pct/100);
         b.dmg += dmg; log.push({d, hid, dmg, crit, res, rune}); if (b.dmg >= b.hp) { b.dead = true; b.deadOn = d; } } }
@@ -2541,11 +2542,12 @@ function shTabs(){
   const active = (S.exps||[]).length; const ready = (S.exps||[]).some(e=>Date.now()>=e.end);
   return `<div class="seg subtabs" role="group" aria-label="Sombras"><button data-act="sht" data-v="army" aria-pressed="${SHT==='army'}">${ic('two-shadows')}Sombras</button><button data-act="sht" data-v="exp" aria-pressed="${SHT==='exp'}">${ic('treasure-map')}Expediciones${ready?' <span class="badge">!</span>':active?` · ${active}`:''}</button><button data-act="sht" data-v="san" aria-pressed="${SHT==='san'}">${ic('egg-clutch')}Santuario${(S.inc||[]).some(x=>{ const p = incProgress(S,x); return p.cur>=p.need; })?' <span class="badge">!</span>':''}</button></div>`;
 }
+function amtTxt(v, unit, unitP){ const f = Math.floor(v), r = Math.round((v-f)*100); if (r===0) return `${f} ${f===1?unit:unitP}`; if (r===100) return `${f+1} ${unitP}`; if (f===0) return `${r} % de 1 ${unit}`; return `${f}–${f+1} ${unitP} (${r} % de ${f+1})`; }
 function expPreview(D, lv, ok){
   const m = EXP_MUL[lv] * (ok?1:0.25); const L = D.loot; const out = [];
-  if (L.gold) out.push(`${Math.round(L.gold*m)} de oro`); if (L.ess) out.push(`~${(L.ess*m).toFixed(1).replace('.',',').replace(',0','')} de Esencia`);
-  if (L.cores) out.push(`~${(L.cores*m).toFixed(1).replace('.',',').replace(',0','')} Núcleos`); if (L.frags) out.push(`~${(L.frags*m).toFixed(1).replace('.',',').replace(',0','')} Fragmentos`);
-  if (L.piece) out.push(`~${(L.piece*m).toFixed(1).replace('.',',').replace(',0','')} piezas`);
+  if (L.gold) out.push(`${Math.round(L.gold*m)} de oro`); if (L.ess) out.push(amtTxt(L.ess*m*(D.v3?0.7:1),'de Esencia','de Esencia'));
+  if (L.cores) out.push(amtTxt(L.cores*m*(D.v3?0.75:1),'Núcleo','Núcleos')); if (L.frags) out.push(amtTxt(L.frags*m,'Fragmento','Fragmentos'));
+  if (L.piece) out.push(amtTxt(L.piece*m,'pieza','piezas'));
   if (L.item) out.push(`${Math.round(Math.min(95, L.item[0]*m*100))} % de pieza ${RAR_INFO[L.item[1]].n.toLowerCase()}`);
   if (L.rune) out.push(`${Math.round(Math.min(95, L.rune*m*100))} % de Runa`); if (L.myth) out.push(`${Math.round(Math.min(50, L.myth*m*100))} % de mítica`);
   return out.join(' · ');
@@ -3706,7 +3708,7 @@ DESTS.splice(0, DESTS.length, ...DESTS3);
     return r; }; }
 // Vista previa con los recursos nuevos y el raro
 if (typeof expPreview === 'function') { const _prev = expPreview; expPreview = function(D, lv, ok){ let t = _prev(D, lv, ok); if (!D.v3) return t; const m = EXP_MUL[lv] * (ok?1:0.25); const L = D.loot; const add = [];
-    if (L.bayas) add.push(`~${(L.bayas*m).toFixed(1).replace('.',',').replace(',0','')} Bayas`);
+    if (L.bayas) add.push(amtTxt(L.bayas*m,'Baya','Bayas'));
     if (L.cobre) add.push(`${Math.round(Math.min(60, L.cobre*m*100))} % de Piedra de Cobre`);
     if (L.shop) add.push(`${Math.round(Math.min(60, L.shop*m*100))} % de objeto de tienda`);
     const R = D.rare; if (R) { const nm = R.item ? 'pieza '+RAR_INFO[R.item].n.toLowerCase() : R.cores ? 'Núcleo extra' : R.cobre ? 'Piedra de Cobre' : R.rune ? 'runa' : R.frags ? 'Fragmento' : R.keys ? 'Llave Roja' : R.egg ? 'huevo extra' : R.mystery ? 'huevo misterioso' : 'raro';
@@ -4391,10 +4393,11 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '3.7.2'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '3.7.4'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ic = (n, cls='') => ICONS[n] ? `<svg class="ic ${cls}" viewBox="0 0 512 512" aria-hidden="true"><path d="${ICONS[n]}"/></svg>` : '';
+const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
+const ic = (n, cls='') => ICONS[n] ? `<svg class="ic ${cls}" viewBox="${ICON_VB[n]||'0 0 512 512'}" aria-hidden="true"><path d="${ICONS[n]}"/></svg>` : '';
 const nf = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const CHECK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 16.6 4.6 12l-1.4 1.4 6 6L21 7.6l-1.4-1.4z"/></svg>';
 const HEX = '<svg class="hex" viewBox="0 0 54 60" aria-hidden="true"><path d="M27 2 52 16v28L27 58 2 44V16z"/></svg>';
