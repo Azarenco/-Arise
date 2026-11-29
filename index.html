@@ -1869,7 +1869,7 @@ function battle(s, ws){
   const stats = statsAll(s); const fxAll = allFx(s,null); const log = []; const st = settled();
   const cur = () => bs.find(b=>!b.dead);
   for (let i=0;i<7;i++){ const d = addD(ws,i); if (d < s.start || inEstasis(s,d)) continue; const dy = dayR(s,d);
-    if (dy) { const hs = Object.keys(dy.c).sort((a,b)=>(dy.t[a]||0)-(dy.t[b]||0));
+    if (dy) { const tt = dy.t || {}; const hs = Object.keys(dy.c).sort((a,b)=>(tt[a]||0)-(tt[b]||0));
       for (const hid of hs) { const b = cur() || bs[bs.length-1]; if (!b) break; const over = b.dead;
         const weak = (b.weak2 && b.dmg >= b.hp/2) ? b.weak2 : b.weak;
         let {dmg, crit, res, rune} = hitDmg(s,d,hid,weak,w,stats,b.id);
@@ -4393,7 +4393,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '3.8.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '3.8.1'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
