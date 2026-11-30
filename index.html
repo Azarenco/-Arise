@@ -3467,6 +3467,7 @@ function activeSyns(s){
     else if (y.sp==='nido') on = A.egg===B.egg && A.egg!=='evento';
     else if (y.sp==='shiny') on = !!a.shiny && !!b.shiny;
     else if (y.sp==='evento') on = A.egg==='evento' && B.egg==='evento';
+    else if (y.evp) on = (A.ev===y.evp[0] && B.egg===y.evp[1]) || (B.ev===y.evp[0] && A.egg===y.evp[1]);
     else if (y.sp==='duo') on = A.rar==='e' && B.rar==='e' && a.stage===2 && b.stage===2;
     if (on) out.push(y);
   }
@@ -3567,9 +3568,21 @@ function screenCuartel(){
 // ---- Codex: Sinergias ----
 function synCodex(){ const seen = S.synSeen || {}; const n = Object.keys(seen).length;
   return `<div class="tier-h"><h3>Sinergias · ${n}/${SYN.length}</h3></div><div class="syn-grid">${SYN.map(y=>{ const has = seen[y.id];
-    return `<div class="syn ${has?'':'unk'}"><b>${has?esc(y.n):'???'}</b><small>${y.e?y.e.map(g=>esc(EGGS[g].n.replace(/Huevo (del |de |)/,''))).join(' + '):esc(y.d.split(':')[0])}</small><span class="tiny">${has?esc(y.d.includes(':')?y.d.split(':').slice(1).join(':').trim():y.d):'Por descubrir'}</span></div>`; }).join('')}</div>`; }
+    return `<div class="syn ${has?'':'unk'}"><b>${has?esc(y.n):'???'}</b><small>${y.e?y.e.map(g=>esc(EGGS[g].n.replace(/Huevo (del |de |)/,''))).join(' + '):y.evp?esc((has?PETS.find(p=>p.ev===y.evp[0]).n:EVENTS[y.evp[0]].n)+' + '+EGGS[y.evp[1]].n.replace(/Huevo (del |de |)/,'')):esc(y.d.split(':')[0])}</small><span class="tiny">${has?esc(y.d.includes(':')?y.d.split(':').slice(1).join(':').trim():y.d):'Por descubrir'}</span></div>`; }).join('')}</div>`; }
 
 { const _cx = codexSheet; codexSheet = function(){ return _cx() + synCodex(); }; }
+// ---- v3.9 · Sinergias de temporada: cada mascota de evento con el huevo de su fiesta ----
+SYN.push(
+  {id:'t_cny',  n:'Caligrafía del Dragón', evp:['cny','tinta'],      d:'La Lengua del Dragón golpea un 15 % más', fx:()=>[{t:'dmg', h:['chino'], x:1.15}]},
+  {id:'t_foc',  n:'Mascletà',              evp:['foc','hierro'],     d:'Los críticos hacen un 10 % más', sum:{crit:10}},
+  {id:'t_fenix',n:'Alba Renacida',         evp:['fenix','alba'],     d:'+10 % de XP en el bloque Mañana', fx:()=>[{t:'xp', h:BLOCK_H('manana'), pct:10}]},
+  {id:'t_sol',  n:"Siroco de Khar'adun",   evp:['sol','viento'],     d:'Pasos y tramos golpean un 10 % más', fx:()=>[{t:'dmg', h:['pasos','tramos'], x:1.10}]},
+  {id:'t_estr', n:'Noche de Deseos',       evp:['estrellas','lunar'],d:'+10 % de XP en el bloque Noche', fx:()=>[{t:'xp', h:BLOCK_H('noche'), pct:10}]},
+  {id:'t_cos',  n:'Granero Lleno',         evp:['cosecha','cosecha'],d:'+1 Baya Lunar al limpiar la sala', sum:{baya:100}},
+  {id:'t_anim', n:'Velatorio de Arvel',    evp:['animas','raiz'],    d:'Tus sombras farmean un 15 % más', fx:()=>[{t:'afk', pct:15}]},
+  {id:'t_aniv', n:'Juramento de Sombra',   evp:['aniv','roca'],      d:'Las pesas golpean un 10 % más', fx:()=>[{t:'dmg', h:['torso','pierna'], x:1.10}]},
+  {id:'t_merc', n:"Contrabando de Mah'er", evp:['mercado','marea'],  d:'El cofre de sala da un 15 % más de oro', sum:{goldRoom:15}},
+  {id:'t_inv',  n:'Noche de Escarcha',     evp:['invierno','cristal'],d:'+10 % de Esencia', sum:{ess:10}});
 function synChips(){ const act = activeSyns(S); if (!act.length) return ''; noteSyns(S);
   return `<div class="synact">${act.map(y=>`<span class="chip">${ic('linked-rings')} <b>${esc(y.n)}</b> · ${esc(y.d.includes(':')?y.d.split(':').slice(1).join(':').trim():y.d)}</span>`).join('')}</div>`; }
 
@@ -4395,7 +4408,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '3.8.2'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '3.9.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
