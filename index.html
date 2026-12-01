@@ -1122,6 +1122,17 @@ button.ptile{cursor:pointer}
 .scene .walker .sl-pet .pet{transform:scale(1.65); transform-origin:bottom center} .scene .walker.flip .sl-pet .pet{transform:scale(1.65) scaleX(-1)}
 .scene .walker .sl-shd{font-size:54px}
 
+
+/* v4.13 · Pestañas de cuatro y aviso de encuentro */
+.subtabs:has(> button:nth-child(4)) button{flex-direction:column; gap:3px; padding:7px 2px 6px; font-size:12px; line-height:1.15; white-space:nowrap; min-width:0}
+.subtabs:has(> button:nth-child(4)) button .ic{font-size:19px}
+.subtabs:has(> button:nth-child(4)) button .badge{position:absolute; transform:translate(22px,-6px); min-width:16px; height:16px; font-size:10px; padding:0 4px}
+.subtabs:has(> button:nth-child(4)) button{position:relative}
+.malert.enc{background:radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--ec) 22%, transparent), rgba(3,5,12,.9) 65%) !important}
+.malert.enc .mawin{border-color:var(--ec); background:linear-gradient(180deg, #0d1222, #080b16) !important; box-shadow:0 0 40px color-mix(in srgb, var(--ec) 35%, transparent) !important}
+.malert.enc .maglitch{color:var(--ec) !important; text-shadow:0 0 18px color-mix(in srgb, var(--ec) 60%, transparent) !important}
+.malert.enc .maglitch::before, .malert.enc .maglitch::after{display:none}
+.malert.enc .enc-ic{display:flex; justify-content:center; font-size:54px; margin:0 0 6px; filter:drop-shadow(0 0 14px currentColor)}
 </style>
 </head>
 <body>
@@ -4602,7 +4613,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '4.12.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '4.13.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -5232,7 +5243,7 @@ function showNext(){
     cine(`<div class="shatter">${shards}</div><div class="big-num red" style="font-size:34px; margin-top:4px">Grieta conquistada</div><div class="sysmsg" style="margin-top:16px">Has derrotado a ${esc(b.n)}${e.w.bosses.length>1?' y a su compañero':''}.</div>${lootCards(e.loot)}`, {color:'red', n:160}); }
   else if (e.type==='fug') { const b = BOSS[e.boss]; cine(`<div class="boss-fig" style="--pc:var(--red); width:150px; margin:0 auto">${ic(b.ic)}</div><div class="big-num red" style="font-size:34px">Ruptura de Mazmorra</div><div class="sysmsg" style="margin-top:16px">${esc(b.n)} ha escapado. Esta semana aparece como Jefe Fugado: un 50 % más de vida y botín doble.</div>`, {color:'red', n:60}); }
   else if (e.type==='perfect') { pushLog(S, 'Semana perfecta.'); cine(`<div class="big-num gold" style="font-size:40px">Semana perfecta</div><div class="sysmsg" style="margin-top:16px">Has cumplido el 100 % de la semana.</div>${lootCards(e.loot)}`, {color:'gold', n:120}); }
-  else if (e.type==='room') { cine(`<div style="font-size:90px; color:var(--gold); filter:drop-shadow(0 0 20px var(--gold)); display:inline-block">${ic('open-treasure-chest')}</div><div class="sysmsg">Cofre de sala abierto.</div>${lootCards(e.loot)}`, {color:'gold', n:50}); }
+  else if (e.type==='room') { cine(`<div style="font-size:90px; color:var(--gold); filter:drop-shadow(0 0 20px var(--gold)); display:inline-block">${ic(e.icon||'open-treasure-chest')}</div><div class="sysmsg">${esc(e.msg||'Cofre de sala abierto.')}</div>${lootCards(e.loot)}`, {color:'gold', n:50}); }
   else if (e.type==='arise') { const [n,form,icn] = SHADOWS[e.hid]; pushLog(S, 'Sombra extraída: '+n+'.');
     cine(`<div class="arise-word">ARISE</div><div class="rise">${ic(icn)}</div><h3 style="font-family:var(--f-ep); font-size:22px; margin:6px 0">${esc(n)}</h3><div class="sysmsg" style="margin-top:12px; border-color:var(--vio)">Extracción completada. ${esc(n.split(',')[0])} se une a tu ejército como Soldado: +5 % de XP en ${esc(HB[e.hid].n.toLowerCase())}.</div>`, {color:'vio', n:220, smoke:true}); }
   else if (e.type==='red') { cine(e.win?`<div class="big-num red" style="font-size:36px">Puerta Roja superada</div>${lootCards(e.loot)}`:`<div class="big-num red" style="font-size:34px">La Puerta Roja se cierra</div><div class="sysmsg">No llegaste esta vez. Solo has perdido la llave.</div>`, {color:'red', n:100}); }
@@ -5361,9 +5372,10 @@ function act(name, v, el){
     case 'achs': openSheet(achSheet()); break;
     case 'regions': openSheet(regionsSheet()); break;
     case 'campread': openSheet(capReader(v)); break;
-    case 'campok': { const [id, ch] = v.split(':'); const r = readCap(S, id, ch || null); if (!r.ok) return toast(r.why,'red'); save(); render(); openSheet(capReader(id).replace('class="reader"','class="reader noanim"')); particles({color:'gold', n:90}); QUEUE.unshift({type:'room', loot:r.loot}); setTimeout(()=>{ if (!SHOWING) showNext(); }, 2600); break; }
+    case 'campok': { const [id, ch] = v.split(':'); const r = readCap(S, id, ch || null); if (!r.ok) return toast(r.why,'red'); save(); render(); openSheet(capReader(id).replace('class="reader"','class="reader noanim"')); particles({color:'gold', n:90}); QUEUE.unshift({type:'room', loot:r.loot, icon:'book-cover', msg:'Recompensa del capítulo.'}); setTimeout(()=>{ if (!SHOWING) showNext(); }, 2600); break; }
     case 'diario': { openSheet(diarioSheet(v)); save(); render(); break; }
     case 'diarioall': openSheet(diarioAll()); break;
+    case 'encalert': { const m = document.getElementById('malert'); if (m) m.remove(); if (v==='go') { closeSheet && closeSheet(); TAB='hoy'; HOYT='cuartel'; render(); scrollTo({top:0, behavior:'smooth'}); } break; }
     case 'tst2': { if (!window.claude) break; testTool2(v); save(); render(); toast('<b>Pruebas</b> Hecho.', 'vio'); break; }
     case 'pedgo': openSheet(pedSheet(+v)); break;
     case 'refslot': { const [id, i] = v.split(':'); openSheet(refSlotSheet(id, +i)); break; }
@@ -5371,10 +5383,10 @@ function act(name, v, el){
     case 'pedset': { const [i, k] = v.split(':'); S.trophy = S.trophy || []; if (k) S.trophy = S.trophy.map(x=>x===k?null:x); S.trophy[+i] = k || null; closeSheet(); save(); render(); const el = document.getElementById('ref-trofeos'); if (el) el.scrollIntoView({block:'center'}); break; }
     case 'encgo': { const [i, oi] = v.split(':').map(Number); const r = encResolve(S, i, oi); if (!r.ok) return toast(r.why,'red'); save(); render();
       const repTxt = Object.entries(r.rep||{}).filter(([k,x])=>x).map(([k,x])=>`${x>0?'+':''}${x} ${REG_NAME(k)}`).join(' · ');
-      openSheet(`<div class="reader" style="--rc:#c49bff"><small>${r.win?'Así salió':'No salió del todo bien'}</small><p style="animation-delay:0s">${esc(r.text)}</p>${repTxt?`<p class="sysline" style="animation-delay:.4s">Favor: ${esc(repTxt)}</p>`:''}<button class="btn primary wide" data-act="close">Continuar</button></div>`);
-      if (r.loot) QUEUE.push({type:'room', loot:r.loot}); break; }
+      openSheet(`<div class="reader" style="--rc:#c49bff; padding-top:46px"><small>${r.win?'Así salió':'No salió del todo bien'}</small><p style="animation-delay:0s">${esc(r.text)}</p>${repTxt?`<p class="sysline" style="animation-delay:.4s">Favor: ${esc(repTxt)}</p>`:''}<button class="btn primary wide" data-act="close">Continuar</button></div>`);
+      if (r.loot) QUEUE.push({type:'room', loot:r.loot, icon:'scroll-unfurled', msg:'Recompensa del encuentro.'}); break; }
     case 'favchest': { const [r, t] = v.split(':'); openSheet(chestSheet(r, +t)); break; }
-    case 'favgo': { const [r, t, pick] = v.split(':'); const res = favClaim(S, r, +t, pick||null); if (!res.ok) return toast(res.why,'red'); closeSheet(); save(); render(); particles({color:'gold', n:90}); QUEUE.unshift({type:'room', loot:res.loot}); showNext(); break; }
+    case 'favgo': { const [r, t, pick] = v.split(':'); const res = favClaim(S, r, +t, pick||null); if (!res.ok) return toast(res.why,'red'); closeSheet(); save(); render(); particles({color:'gold', n:90}); QUEUE.unshift({type:'room', loot:res.loot, icon:FAV_RW[+t].k.startsWith('chest')?'locked-chest':'laurel-crown', msg:`Favor de ${REG_NAME(r)} · ${FAV[+t][1]}: ${FAV_RW[+t].d(r).replace(/^[🎁✨] /,'')}`}); showNext(); break; }
     case 'refgo': { const el = document.getElementById('ref-'+v); if (el) el.scrollIntoView({behavior:'smooth', block:'center'}); break; }
     case 'refup': { const r = refUpgrade(S, v); if (!r.ok) return toast(r.why,'red'); save(); render(); particles({color:'gold', n:70}); toast('<b>Refugio</b> '+esc(REFUGIO.find(x=>x.id===v).n)+' · nivel '+r.lv+'.', 'gold'); const el = document.getElementById('ref-'+v); if (el) el.scrollIntoView({block:'center'}); break; }
     case 'codexpet': openSheet(codexPetSheet(v)); break;
@@ -6493,6 +6505,33 @@ pedSheet = function(i){ const kills = Object.keys(S.kills||{}).filter(k=>S.kills
     ${list.length ? `<div class="slgrid">${list.map(k=>{ const b = BOSS[k]; const st = k===cur ? 'aqui' : (S.trophy||[]).includes(k) ? 'otro' : '';
       return `<button class="slcard ${st}" data-act="pedset" data-v="${i}:${k}"><span class="slc-ic" style="color:var(--gold)">${ic(b.item && ITEMS[b.item] ? itemIcon(ITEMS[b.item]) : (b.ic||'crossed-swords'))}</span><b>${esc(b.n)}</b><small>${esc(grp(b))} · derrotado ${S.kills[k]} ${S.kills[k]===1?'vez':'veces'}</small>${st?`<em>${st==='aqui'?'Aquí ahora':'En otro pedestal'}</em>`:''}</button>`; }).join('')}</div>` : '<p class="tiny">Aún no has derrotado a ningún jefe.</p>'}
     ${cur ? `<div class="row" style="justify-content:center; margin-top:10px"><button class="btn sm" data-act="pedset" data-v="${i}:">Dejar el pedestal vacío</button></div>` : ''}`; };
+
+// ---- v4.13 · Logros al día, aviso de encuentros, pantallas de premio y pestañas de 4 ----
+// Logros: «Grietas» en vez de «Puertas» (salvo la Roja), Armería en piezas reales, runas y sombras actualizadas
+for (const a of ACHS) { if (/Puerta(s)?/.test(a.n + a.how) && !/Roja/.test(a.n + a.how)) { a.n = a.n.replace(/Puertas/g,'Grietas').replace(/Puerta/g,'Grieta'); a.how = a.how.replace(/Puertas/g,'Grietas').replace(/Puerta/g,'Grieta'); } }
+for (const k in TITLES) if (/Puertas?/.test(TITLES[k]) && !/Roja|Última/.test(TITLES[k])) TITLES[k] = TITLES[k].replace(/Puertas/g,'Grietas').replace(/Puerta/g,'Grieta');
+const ARM_T = () => Object.keys(ITEMS).length;
+if (ACH.arm25) { ACH.arm25.how = `Descubre una cuarta parte de la Armería (${Math.ceil(ARM_T()*.25)} piezas)`; ACH.arm25.test = st=>[st.armN, Math.ceil(ARM_T()*.25)]; }
+if (ACH.arm50) { ACH.arm50.how = `Descubre la mitad de la Armería (${Math.ceil(ARM_T()*.5)} piezas)`; ACH.arm50.test = st=>[st.armN, Math.ceil(ARM_T()*.5)]; }
+if (ACH.arm100) { ACH.arm100.how = `Descubre las ${ARM_T()} piezas de la Armería`; ACH.arm100.test = st=>[st.armN, ARM_T()]; }
+if (ACH.runas12) ACH.runas12.how = 'Aprende 12 runas (sin contar las de evento)';
+if (ACH.ejercito) ACH.ejercito.how = `Extrae las ${HABITS.length} sombras`;
+TITLES.maestro_runico = 'Maestro Rúnico';
+ACHS.push(...[['runas30','col','Maestro Rúnico','Aprende las '+RUNES.length+' runas, también las de evento','maestro_runico',{cores:10},null, st=>[st.runesAll, RUNES.length]]].map(([id,fam,n,how,title,rw,cos,test])=>({id,fam,n,how,title,rw,cos,test})));
+for (const a of ACHS) ACH[a.id] = a;
+{ const _as = achStats; achStats = function(s){ const st = _as(s); st.armN = Object.keys(s.seen||{}).filter(id=>ITEMS[id]).length; st.runesAll = RUNES.filter(r=>runeLevel(s,r.id)).length; return st; }; }
+// Aviso de encuentro, como el de la misión urgente
+function encAlert(x){ const D = encData(x); const N = NPC[D.npc]; const R = N.reg ? REGIONS[N.reg] : null; const col = R ? R.c : '#c49bff';
+  const c = document.createElement('div'); c.className = 'malert enc'; c.id = 'malert'; c.style.setProperty('--ec', col);
+  c.innerHTML = `<div class="mabox" role="alertdialog" aria-modal="true" aria-label="Encuentro"><div class="maglitch" data-t="${D.chainName?'La historia continúa':'Un viajero te busca'}">${D.chainName?'La historia continúa':'Un viajero te busca'}</div>
+    <div class="mawin"><span class="enc-ic" style="color:${col}">${ic(N.ic)}</span><div class="mlabel" style="color:${col}">${R?esc(R.n):'Errante'}${D.chainName?' · ⛓️ '+esc(D.chainName)+' ('+D.stepN+'/'+D.steps+')':''}</div><h2 class="mname" style="font-size:24px">${esc(N.n)}</h2>
+      <p class="tiny" style="margin:0 0 8px"><i>${esc(N.r)}</i></p><p style="margin:0 0 14px">${esc(D.t)}</p><p class="tiny" style="margin:0 0 16px">Te esperará en el Cuartel hasta medianoche.</p>
+      <div class="row" style="justify-content:center"><button class="btn primary" data-act="encalert" data-v="go">Ir al Cuartel</button><button class="btn" data-act="encalert" data-v="later">Más tarde</button></div></div></div>`;
+  document.body.appendChild(c); }
+setInterval(()=>{ if (typeof S === 'undefined' || !S || !S.enc || document.getElementById('malert') || document.getElementById('cine') || SHOWING || document.hidden) return;
+  encTick(S); const x = (S.enc.cur||[]).find(y=>!y.alerted); if (!x) return; x.alerted = 1; save(); encAlert(x); }, 2000);
+// Pestañas de cuatro divisiones: icono encima y texto debajo
+{ const _st = shTabs; shTabs = function(){ return _st().replace(/Expediciones · (\d+)/, 'Expediciones <span class="badge">$1</span>'); }; }
 
 function boot(){
   setInterval(tickTimers, 1000);
