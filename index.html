@@ -320,7 +320,7 @@ main{padding:4px 14px 20px}
 .rise{width:180px; height:180px; margin:10px auto; color:#05030c; filter:drop-shadow(0 0 16px var(--vio)) drop-shadow(0 0 40px var(--vio)); animation:riseUp 2.4s cubic-bezier(.2,.8,.2,1)}
 .rise .ic{width:100%; height:100%} .rise .ic path{fill:#05030c; stroke:var(--vio2); stroke-width:3px; paint-order:stroke}
 @keyframes riseUp{0%{transform:translateY(80px) scaleY(.2); opacity:0; filter:blur(8px)} 70%{opacity:1; filter:drop-shadow(0 0 16px var(--vio)) drop-shadow(0 0 40px var(--vio))} 100%{transform:none}}
-#fxcanvas{position:fixed; inset:0; z-index:101; pointer-events:none}
+#fxcanvas{position:fixed; inset:0; width:100vw; height:100vh; z-index:101; pointer-events:none}
 .onb{min-height:100vh; display:grid; place-items:center; padding:24px 18px}
 .onb .box{width:100%}
 .field input,.field select{width:100%; max-width:100%}
@@ -1133,6 +1133,27 @@ button.ptile{cursor:pointer}
 .malert.enc .maglitch{color:var(--ec) !important; text-shadow:0 0 18px color-mix(in srgb, var(--ec) 60%, transparent) !important}
 .malert.enc .maglitch::before, .malert.enc .maglitch::after{display:none}
 .malert.enc .enc-ic{display:flex; justify-content:center; font-size:54px; margin:0 0 6px; filter:drop-shadow(0 0 14px currentColor)}
+
+/* v5.1 · Resumen de expedición */
+.xr{display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center}
+.xr-reg{display:inline-block; padding:2px 10px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--rc); border:1px solid color-mix(in srgb, var(--rc) 50%, transparent); background:color-mix(in srgb, var(--rc) 10%, transparent)}
+.xr-ic{position:relative; display:grid; place-items:center; width:108px; height:108px; margin:6px 0 2px; border-radius:50%; font-size:64px}
+.xr.ok .xr-ic{color:#c9b6ff; background:radial-gradient(circle, rgba(169,139,255,.35), transparent 70%); filter:drop-shadow(0 0 18px rgba(169,139,255,.8))}
+.xr.ko .xr-ic{color:#7d7f8c; background:radial-gradient(circle, rgba(255,80,90,.18), transparent 70%); filter:grayscale(.6)}
+.xr-seal{position:absolute; right:4px; bottom:6px; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; font-size:20px; font-weight:800}
+.xr.ok .xr-seal{background:var(--ok, #3ddc97); color:#06140d; box-shadow:0 0 14px rgba(61,220,151,.8)} .xr.ko .xr-seal{background:var(--red); color:#fff; box-shadow:0 0 14px rgba(255,80,90,.8)}
+.xr-title{font-family:var(--f-ep); font-size:28px; line-height:1.1} .xr.ok .xr-title{color:#d8c9ff; text-shadow:0 0 18px rgba(169,139,255,.7)} .xr.ko .xr-title{color:#ff7a85; text-shadow:0 0 14px rgba(255,80,90,.5)}
+.xr-dest{font-size:13px; color:var(--tx2)}
+.xr-team{display:flex; gap:14px; justify-content:center; margin:6px 0 2px}
+.xr-sh{display:flex; flex-direction:column; align-items:center; gap:2px; font-size:28px} .xr-sh small{font-size:9.5px; color:var(--tx2)}
+.xr.ok .xr-sh{color:#c49bff; filter:drop-shadow(0 0 8px rgba(169,139,255,.7))} .xr.ko .xr-sh{color:#6c6e7c; opacity:.7}
+.xr-msg{max-width:300px; padding:8px 12px; font-size:13.5px; border:1px solid; display:flex; flex-direction:column; gap:3px} .xr-msg small{font-size:11px; color:var(--tx2)}
+.xr.ok .xr-msg{border-color:rgba(169,139,255,.5); background:rgba(169,139,255,.08)} .xr.ko .xr-msg{border-color:rgba(255,80,90,.55); background:rgba(255,80,90,.08)}
+.xr.ko .xr-loot{opacity:.6; filter:grayscale(.4)}
+.xr-extras{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:4px}
+.xr-chip{display:flex; align-items:center; gap:8px; padding:6px 10px; text-align:left; border:1px solid} .xr-chip .ic{font-size:22px} .xr-chip b{display:block; font-size:12.5px} .xr-chip small{font-size:11px; color:var(--tx2)}
+.xr-chip.frag{border-color:rgba(79,210,200,.6); background:rgba(79,210,200,.1)} .xr-chip.frag .ic{color:#4fd2c8; filter:drop-shadow(0 0 6px #4fd2c8)}
+.xr-chip.fav{border-color:color-mix(in srgb, var(--rc) 60%, transparent); background:color-mix(in srgb, var(--rc) 10%, transparent)} .xr-chip.fav .ic{color:var(--rc)}
 </style>
 </head>
 <body>
@@ -4613,7 +4634,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '5.0.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '5.1.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -5251,8 +5272,18 @@ function showNext(){
   else if (e.type==='ach') { pushLog(S, 'Logro: '+e.ids.map(id=>ACH[id].n).join(', ')+'.'); cine(achCine(e.ids), {color:'gold', n:150}); }
   else if (e.type==='mission') { const M = MISSION[e.m.id]; pushLog(S, 'Misión urgente completada: '+M.n+'.');
     cine(`<div class="big-num red" style="font-size:34px">Misión completada</div><div class="sysmsg" style="margin-top:14px; border-color:var(--red)">${esc(M.n)}. El Sistema reconoce tu esfuerzo.</div>${lootCards(e.loot)}`, {color:'red', n:120}); }
-  else if (e.type==='exp') { const D = DEST[e.r.e.dest]; pushLog(S, 'Expedición, '+D.n+': '+(e.r.ok?'éxito':'fracaso')+'.');
-    cine(`<span class="expic big" style="color:var(--vio)">${ic(D.ic)}</span><div class="big-num vio" style="font-size:32px">${e.r.ok?'Expedición completada':'Expedición fallida'}</div><div class="sysmsg" style="margin-top:14px; border-color:var(--vio)">${e.r.ok?'Tus sombras han vuelto '+D.de+' '+esc(D.n.replace(/^(La|El) /,''))+' con el botín.':'Tus sombras han vuelto '+D.de+' '+esc(D.n)+' con las manos casi vacías: solo un 25 % del botín.'}</div>${lootCards(e.r.loot)}${e.r.frag?`<div class="sysmsg" style="margin-top:10px; border-color:#4fd2c8">📔 Fragmento del Diario de ${esc(REG_NAME(e.r.frag.reg))} · ${e.r.frag.n}/10</div>`:''}${e.r.fav?`<div class="tiny" style="margin-top:6px; color:var(--tx2)">Favor: +${e.r.fav.n} ${esc(REG_NAME(e.r.fav.reg))}</div>`:''}`, {color:'vio', n:e.r.ok?140:40, smoke:true}); }
+  else if (e.type==='exp') { const R0 = e.r; const D = DEST[R0.e.dest]; const ok = R0.ok; const RG = D.reg && REGIONS[D.reg] ? REGIONS[D.reg] : null; const rc = RG ? RG.c : '#a98bff';
+    pushLog(S, 'Expedición, '+D.n+': '+(ok?'éxito':'fracaso')+'.');
+    const team = (R0.e.team||[]).map(x=>SHADOWS[x] ? `<span class="xr-sh">${ic(SHADOWS[x][2])}<small>${esc(SHADOWS[x][0].split(',')[0])}</small></span>` : '').join('');
+    const extras = (R0.frag ? `<div class="xr-chip frag">${ic('spell-book')}<span><b>Fragmento del Diario</b><small>${esc(REG_NAME(R0.frag.reg))} · ${R0.frag.n}/10</small></span></div>` : '') + (R0.fav ? `<div class="xr-chip fav" style="--rc:${REGIONS[R0.fav.reg].c}">${ic('laurel-crown')}<span><b>+${R0.fav.n} de favor</b><small>${esc(REG_NAME(R0.fav.reg))}</small></span></div>` : '');
+    cine(`<div class="xr ${ok?'ok':'ko'}" style="--rc:${rc}">
+      <div class="xr-head"><span class="xr-reg">${RG?esc(RG.n):''}${R0.e.lv!=null?' · Nivel '+LV_ROMAN[R0.e.lv]:''}</span></div>
+      <div class="xr-ic">${ic(D.ic)}<span class="xr-seal">${ok?'✓':'✗'}</span></div>
+      <div class="xr-title">${ok?'¡Expedición completada!':'Expedición fallida'}</div>
+      <div class="xr-dest">${esc(D.n)}</div>
+      <div class="xr-team">${team}</div>
+      <div class="xr-msg"><span>${ok ? 'Tus sombras vuelven con todo el botín.' : 'Tus sombras vuelven heridas y casi con las manos vacías: <b>solo el 25 % del botín</b>.'}</span>${R0.e.ch!=null?`<small>Probabilidad de éxito: ${R0.e.ch} %</small>`:''}</div>
+      <div class="xr-loot">${lootCards(R0.loot)}</div>${extras?`<div class="xr-extras">${extras}</div>`:''}</div>`, {color: ok?'vio':'red', n: ok?140:24, smoke: ok}); }
   else if (e.type==='class') { cine(`<div class="rise" style="filter:drop-shadow(0 0 16px var(--gold))">${ic(CLASSES[e.cls].ic)}</div><div class="big-num gold" style="font-size:38px">${esc(e.adv?CLASSES[e.cls].adv:CLASSES[e.cls].n)}</div><div class="sysmsg" style="margin-top:14px">Cambio de clase completado.</div>`, {color:'gold', n:160}); }
   else { SHOWING = false; showNext(); }
 }
