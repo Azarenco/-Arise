@@ -4613,7 +4613,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '4.13.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '5.0.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -5252,7 +5252,7 @@ function showNext(){
   else if (e.type==='mission') { const M = MISSION[e.m.id]; pushLog(S, 'Misión urgente completada: '+M.n+'.');
     cine(`<div class="big-num red" style="font-size:34px">Misión completada</div><div class="sysmsg" style="margin-top:14px; border-color:var(--red)">${esc(M.n)}. El Sistema reconoce tu esfuerzo.</div>${lootCards(e.loot)}`, {color:'red', n:120}); }
   else if (e.type==='exp') { const D = DEST[e.r.e.dest]; pushLog(S, 'Expedición, '+D.n+': '+(e.r.ok?'éxito':'fracaso')+'.');
-    cine(`<span class="expic big" style="color:var(--vio)">${ic(D.ic)}</span><div class="big-num vio" style="font-size:32px">${e.r.ok?'Expedición completada':'Expedición fallida'}</div><div class="sysmsg" style="margin-top:14px; border-color:var(--vio)">${e.r.ok?'Tus sombras han vuelto '+D.de+' '+esc(D.n.replace(/^(La|El) /,''))+' con el botín.':'Tus sombras han vuelto '+D.de+' '+esc(D.n)+' con las manos casi vacías: solo un 25 % del botín.'}</div>${lootCards(e.r.loot)}`, {color:'vio', n:e.r.ok?140:40, smoke:true}); }
+    cine(`<span class="expic big" style="color:var(--vio)">${ic(D.ic)}</span><div class="big-num vio" style="font-size:32px">${e.r.ok?'Expedición completada':'Expedición fallida'}</div><div class="sysmsg" style="margin-top:14px; border-color:var(--vio)">${e.r.ok?'Tus sombras han vuelto '+D.de+' '+esc(D.n.replace(/^(La|El) /,''))+' con el botín.':'Tus sombras han vuelto '+D.de+' '+esc(D.n)+' con las manos casi vacías: solo un 25 % del botín.'}</div>${lootCards(e.r.loot)}${e.r.frag?`<div class="sysmsg" style="margin-top:10px; border-color:#4fd2c8">📔 Fragmento del Diario de ${esc(REG_NAME(e.r.frag.reg))} · ${e.r.frag.n}/10</div>`:''}${e.r.fav?`<div class="tiny" style="margin-top:6px; color:var(--tx2)">Favor: +${e.r.fav.n} ${esc(REG_NAME(e.r.fav.reg))}</div>`:''}`, {color:'vio', n:e.r.ok?140:40, smoke:true}); }
   else if (e.type==='class') { cine(`<div class="rise" style="filter:drop-shadow(0 0 16px var(--gold))">${ic(CLASSES[e.cls].ic)}</div><div class="big-num gold" style="font-size:38px">${esc(e.adv?CLASSES[e.cls].adv:CLASSES[e.cls].n)}</div><div class="sysmsg" style="margin-top:14px">Cambio de clase completado.</div>`, {color:'gold', n:160}); }
   else { SHOWING = false; showNext(); }
 }
@@ -5598,7 +5598,7 @@ function addFrag(s, reg, n){ const c = campInit(s); const before = c.frag[reg]||
 function campSync(s){ const c = campInit(s); const k = totalKills(s); if (k > (c.gk||0)) { addFrag(s, campActReg(s), k - (c.gk||0)); c.gk = k; } return c; }
 // Fragmentos de las expediciones (la 3.ª sin encontrar nada, garantizado)
 { const _col = collectExp; collectExp = function(s, id){ const e = (s.exps||[]).find(x=>x.id===id); const r = _col(s, id); if (e && DEST[e.dest] && DEST[e.dest].reg && (!r || r.ok !== false)) { const reg = DEST[e.dest].reg; const c = campInit(s);
-    if ((c.frag[reg]||0) < 10) { const p = 0.30 + 0.10*(e.lv||0); if (Math.random() < p || (c.pity[reg]||0) >= 2) { addFrag(s, reg, 1); c.pity[reg] = 0; } else c.pity[reg] = (c.pity[reg]||0) + 1; } } return r; }; }
+    if ((c.frag[reg]||0) < 10 && regRevealed(s, reg)) { c.fday = c.fday || {}; if (c.fday[reg] !== today()) { const hrs = Math.max(1, Math.round((e.end - e.start)/36e5)); const p = fragChance(hrs) + 0.03*(e.lv||0); if (Math.random() < p || (c.pity[reg]||0) >= 4) { addFrag(s, reg, 1); c.pity[reg] = 0; c.fday[reg] = today(); if (r && typeof r === 'object') r.frag = {reg, n:c.frag[reg]}; } else c.pity[reg] = (c.pity[reg]||0) + 1; } } } return r; }; }
 // ---- Disponibilidad: requisitos + 1 capítulo por semana (con recuperación de las semanas ya jugadas) ----
 const weeksPlayed = s => Math.floor((dparse(today()) - dparse(s.start)) / (7*864e5)) + 1;
 function capReqs(s, cap){ const c = campInit(s); const R = cap.req||{}; const out = [];
@@ -5665,7 +5665,7 @@ for (const a of ACHS) ACH[a.id] = a;
 
 // ---- Interfaz: Campaña (pestaña de la Grieta) ----
 { const _gt = gateTabs; gateTabs = function(){ const h = _gt(); const ready = CAMP.some(x=>capState(S,x)==='ready');
-    return h.replace(/<\/div>$/, `<button data-act="gatet" data-v="campana" aria-pressed="${GATET==='campana'}">${ic('book-cover')}Campaña${ready?' <span class="badge">!</span>':''}</button></div>`); };
+    return h.replace(/<\/div>$/, `<button data-act="gatet" data-v="campana" aria-pressed="${GATET==='campana'}">${ic('spell-book')}Campaña${ready?' <span class="badge">!</span>':''}</button></div>`); };
   const _sp = screenPuerta; screenPuerta = function(){ return GATET==='campana' ? gateTabs() + screenCampana() : _sp(); }; }
 function screenCampana(){ const c = campSync(S); const read = Object.keys(c.read).length;
   let h = `<div class="sys-title"><h1>La Campaña del Cazador</h1><span>${read}/${CAMP_TOTAL} capítulos</span></div>
@@ -5681,7 +5681,7 @@ function screenCampana(){ const c = campSync(S); const read = Object.keys(c.read
         : st==='week' ? `<span class="tiny">✓ Requisitos cumplidos · disponible la semana que viene (1 capítulo por semana)</span>`
         : st==='req' ? `<div class="reqs">${reqs.map(r=>`<span class="${r[1]?'ok':''}">${r[1]?'✓':'○'} ${esc(r[0])} <em>${esc(r[2])}</em></span>`).join('')}</div>` : ''}</div>`; });
     h += `</section>`; }
-  h += `<section class="win"><div class="wh">${ic('treasure-map')}<h2>Diario de exploración</h2></div><p class="tiny" style="margin:-4px 0 8px">Los fragmentos salen de las expediciones: cada una puede darte uno de su región (30 % + 10 % por nivel; la 3.ª seguida sin suerte, seguro).</p><div class="diar">
+  h += `<section class="win"><div class="wh">${ic('treasure-map')}<h2>Diario de exploración</h2></div><p class="tiny" style="margin:-4px 0 8px">Los fragmentos salen de las expediciones a regiones cuyo acto ya ha empezado: más probables cuanto más largas (6 % la de 1 h, 25 % la de 8 h, +3 % por nivel), la 5.ª seguida sin suerte es segura, y como mucho uno por región al día.</p><div class="diar">
     ${REG_ORDER.map(r=>{ const R = REGIONS[r]; const n = c.frag[r]||0; return `<button class="diab" style="--rc:${R.c}" data-act="diario" data-v="${r}">${ic(R.ic)}<b>${esc(R.n)}</b><span class="camp-bar"><i style="width:${n*10}%"></i></span><small>${n}/10</small></button>`; }).join('')}</div></section>`;
   return h; }
 function diarioSheet(r){ const c = campInit(S); delete c.newFrag; const n = c.frag[r]||0; const R = REGIONS[r];
@@ -5893,8 +5893,8 @@ for (const r of REG_ORDER) { TITLES['amigo_'+r] = 'Amigo de '+REG_NAME(r); TITLE
 function encInit(s){ s.enc = s.enc || {cur:[], done:{}, chain:{}, rep:{}, rw:{}, wk:{}, log:[]}; for (const k of ['cur','log']) s.enc[k] = s.enc[k]||[]; for (const k of ['done','chain','rep','rw','wk']) s.enc[k] = s.enc[k]||{}; return s.enc; }
 function addRep(s, rep){ const e = encInit(s); for (const [r,v] of Object.entries(rep||{})) e.rep[r] = Math.max(0, (e.rep[r]||0) + v); }
 // Favor por capítulos de la región y por expediciones
-{ const _rc = readCap; readCap = function(s, id, ch){ const r = _rc(s, id, ch); const cap = CAMP.find(x=>x.id===id); if (r.ok && cap && cap.reg) addRep(s, {[cap.reg]:50}); return r; }; }
-{ const _col = collectExp; collectExp = function(s, id){ const e = (s.exps||[]).find(x=>x.id===id); const r = _col(s, id); if (e && DEST[e.dest] && DEST[e.dest].reg) addRep(s, {[DEST[e.dest].reg]:5}); return r; }; }
+{ const _rc = readCap; readCap = function(s, id, ch){ const r = _rc(s, id, ch); const cap = CAMP.find(x=>x.id===id); if (r.ok && cap && cap.reg) addRep(s, {[cap.reg]:60}); return r; }; }
+{ const _col = collectExp; collectExp = function(s, id){ const e = (s.exps||[]).find(x=>x.id===id); const r = _col(s, id); if (e && DEST[e.dest] && DEST[e.dest].reg) { const rg = DEST[e.dest].reg; if (regRevealed(s, rg)) { const ee = encInit(s); const key = rg+'|'+today(); ee.fday = Object.fromEntries(Object.entries(ee.fday||{}).filter(([k])=>k.endsWith(today()))); const used = ee.fday[key]||0; const g = Math.min(Math.max(1, Math.floor(Math.round((e.end - e.start)/36e5)/2)), 8 - used); if (g > 0) { addRep(s, {[rg]:g}); ee.fday[key] = used + g; if (r && typeof r === 'object') r.fav = {reg:rg, n:g}; } } } return r; }; }
 // Cofres legendarios: piezas del acto que aún no tienes
 const legOwned = (s, id) => s.inv.some(x=>x.id===id) || (s.seen||{})[id];
 function favClaim(s, r, tier, pick){ const e = encInit(s); const key = r+':'+tier; if (e.rw[key]) return {ok:false, why:'Ya lo reclamaste'}; if (favRank(e.rep[r]||0) < tier) return {ok:false, why:'Aún no tienes ese rango'};
@@ -5915,7 +5915,7 @@ function encTick(s){ const e = encInit(s); const t = today(); e.cur = e.cur.filt
   const activeChain = CHAINS.find(c=>e.chain[c.id] && e.chain[c.id].step < c.steps.length && !e.chain[c.id].end);
   let pickE = null;
   if (activeChain && !(e.chain[activeChain.id].last === ws)) pickE = {chain:activeChain.id, step:e.chain[activeChain.id].step};
-  else { const freshChain = CHAINS.filter(c=>!e.chain[c.id]); const loose = ENC.filter(x=>!e.done[x.id]);
+  else { const freshChain = CHAINS.filter(c=>!e.chain[c.id]); const loose = ENC.filter(x=>!e.done[x.id] || (dparse(today()) - dparse(e.done[x.id])) >= 84*864e5);
     const r = hashStr(t+'|encpick') % 100;
     if (freshChain.length && (r < 35 || !loose.length)) pickE = {chain:freshChain[hashStr(t+'c') % freshChain.length].id, step:0};
     else if (loose.length) pickE = {id:loose[hashStr(t+'l') % loose.length].id};
@@ -5926,7 +5926,7 @@ function encResolve(s, idx, oi){ const e = encInit(s); const x = e.cur[idx]; if 
   const c = o.c||{}; if ((c.gold && s.gold < c.gold) || (c.bayas && (s.bayas||0) < c.bayas) || (c.ess && s.ess < c.ess)) return {ok:false, why:'No tienes suficiente para esto'};
   if (c.gold) s.gold -= c.gold; if (c.bayas) s.bayas -= c.bayas; if (c.ess) s.ess -= c.ess;
   const win = o.p == null || Math.random() < o.p; const text = win ? o.ok : (o.ko || o.ok);
-  const rep = win ? o.rep : Object.fromEntries(Object.entries(o.rep||{}).map(([k,v])=>[k, v>0 ? Math.round(v/2) : v])); addRep(s, rep);
+  const rep0 = win ? o.rep : Object.fromEntries(Object.entries(o.rep||{}).map(([k,v])=>[k, v>0 ? Math.round(v/2) : v])); const rep = Object.fromEntries(Object.entries(rep0||{}).map(([k,v])=>[k, v>0 ? Math.round(v*1.2) : v])); addRep(s, rep);
   let loot = null; if (win && o.loot) { const L = Object.assign({gold:0, ess:0, cores:0, frags:0, items:[], runes:[], eggs:[]}, o.loot); if (L.bayas) { petInit(s); s.bayas += L.bayas; delete L.bayas; } loot = grantLoot(s, L, 'Encuentro'); }
   if (x.chain) { const C = CHAINS.find(cc=>cc.id===x.chain); const ch = e.chain[C.id] = e.chain[C.id] || {step:0};
     if (o.end) ch.end = 1; else if (o.next) { ch.step = x.step + 1; ch.last = wstart(today()); } else { ch.step = C.steps.length; ch.done = today(); } }
@@ -5951,17 +5951,17 @@ function encPanel(){ const e = encInit(S); if (!e.cur.length) return '';
       <p class="tiny" style="margin:6px 0 0">Se marchará a medianoche si no decides.</p></section>`; }).join(''); }
 { const _cu = screenCuartel; screenCuartel = function(){ encTick(S); const h = _cu(); return h.replace('<section', encPanel() + '<section'); }; }
 // ---- Interfaz: Favor (Misiones → Favor) ----
-{ const _ht = hoyTabs; hoyTabs = function(){ const e = encInit(S); const claim = REG_ORDER.some(r=>[1,2,3,4,5].some(t=>favRank(e.rep[r]||0)>=t && !e.rw[r+':'+t]));
+{ const _ht = hoyTabs; hoyTabs = function(){ const e = encInit(S); const claim = REG_ORDER.some(r=>[1,2,3,4,5].some(t=>favClaimable(S,r,t)));
     return _ht().replace(/<\/div>$/, `<button data-act="hoyt" data-v="favor" aria-pressed="${HOYT==='favor'}">${ic('laurel-crown')}Favor${claim?' <span class="badge">!</span>':''}</button></div>`); };
   const _sh = screenHoy; screenHoy = function(){ return HOYT==='favor' ? hoyTabs() + screenFavor() : _sh(); }; }
 function screenFavor(){ const e = encInit(S);
-  let h = `<div class="sys-title"><h1>Favor de las regiones</h1></div><p class="tiny" style="margin:-6px 0 10px">Ganas favor con los encuentros, las cadenas, los capítulos de la Campaña de cada región y sus expediciones.</p>`;
+  let h = `<div class="sys-title"><h1>Favor de las regiones</h1></div><p class="tiny" style="margin:-6px 0 10px">Ganas favor con los encuentros, las cadenas, los capítulos de la Campaña de cada región y sus expediciones (+1 por cada 2 horas, hasta +8 al día por región, solo en regiones cuyo acto ya ha empezado). Los Cofres Legendarios se abren al completar el acto de su región.</p>`;
   for (const r of REG_ORDER) { const R = REGIONS[r]; const p = e.rep[r]||0; const k = favRank(p); const nx = FAV[k+1];
     h += `<section class="win favw" style="--sys:${R.c}"><div class="wh" style="color:${R.c}">${ic(R.ic)}<h2>${esc(R.n)}</h2><span class="tiny">${FAV[k][1]}</span></div>
       <div class="spread small"><span>${nf(p)} de favor</span><span class="tiny">${nx?`${nf(nx[0]-p)} para ${nx[1]}`:'Rango máximo'}</span></div>
       <span class="camp-bar" style="--gold:${R.c}"><i style="width:${nx?Math.min(100,(p-FAV[k][0])/(nx[0]-FAV[k][0])*100):100}%"></i></span>
-      <div class="favrw">${[1,2,3,4,5].map(t=>{ const got = e.rw[r+':'+t]; const can = k >= t && !got; const isChest = FAV_RW[t].k.startsWith('chest'); const pool = (REG_LEG[r]||[]).filter(id=>!legOwned(S,id));
-        return `<div class="frw ${got?'got':can?'can':''}"><span class="frk">${FAV[t][1]}</span><span class="frd">${esc(FAV_RW[t].d(r))}</span>${got?'<span class="tiny" style="color:var(--ok)">✓</span>':can?(isChest && pool.length?`<button class="btn sm gold" data-act="favchest" data-v="${r}:${t}">Abrir</button>`:`<button class="btn sm gold" data-act="favgo" data-v="${r}:${t}:">Reclamar</button>`):''}</div>`; }).join('')}</div></section>`; }
+      <div class="favrw">${[1,2,3,4,5].map(t=>{ const got = e.rw[r+':'+t]; const lockAct = FAV_RW[t].k.startsWith('chest') && !actDone(S, r); const can = k >= t && !got && !lockAct; const isChest = FAV_RW[t].k.startsWith('chest'); const pool = (REG_LEG[r]||[]).filter(id=>!legOwned(S,id));
+        return `<div class="frw ${got?'got':can?'can':''}"><span class="frk">${FAV[t][1]}</span><span class="frd">${esc(FAV_RW[t].d(r))}</span>${got?'<span class="tiny" style="color:var(--ok)">✓</span>':can?(isChest && pool.length?`<button class="btn sm gold" data-act="favchest" data-v="${r}:${t}">Abrir</button>`:`<button class="btn sm gold" data-act="favgo" data-v="${r}:${t}:">Reclamar</button>`):(lockAct && k >= t ? '<span class="tiny">🔒 Al completar su acto</span>' : '')}</div>`; }).join('')}</div></section>`; }
   if (e.log.length) h += `<section class="win"><div class="wh">${ic('scroll-unfurled')}<h2>Últimos encuentros</h2></div>${e.log.slice(0,8).map(([d,n,t])=>`<div class="frag"><b>${esc(NPC[n].n)} · ${esc(dLabel(d).split(' ').slice(0,3).join(' '))}</b><p>${esc(t)}</p></div>`).join('')}</section>`;
   return h; }
 function chestSheet(r, t){ const pool = (REG_LEG[r]||[]).filter(id=>!legOwned(S,id)); const R = REGIONS[r];
@@ -5973,7 +5973,7 @@ function diarioAll(){ const c = campInit(S); return `<h3>📔 El Diario entero</
 { const _sc2 = screenCampana; screenCampana = function(){ return _sc2().replace('<div class="diar">', `<button class="btn sm" data-act="diarioall" style="margin:0 0 8px">📔 Ver el Diario entero</button><div class="diar">`); }; }
 // ---- Tablón ----
 { const _ti = tablonItems; tablonItems = function(){ const it = _ti(); encTick(S); const e = encInit(S); if (e.cur.length) it.unshift(['scroll-unfurled', e.cur.length===1 ? 'Alguien te espera en el Cuartel' : e.cur.length+' personas te esperan en el Cuartel', 'hoy:cuartel', '#c49bff']);
-    if (REG_ORDER.some(r=>[1,2,3,4,5].some(t=>favRank(e.rep[r]||0)>=t && !e.rw[r+':'+t]))) it.push(['laurel-crown','Tienes un premio de Favor por reclamar','hoy:favor','#f4c652']); return it; }; }
+    if (REG_ORDER.some(r=>[1,2,3,4,5].some(t=>favClaimable(S,r,t)))) it.push(['laurel-crown','Tienes un premio de Favor por reclamar','hoy:favor','#f4c652']); return it; }; }
 // La Campaña ya no reparte fragmentos por Grietas: el texto de ayuda lo dice
 
 // ===================== ARISE v4.2 · ACTO II (KHAR'ADUN) Y ACTO III (MAH'ER) =====================
@@ -6078,7 +6078,7 @@ for (const cap of CAMP) if (cap.req && cap.req.kills) cap.req.kills = /c5$/.test
 function capPrevId(cap){ const i = CAMP.indexOf(cap); return i > 0 ? CAMP[i-1].id : null; }
 function killsSince(s, cap){ const c = campInit(s); const spent = CAMP.filter(x=>c.read[x.id] && x !== cap).reduce((a,x)=>a+((x.req||{}).kills||0), 0); return totalKills(s) - spent; }
 capReqs = function(s, cap){ const c = campInit(s); const R = cap.req||{}; const out = [];
-  if (R.kills) { const n = Math.max(0, killsSince(s, cap)); out.push([`Superar ${R.kills} ${R.kills===1?'Grieta nueva':'Grietas nuevas'} (las de capítulos anteriores ya están gastadas)`, n >= R.kills, `${Math.min(n,R.kills)}/${R.kills}`]); }
+  if (R.kills) { const n = Math.max(0, killsSince(s, cap)); out.push([`Superar ${R.kills} ${R.kills===1?'Grieta nueva':'Grietas nuevas'}`, n >= R.kills, `${Math.min(n,R.kills)}/${R.kills}`]); }
   if (R.rank) out.push([`Llegar al rango ${RANKS[R.rank]}`, curRank(s) >= R.rank, RANKS[curRank(s)]]);
   if (R.frag) out.push([`${R.frag[1]} fragmentos del Diario de ${REG_NAME(R.frag[0])}`, (c.frag[R.frag[0]]||0) >= R.frag[1], `${Math.min(c.frag[R.frag[0]]||0,R.frag[1])}/${R.frag[1]}`]);
   return out; };
@@ -6155,7 +6155,7 @@ function testTool2(v){ const e = encInit(S); const c = campInit(S);
   if (v==='gold') S.gold += 1000; if (v==='ess') S.ess += 200; if (v==='cores') S.cores += 20; if (v==='frags') S.frags += 5; if (v==='keys') S.keys = (S.keys||0) + 1;
   if (v==='lvl') { const L = levelInfo(S.xp).lvl; let x = S.xp; while (levelInfo(x).lvl < L + 5) x += 50; S.xp = x; }
   if (v==='kill') { const k = BOSSES.find(b=>!S.kills[b.id] && b.rank >= 0) || BOSSES[0]; S.kills[k.id] = (S.kills[k.id]||0) + 1; }
-  if (v==='enc') { const loose = ENC.filter(x=>!e.done[x.id]); e.cur.push({d:today(), id:(loose[0]||ENC[0]).id}); }
+  if (v==='enc') { const loose = ENC.filter(x=>!e.done[x.id] || (dparse(today()) - dparse(e.done[x.id])) >= 84*864e5); e.cur.push({d:today(), id:(loose[0]||ENC[0]).id}); }
   if (v==='chain') { const ch = CHAINS.find(x=>!e.chain[x.id]) || CHAINS[0]; e.cur.push({d:today(), chain:ch.id, step:(e.chain[ch.id]||{}).step||0}); }
   if (v==='rep') for (const r of REG_ORDER) e.rep[r] = (e.rep[r]||0) + 150;
   if (v==='diary') for (const r of REG_ORDER) c.frag[r] = Math.min(10, (c.frag[r]||0) + 3);
@@ -6532,6 +6532,149 @@ setInterval(()=>{ if (typeof S === 'undefined' || !S || !S.enc || document.getEl
   encTick(S); const x = (S.enc.cur||[]).find(y=>!y.alerted); if (!x) return; x.alerted = 1; save(); encAlert(x); }, 2000);
 // Pestañas de cuatro divisiones: icono encima y texto debajo
 { const _st = shTabs; shTabs = function(){ return _st().replace(/Expediciones · (\d+)/, 'Expediciones <span class="badge">$1</span>'); }; }
+
+// ===================== ARISE v5.0 · EQUILIBRIO DE DIARIO, FAVOR Y CAPÍTULOS + ENCUENTROS NUEVOS =====================
+// Regiones reveladas: su acto ya ha empezado (algún capítulo de la región leído)
+function regRevealed(s, reg){ const rd = ((s.camp||{}).read)||{}; return CAMP.some(x=>x.reg===reg && rd[x.id]); }
+function actDone(s, reg){ const rd = ((s.camp||{}).read)||{}; const caps = CAMP.filter(x=>x.reg===reg); return caps.length > 0 && caps.every(x=>rd[x.id]); }
+function fragChance(h){ return h >= 8 ? .25 : h >= 6 ? .20 : h >= 4 ? .15 : h >= 3 ? .12 : h >= 2 ? .09 : .06; }
+function favClaimable(s, r, t){ const e = encInit(s); if (favRank(e.rep[r]||0) < t || e.rw[r+':'+t]) return false; if (FAV_RW[t].k.startsWith('chest') && !actDone(s, r)) return false; return true; }
+// Cofres Legendarios: solo tras completar el acto de la región
+{ const _fc = favClaim; favClaim = function(s, r, tier, pick){ if (FAV_RW[tier] && FAV_RW[tier].k.startsWith('chest') && !actDone(s, r)) return {ok:false, why:`El cofre se abrirá al completar el acto de ${REG_NAME(r)}`}; return _fc(s, r, tier, pick); }; }
+// Ajuste del progreso ya jugado: los capítulos leídos pasan de +50 a +60 de favor
+{ const _cs = campSync; campSync = function(s){ const c = _cs(s); if (!c.mig50) { c.mig50 = 1; for (const id in c.read) { const cap = CAMP.find(x=>x.id===id); if (cap && cap.reg) addRep(s, {[cap.reg]:10}); } } return c; }; }
+
+// ---- 6 personajes nuevos (uno más por región) ----
+Object.assign(NPC, {
+  fenn:{n:'Fenn', r:'Guardabosques de Sylvaren', reg:'sylvaren', ic:'oak'},
+  samira:{n:'Samira', r:'Cartógrafa de las dunas', reg:'kharadun', ic:'telescope'},
+  marisol:{n:'Marisol', r:'Farolera del puerto', reg:'maher', ic:'candle-light'},
+  hrolf:{n:'Hrolf', r:'Cazador de lobos', reg:'velghar', ic:'torch'},
+  durga:{n:'Durga', r:'Matrona de las minas', reg:'brakar', ic:'volcano'},
+  lys:{n:'Lys', r:'Niña de la ciénaga', reg:'ulmorth', ic:'mushrooms'}
+});
+const ENC2 = [
+  // ---- Personajes nuevos: 3 encuentros cada uno ----
+  {id:'s_fen1', npc:'fenn', t:'Fenn ha encontrado huellas de algo enorme cerca del Claro de las Estrellas. No son de ningún animal que conozca.', o:[
+    {l:'Seguirlas con él', p:0.7, ok:'Llevan a un ciervo blanco del tamaño de un caballo, que os mira y se desvanece entre los árboles. Fenn no dice nada en todo el camino de vuelta.', ko:'Las huellas terminan en un arroyo. Sea lo que sea, sabe esconderse.', rep:{sylvaren:40}, loot:{ess:6}},
+    {l:'Marcar el sitio en su mapa', ok:'Fenn lo apunta con cuidado. —Volveremos cuando la luna esté llena.', rep:{sylvaren:20}}]},
+  {id:'s_fen2', npc:'fenn', t:'Unos cazadores furtivos han puesto trampas de hierro en la linde. Fenn no puede quitarlas todas solo.', o:[
+    {l:'Pasar la tarde desarmándolas', ok:'Desmontáis veintitrés trampas. Fenn funde el hierro y te regala una punta de flecha.', rep:{sylvaren:45}},
+    {l:'Pagar a dos ayudantes (40 de oro)', c:{gold:40}, ok:'Los ayudantes trabajan rápido. Fenn te da las gracias con un apretón que casi te rompe la mano.', rep:{sylvaren:35}}]},
+  {id:'s_fen3', npc:'fenn', t:'Fenn quiere enseñarte a moverte por el bosque sin que te oigan los árboles.', o:[
+    {l:'Aprender', ok:'Al tercer intento, un árbol viejo deja de susurrar tu nombre al pasar. Fenn sonríe por primera vez.', rep:{sylvaren:40}, loot:{bayas:6}},
+    {l:'Prefieres que te oigan', ok:'—Allá tú —dice Fenn—. Pero luego no te quejes de que te cuenten cosas.', rep:{sylvaren:10}}]},
+  {id:'k_sam1', npc:'samira', t:'Samira dibuja mapas del desierto, pero las dunas se mueven cada noche. Necesita a alguien que vigile mientras mide.', o:[
+    {l:'Vigilar toda la noche', ok:'Al amanecer tiene el mapa más exacto de Khar\'adun. Durará una semana, dice, pero qué semana.', rep:{kharadun:40}, loot:{gold:30}},
+    {l:'Prestarle una sombra', ok:'Tu sombra sujeta el farol sin cansarse. Samira la dibuja en una esquina del mapa.', rep:{kharadun:25}}]},
+  {id:'k_sam2', npc:'samira', t:'En uno de los mapas de Samira aparece un oasis que no existe. Lo dibujó dormida.', o:[
+    {l:'Ir a buscarlo', p:0.5, ok:'Existe. Al menos durante una hora. Bebes, llenas las cantimploras y, cuando miras atrás, ya no está.', ko:'Solo arena. Pero Samira insiste en que llegasteis tarde.', rep:{kharadun:40}, loot:{ess:10}},
+    {l:'Comprarle el mapa (30 de oro)', c:{gold:30}, ok:'Lo cuelgas en tu Refugio. A veces, el oasis cambia de sitio en el papel.', rep:{kharadun:30}}]},
+  {id:'k_sam3', npc:'samira', t:'Samira ha perdido su brújula en el Bazar. Sin ella no puede volver a su tienda.', o:[
+    {l:'Buscarla entre los puestos', p:0.7, ok:'La encuentras en el puesto de Ossian, que jura que «la había guardado para ella». Nadie le cree.', ko:'No aparece. Le prestas la tuya y te quedas sin saber dónde está el norte un día entero.', rep:{kharadun:40}},
+    {l:'Acompañarla tú a casa', ok:'Charláis todo el camino. Samira te enseña a orientarte por el olor de la arena.', rep:{kharadun:30}}]},
+  {id:'m_mar1', npc:'marisol', t:'Marisol enciende los faroles del puerto cada noche. Esta noche, uno no prende.', o:[
+    {l:'Subir a arreglarlo', ok:'Dentro del farol hay un nido de pájaros de niebla. Lo mueves con cuidado y el farol prende a la primera.', rep:{maher:40}},
+    {l:'Dejarlo apagado', ok:'Esa noche, un barco fantasma se pierde en la bahía. Marisol no te lo reprocha. No del todo.', rep:{maher:-10}}]},
+  {id:'m_mar2', npc:'marisol', t:'—Cada farol guarda la luz de alguien que no volvió del mar —dice Marisol—. ¿Quieres saber de quién es este?', o:[
+    {l:'Escuchar la historia', ok:'Era de su abuela. Pescaba recuerdos en el Puerto Fantasma hasta que un día pescó uno demasiado grande.', rep:{maher:40}, loot:{ess:5}},
+    {l:'Ayudarla a pulir los cristales', ok:'Trabajáis en silencio. Al terminar, la bahía brilla como no lo hacía en años.', rep:{maher:35}}]},
+  {id:'m_mar3', npc:'marisol', t:'Marisol necesita aceite para los faroles. El de Mah\'er se ha vuelto caro desde la tormenta.', o:[
+    {l:'Pagar el aceite (35 de oro)', c:{gold:35}, ok:'Los faroles arden toda la semana. Los pescadores te saludan al pasar.', rep:{maher:45}},
+    {l:'Traer grasa de Brak\'ar', ok:'Arde con un olor raro, pero arde. Marisol se ríe con ganas.', rep:{maher:25, brakar:10}}]},
+  {id:'v_hro1', npc:'hrolf', t:'Una manada de lobos de escarcha ronda el campamento de los refugiados liberados. Hrolf te pide ayuda.', o:[
+    {l:'Hacer guardia con él', p:0.65, ok:'Los lobos se acercan, os huelen y se marchan. Hrolf dice que es la primera vez que los ve dudar.', ko:'Un lobo se lleva un saco de provisiones. Nadie sale herido, pero Hrolf maldice toda la noche.', rep:{velghar:45}, loot:{gold:30}},
+    {l:'Dejarles comida lejos del campamento', c:{bayas:8}, ok:'Los lobos comen y se van. Hrolf no está seguro de que sea buena idea, pero funciona.', rep:{velghar:30}}]},
+  {id:'v_hro2', npc:'hrolf', t:'Hrolf talla figuras de lobos en hueso. Dice que la última que talle será la de su presa final.', o:[
+    {l:'Pedirle que te enseñe', ok:'Tu lobo parece un perro gordo. Hrolf lo guarda igualmente «para cuando necesite reírme».', rep:{velghar:35}},
+    {l:'Comprarle una figura (25 de oro)', c:{gold:25}, ok:'Un lobo aullando a una luna que no está. La pones en tu Refugio.', rep:{velghar:30}}]},
+  {id:'v_hro3', npc:'hrolf', t:'Hrolf ha encontrado un cachorro de lobo de escarcha solo en la nieve.', o:[
+    {l:'Ayudarle a cuidarlo', ok:'El cachorro crece rápido. Un día vuelve con su manada, pero cada invierno pasa a saludar.', rep:{velghar:50}},
+    {l:'Llevarlo de vuelta a la manada', p:0.6, ok:'La loba alfa lo recoge sin atacaros. Hrolf no se lo puede creer.', ko:'La manada no aparece. Hrolf se queda el cachorro, refunfuñando.', rep:{velghar:40}}]},
+  {id:'b_dur1', npc:'durga', t:'Durga dirige a los mineros de Brak\'ar. Un túnel se ha derrumbado con tres hombres dentro.', o:[
+    {l:'Cavar con ellos', p:0.8, ok:'Los sacáis vivos al anochecer. Durga te ofrece la mejor jarra de la mina.', ko:'Llegáis tarde para uno de ellos. Durga te da las gracias igualmente, con los ojos secos.', rep:{brakar:50}},
+    {l:'Mandar a tus sombras', ok:'Tus sombras no necesitan aire. Los mineros salen en una hora y miran a tus sombras con miedo y gratitud.', rep:{brakar:40}}]},
+  {id:'b_dur2', npc:'durga', t:'Los mineros han encontrado una veta de Núcleos de maná. Durga quiere repartirla bien.', o:[
+    {l:'Ayudar a contar y repartir', ok:'Nadie discute. Durga te da tu parte sin que la pidas.', rep:{brakar:35}, loot:{cores:2}},
+    {l:'Proponer guardarla para la aldea', ok:'Durga asiente despacio. —Por eso me caes bien.', rep:{brakar:45}}]},
+  {id:'b_dur3', npc:'durga', t:'Durga canta en la mina para que los mineros no se pierdan en la oscuridad. Hoy está afónica.', o:[
+    {l:'Cantar tú', ok:'Cantas fatal. Los mineros se ríen tanto que encuentran la salida guiándose por las carcajadas.', rep:{brakar:40}},
+    {l:'Prepararle un remedio (5 Bayas)', c:{bayas:5}, ok:'Al día siguiente, la voz de Durga retumba por todo Brak\'ar.', rep:{brakar:35}}]},
+  {id:'u_lys1', npc:'lys', t:'Lys tiene ocho años y habla con las sombras. Dice que la tuya tiene algo que decirte.', o:[
+    {l:'Escuchar', ok:'«Tiene hambre de cosas buenas», traduce Lys. «Dice que hoy has hecho muchas». No sabes qué contestar.', rep:{ulmorth:40}, loot:{ess:6}},
+    {l:'Decirle que es un juego', ok:'Lys se encoge de hombros. Tu sombra, a sus pies, parece decepcionada.', rep:{ulmorth:10}}]},
+  {id:'u_lys2', npc:'lys', t:'Lys se ha perdido en la niebla de la ciénaga. Su madre te pide ayuda.', o:[
+    {l:'Buscarla', p:0.75, ok:'La encuentras sentada en una roca, charlando con cuatro sombras que no son de nadie. Vuelve contigo sin protestar.', ko:'Tardas horas. Al final, es ella quien te encuentra a ti.', rep:{ulmorth:50}},
+    {l:'Pedir a tus sombras que la busquen', ok:'Tus sombras la traen en diez minutos. Lys dice que han sido «muy educadas».', rep:{ulmorth:40}}]},
+  {id:'u_lys3', npc:'lys', t:'Lys quiere que le enseñes a pelear «como los cazadores de verdad».', o:[
+    {l:'Enseñarle a esquivar', ok:'Es rapidísima. Te esquiva hasta el abrazo de despedida.', rep:{ulmorth:35}},
+    {l:'Enseñarle a esconderse', ok:'Desaparece en la niebla y tardas veinte minutos en encontrarla. Alumna aventajada.', rep:{ulmorth:35}, loot:{gold:15}}]},
+  // ---- Un encuentro más para cada personaje anterior ----
+  {id:'s_maer3', npc:'maerwen', t:'Maerwen quiere celebrar la Gran Inspiración, el día en que el bosque entero respira a la vez. Necesita velas.', o:[
+    {l:'Traer velas (25 de oro)', c:{gold:25}, ok:'Esa noche, cien velas tiemblan en el claro al mismo tiempo. Sientes al bosque respirar contigo.', rep:{sylvaren:45}},
+    {l:'Ayudar a preparar el claro', ok:'Barréis hojas hasta el anochecer. Maerwen tararea sin darse cuenta.', rep:{sylvaren:35}}]},
+  {id:'s_tob3', npc:'tobin', t:'Tobin ha construido una casa en un árbol y quiere que seas su primer invitado.', o:[
+    {l:'Subir (con cuidado)', p:0.7, ok:'La casa aguanta. Tobin te sirve té de bellotas. Está malísimo y te lo bebes entero.', ko:'Una tabla cede y acabas colgando de una rama. Tobin se ríe tanto que casi se cae él también.', rep:{sylvaren:40}},
+    {l:'Regalarle unas tablas buenas (20 de oro)', c:{gold:20}, ok:'La casa del árbol tiene ahora una ventana y un tejado de verdad.', rep:{sylvaren:35}}]},
+  {id:'k_zai3', npc:'zaira', t:'Zaira lleva tantos años vigilando que no recuerda la última vez que vio el mar.', o:[
+    {l:'Cubrir su guardia un día', ok:'Zaira se va a Mah\'er y vuelve con los pies llenos de arena mojada y una sonrisa nueva.', rep:{kharadun:45, maher:10}},
+    {l:'Traerle una concha de Mah\'er', ok:'La pone junto al fuego del vigía. Dice que se oye el mar si el viento sopla del oeste.', rep:{kharadun:30}}]},
+  {id:'k_oss3', npc:'ossian', t:'Ossian por fin puede andar sin vendas. Quiere invitarte a cenar en el Bazar.', o:[
+    {l:'Aceptar', ok:'Te presenta a medio Bazar como «el único que no me ha cobrado nunca». Te hacen descuentos durante semanas.', rep:{kharadun:40}, loot:{gold:25}},
+    {l:'Pedirle que invite a Zaira también', ok:'La cena acaba a las tantas. Zaira y Ossian discuten de precios hasta el amanecer.', rep:{kharadun:45}}]},
+  {id:'m_ner3', npc:'nerea', t:'Nerea ha conseguido aguantar la respiración un minuto entero. Quiere batir su récord con testigos.', o:[
+    {l:'Hacer de testigo', ok:'Un minuto y doce segundos. Nerea sale del agua gritando como si hubiera derrotado a un jefe.', rep:{maher:40}},
+    {l:'Retarla', p:0.3, ok:'Le ganas por un segundo. Nerea exige la revancha mañana. Y pasado.', ko:'Te pierdes a los cuarenta segundos. Nerea es implacable con tus burbujas.', rep:{maher:35}}]},
+  {id:'m_hol3', npc:'holt', t:'El capitán Holt quiere retirarse. Busca a alguien que se quede con su catalejo.', o:[
+    {l:'Aceptarlo', ok:'—A través de este catalejo vi la ciudad del horizonte —dice—. Cuídalo. Puede que un día la veas tú.', rep:{maher:45}, loot:{ess:8}},
+    {l:'Convencerle de que no se retire', ok:'Holt se ríe. —Un año más. Pero solo uno. —Lo dice todos los años.', rep:{maher:35}}]},
+  {id:'v_bra3', npc:'brann', t:'Brann ya puede hablar despacio. Quiere ver otra vez el sitio donde estaba su casa.', o:[
+    {l:'Acompañarle', ok:'Solo quedan cimientos bajo la nieve. Brann se arrodilla y encuentra una cuchara de madera. Llora sin hacer ruido.', rep:{velghar:50}},
+    {l:'Ayudarle a levantar un refugio allí', c:{gold:40}, ok:'Para el anochecer hay paredes y fuego. Brann duerme por primera vez en siglos.', rep:{velghar:55}}]},
+  {id:'v_yso3', npc:'ysolde', t:'Lady Ysolde quiere enseñarte el saludo de los duelistas de la corte, el que ya nadie recuerda.', o:[
+    {l:'Aprenderlo', ok:'Una reverencia, un giro de muñeca y la espada al corazón. Ysolde dice que lo haces casi con dignidad.', rep:{velghar:40}},
+    {l:'Pedirle que te cuente su primer duelo', ok:'Lo perdió contra el rey, cuando tenía doce años. Él la dejó ganar el segundo. Nunca se lo perdonó.', rep:{velghar:35}}]},
+  {id:'b_kur3', npc:'kurz', t:'Kurz quiere forjarte algo «de verdad», pero necesita que le ayudes con el fuelle durante horas.', o:[
+    {l:'Darle al fuelle', ok:'Acabas sin brazos y con una hebilla preciosa. Kurz dice que es «lo mínimo que sabe hacer».', rep:{brakar:45}, loot:{ess:8}},
+    {l:'Pagar a un ayudante (30 de oro)', c:{gold:30}, ok:'Kurz refunfuña porque «los de hoy no sudan», pero la forja sale bien.', rep:{brakar:30}}]},
+  {id:'b_emb3', npc:'ember', t:'Ember ha suspendido su examen de aprendiz por segunda vez. Está a punto de dejarlo.', o:[
+    {l:'Animarla a seguir', ok:'Lo intenta una tercera vez y aprueba. Kurz finge que no se emociona. Fracasa.', rep:{brakar:50}},
+    {l:'Ayudarla a practicar', p:0.7, ok:'Practicáis toda la semana. Su siguiente daga sale recta. Bastante recta.', ko:'La daga sale torcida otra vez, pero menos. Es un progreso.', rep:{brakar:40}}]},
+  {id:'u_ves3', npc:'vesper', t:'Vesper ha encontrado una sección de la Biblioteca que no estaba ayer. Le da miedo entrar sola.', o:[
+    {l:'Entrar con ella', p:0.6, ok:'Son libros de recetas. Miles. Alguien en Ul\'Morth tenía mucha hambre. Vesper se lleva tres.', ko:'La sección desaparece en cuanto cruzáis el umbral. Os encontráis en el pasillo de entrada, confusos.', rep:{ulmorth:40}, loot:{ess:6}},
+    {l:'Marcar la puerta y volver mañana', ok:'Al día siguiente sigue ahí. Vesper dice que es «buena señal». No explica por qué.', rep:{ulmorth:25}}]},
+  {id:'u_cie3', npc:'ciego', t:'El Hermano Ciego quiere aprender a leer con los dedos. Vesper le ha hecho un libro con relieve.', o:[
+    {l:'Ayudarle a practicar', ok:'Lee su primera frase tras horas de intentos: «Te veo». Se ríe por primera vez desde que lo conoces.', rep:{ulmorth:45}},
+    {l:'Traerle más libros', c:{gold:25}, ok:'Vesper los adapta todos. El Hermano tiene ahora una biblioteca entera para él.', rep:{ulmorth:35}}]},
+  {id:'e_ald3', npc:'aldric', t:'Aldric dice que conoció al primer cazador. Que caminaron juntos durante años.', o:[
+    {l:'Preguntarle cómo era', ok:'—Como tú —dice—. Pero más cansado. Y con una sombra que no paraba de hablar.', rep:{ulmorth:20, sylvaren:15}},
+    {l:'No creerle', ok:'Aldric sonríe. —Haces bien. Yo tampoco me creo a mí mismo a veces.', rep:{}}]},
+  {id:'e_roo3', npc:'rook', t:'Rook quiere dejar el contrabando y abrir una posada. Le falta dinero para el primer barril.', o:[
+    {l:'Invertir 50 de oro', c:{gold:50}, ok:'«La Caja sin Etiqueta» abre un mes después. Tienes cerveza gratis para siempre (en teoría).', rep:{kharadun:30, maher:30}},
+    {l:'Desearle suerte', ok:'—La suerte no paga barriles —dice Rook—. Pero gracias.', rep:{kharadun:10}}]},
+  {id:'e_bar3', npc:'bardo', t:'El Bardo sin nombre quiere componer una canción sobre tu Refugio.', o:[
+    {l:'Enseñárselo', ok:'Compone doce estrofas. Once son sobre tus mascotas. Una sobre el oro que gastaste en la Biblioteca.', rep:{sylvaren:10, kharadun:10, maher:10, velghar:10, brakar:10, ulmorth:10}, loot:{ess:5}},
+    {l:'Pedirle que hable de tus sombras', ok:'La canción es tan triste que tus sombras se quedan quietas a escucharla.', rep:{ulmorth:30}}]}
+];
+const CHAINS2 = [
+  {id:'c_ciervo', n:'El ciervo blanco', npc:'fenn', reg:'sylvaren', steps:[
+    {t:'Fenn está seguro: el ciervo blanco del Claro es el guardián del bosque. Y está herido.', o:[{l:'Ayudarle a seguir su rastro', next:true, ok:'Hay sangre plateada en las hojas. Va hacia la parte del bosque que aún está enferma.', rep:{sylvaren:50}}, {l:'Dejarlo en paz', end:true, ok:'Fenn asiente, decepcionado. —Los guardianes saben cuidarse. Supongo.', rep:{sylvaren:0}}]},
+    {t:'El rastro termina en un círculo de setas negras. El ciervo está en el centro, sin poder salir.', o:[{l:'Romper el círculo', p:0.6, next:true, ok:'Las setas se deshacen en polvo. El ciervo se levanta, os mira y se aleja despacio.', ko:'Las setas resisten, pero el ciervo consigue saltar por encima cuando las debilitas.', rep:{sylvaren:55}}, {l:'Pedir ayuda a Maerwen', next:true, ok:'Maerwen canta y las setas se apartan solas. El ciervo sale cojeando.', rep:{sylvaren:50}}]},
+    {t:'El ciervo blanco os espera en el Claro de las Estrellas. Inclina la cabeza ante ti.', o:[{l:'Tocarle la frente', ok:'Sientes el bosque entero bajo tus pies. Cuando el ciervo se va, Fenn llora y no lo disimula.', rep:{sylvaren:150}, loot:{ess:20, bayas:15}}, {l:'Inclinarte tú también', ok:'El ciervo se acerca, te roza el hombro y desaparece. Desde ese día, el bosque te abre los caminos.', rep:{sylvaren:170}, loot:{cores:2}}]}]},
+  {id:'c_mapa', n:'El mapa que se mueve', npc:'samira', reg:'kharadun', steps:[
+    {t:'Samira ha dibujado un mapa que cambia solo. Cada mañana, una línea nueva aparece hacia el norte.', o:[{l:'Seguir la línea', next:true, ok:'Te lleva a una piedra con el sol de Khar\'adun grabado. Alguien ha estado aquí hace poco.', rep:{kharadun:50}}, {l:'Quemar el mapa', end:true, ok:'Arde con llamas azules. Samira no vuelve a dibujar en una semana.', rep:{kharadun:-10}}]},
+    {t:'La línea del mapa ahora dibuja una ciudad entera bajo la arena. Samira no ha estado nunca allí.', o:[{l:'Excavar en el sitio', p:0.6, next:true, ok:'Bajo un palmo de arena aparece una calle empedrada. La ciudad existe.', ko:'Solo encuentras arena, pero el mapa añade una flecha: «más abajo».', rep:{kharadun:55}}, {l:'Preguntar a Ossian', next:true, ok:'Ossian palidece. —Ese mapa lo dibujó la escriba de la Emperatriz. Hace trescientos años.', rep:{kharadun:45}}]},
+    {t:'El mapa ha dejado de moverse. En el centro hay una frase escrita: «Gracias por mirar».', o:[{l:'Guardar el mapa en el Refugio', ok:'Lo enmarcas. A veces, de noche, una pequeña caravana cruza el papel.', rep:{kharadun:150}, loot:{gold:120}}, {l:'Devolverlo a la arena', ok:'El viento se lo lleva hacia las dunas. Samira dice que es lo correcto, y se le nota que le cuesta.', rep:{kharadun:170}, loot:{ess:15}}]}]},
+  {id:'c_manada', n:'La manada sin luna', npc:'hrolf', reg:'velghar', steps:[
+    {t:'Una manada de lobos ha dejado de aullar a la luna. Hrolf dice que eso solo pasa cuando algo los ha asustado de verdad.', o:[{l:'Investigar con él', next:true, ok:'Los lobos rodean una cueva y no se atreven a entrar.', rep:{velghar:50}}, {l:'No meterte', end:true, ok:'Hrolf va solo. Vuelve días después y no quiere hablar de ello.', rep:{velghar:-5}}]},
+    {t:'En la cueva hay cristales de Ithra que cantan la vieja canción: «Cierra la puerta, que viene la sombra».', o:[{l:'Romper los cristales', p:0.6, next:true, ok:'La canción se calla. Fuera, un lobo aúlla, tímido.', ko:'Rompes la mitad. La canción suena más bajita, pero sigue.', rep:{velghar:55}}, {l:'Cantarles otra canción', next:true, ok:'Cantas lo primero que se te ocurre. Los cristales dudan… y empiezan a repetir tu canción.', rep:{velghar:50}}]},
+    {t:'Esa noche, la manada vuelve a aullar. Hrolf te espera en lo alto de la colina.', o:[{l:'Aullar con ellos', ok:'Lo haces fatal. La manada contesta igualmente. Hrolf dice que ya eres «medio lobo».', rep:{velghar:150}, loot:{gold:100, frags:1}}, {l:'Escuchar en silencio', ok:'Hrolf te pasa una figura de lobo tallada. La última que hará, dice. Su presa final eras tú.', rep:{velghar:170}, loot:{ess:15}}]}]},
+  {id:'c_lys', n:'La niña que hablaba con sombras', npc:'lys', reg:'ulmorth', steps:[
+    {t:'Lys dice que una sombra sin dueño la sigue a todas partes. Que es pequeña y está triste.', o:[{l:'Ayudarla a hablar con ella', next:true, ok:'La sombra dice que busca a alguien. A un cazador que se fue hace mucho.', rep:{ulmorth:50}}, {l:'Llevar a Lys con el Hermano Ciego', end:true, ok:'El Hermano espanta a la sombra. Lys llora toda la tarde.', rep:{ulmorth:-10}}]},
+    {t:'La sombra pequeña lleva a Lys hasta la orilla de la ciénaga, frente a la Ciudadela del Eclipse.', o:[{l:'Acompañarlas', p:0.7, next:true, ok:'La sombra se para en la orilla y no se atreve a cruzar. Tiene miedo de lo que hay dentro.', ko:'La niebla os separa. Encuentras a Lys horas después, tranquila, con la sombra en brazos.', rep:{ulmorth:55}}, {l:'Avisar a Vesper', next:true, ok:'Vesper busca en los libros y palidece: es un eco de la Sombra Primera. Uno muy pequeño.', rep:{ulmorth:50}}]},
+    {t:'Lys te pide que decidas qué hacer con la sombra pequeña. Ella la quiere, pero sabe de dónde viene.', o:[{l:'Dejar que se quede con Lys', ok:'La sombra se acurruca a los pies de la niña. Desde entonces, Lys nunca tiene miedo en la niebla.', rep:{ulmorth:150}, loot:{ess:20, cores:1}}, {l:'Llevarla a tu Cuartel', ok:'La sombra pequeña se une a las tuyas. Lys te hace prometer que la cuidarás. Lo prometes.', rep:{ulmorth:170}, loot:{frags:2}}]}]}
+];
+ENC.push(...ENC2); for (const x of ENC2) ENC_BY[x.id] = x; CHAINS.push(...CHAINS2);
 
 function boot(){
   setInterval(tickTimers, 1000);
