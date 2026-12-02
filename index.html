@@ -12,7 +12,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
@@ -1171,6 +1170,9 @@ button.ptile{cursor:pointer}
 .shnext{padding:10px 12px; margin:0 0 8px; border:1px solid color-mix(in srgb, var(--vio) 40%, var(--line)); background:color-mix(in srgb, var(--vio) 7%, transparent)} .shnext.max{color:var(--gold); font-size:13px}
 .shguard{display:flex; align-items:center; gap:10px; padding:6px 12px; margin:0 0 10px; border:1px dashed var(--line)} .shguard span{letter-spacing:3px; color:var(--tx3)} .shguard small{font-size:11.5px; color:var(--tx2)}
 .shguard.warn{border-color:color-mix(in srgb, var(--red) 60%, transparent); background:color-mix(in srgb, var(--red) 7%, transparent)} .shguard.warn span{color:var(--red)}
+.xr-chip.gcap{border-color:rgba(244,198,82,.6); background:rgba(244,198,82,.08)} .xr-chip.gcap .ic{color:var(--gold)}
+.gcapw{padding:10px 12px; margin:0 0 12px}
+.gcapbar{display:block; height:7px; margin:6px 0 0; background:rgba(244,198,82,.15); border:1px solid rgba(244,198,82,.3)} .gcapbar i{display:block; height:100%; background:linear-gradient(90deg,#b8862b,var(--gold)); box-shadow:0 0 8px rgba(244,198,82,.6)} .gcapbar.full i{background:linear-gradient(90deg,#d0763a,#ffb35c)}
 </style>
 </head>
 <body>
@@ -3863,7 +3865,7 @@ function records(){
   // racha de días perfectos y de salas limpias
   let run = 0, best = 0, bestEnd = null, rr = 0, rbest = 0, rEnd = null;
   for (let d = S.start; d <= yest; d = addD(d,1)) { if (inEstasis(S,d)) continue;
-    if (DAILY.every(h=>fullDone(S,d,h.id))) { run++; if (run > best) { best = run; bestEnd = d; } } else run = 0;
+    if (DAILY.every(h=>fullDoneV(S,d,h.id))) { run++; if (run > best) { best = run; bestEnd = d; } } else run = 0;
     if (roomClear(S,d)) { rr++; if (rr > rbest) { rbest = rr; rEnd = d; } } else rr = 0; }
   if (best) R.streak = {v:best, d:bestEnd}; if (rbest) R.rooms = {v:rbest, d:rEnd};
   const fresh = d => d && (d >= addD(t,-1));
@@ -4651,7 +4653,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '5.2.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '5.4.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -5050,7 +5052,7 @@ function screenSombras(){
       <div class="small muted">${r.wage?'Sueldo de la Asociación: 5 de oro al día hasta tu primera sombra.':'Tus sombras farmean '+(Math.round(r.gold*10)/10).toLocaleString('es-ES')+' de oro y '+(Math.round(r.ess*10)/10).toLocaleString('es-ES')+' de Esencia al día.'}</div>
       <div class="row" style="margin-top:6px; gap:14px"><span class="g row" style="gap:4px">${ic('two-coins')}${nf(Math.floor(p.gold))}</span><span class="e row" style="gap:4px">${ic('chemical-drop')}${Math.floor(p.ess+(S.afk.ess||0))}</span><span class="tiny">${p.full?'Almacén lleno':'Lleno en '+Math.max(0,Math.ceil(24-p.hours))+' h'}</span></div>
       ${S.incense && S.incense > Date.now() ? `<div class="tiny" style="color:var(--gold)">Incienso de Sombras activo: farmeo doble ${Math.ceil((S.incense-Date.now())/3600e3)} h más.</div>` : ''}
-      ${p.capLeft<=0&&!r.wage&&p.rawGold>=1?'<div class="tiny">Tope semanal alcanzado: lo AFK no pasa del 50 % del oro ganado jugando.</div>':''}</div>
+      ${p.capLeft<=0&&!r.wage&&p.rawGold>=1?'<div class="tiny">Tope alcanzado: lo AFK no pasa del 50 % de tu Oro del Cazador de los últimos 7 días (hábitos, salas, semanas perfectas, jefes, misiones y niveles).</div>':''}</div>
     <button class="btn vio" data-act="afk">Recoger</button></div></section>
   ${S.frags?`<p class="small" style="margin:4px 2px">Tienes <b>${S.frags}</b> ${S.frags===1?'Fragmento':'Fragmentos'} de Sombra: tócale a una sombra sin extraer para sumarle 3 días.</p>`:''}
   <div class="sh-grid">`;
@@ -5292,7 +5294,7 @@ function showNext(){
   else if (e.type==='exp') { const R0 = e.r; const D = DEST[R0.e.dest]; const ok = R0.ok; const RG = D.reg && REGIONS[D.reg] ? REGIONS[D.reg] : null; const rc = RG ? RG.c : '#a98bff';
     pushLog(S, 'Expedición, '+D.n+': '+(ok?'éxito':'fracaso')+'.');
     const team = (R0.e.team||[]).map(x=>SHADOWS[x] ? `<span class="xr-sh">${ic(SHADOWS[x][2])}<small>${esc(SHADOWS[x][0].split(',')[0])}</small></span>` : '').join('');
-    const extras = (R0.frag ? `<div class="xr-chip frag">${ic('spell-book')}<span><b>Fragmento del Diario</b><small>${esc(REG_NAME(R0.frag.reg))} · ${R0.frag.n}/10</small></span></div>` : '') + (R0.fav ? `<div class="xr-chip fav" style="--rc:${REGIONS[R0.fav.reg].c}">${ic('laurel-crown')}<span><b>+${R0.fav.n} de favor</b><small>${esc(REG_NAME(R0.fav.reg))}</small></span></div>` : '');
+    const extras = (R0.gcap ? `<div class="xr-chip gcap">${ic('two-coins')}<span><b>${R0.gcap.got ? 'Oro recortado: '+nf(R0.gcap.got)+' de '+nf(R0.gcap.raw) : 'Oro: 0 de '+nf(R0.gcap.raw)}</b><small>Tus sombras ya habían traído en 7 días el tope de ${nf(R0.gcap.cap)} de oro (lo mismo que ganaste tú con tus hábitos). Lo que pasa del tope se pierde.</small></span></div>` : '') + (R0.frag ? `<div class="xr-chip frag">${ic('spell-book')}<span><b>Fragmento del Diario</b><small>${esc(REG_NAME(R0.frag.reg))} · ${R0.frag.n}/10</small></span></div>` : '') + (R0.fav ? `<div class="xr-chip fav" style="--rc:${REGIONS[R0.fav.reg].c}">${ic('laurel-crown')}<span><b>+${R0.fav.n} de favor</b><small>${esc(REG_NAME(R0.fav.reg))}</small></span></div>` : '');
     cine(`<div class="xr ${ok?'ok':'ko'}" style="--rc:${rc}">
       <div class="xr-head"><span class="xr-reg">${RG?esc(RG.n):''}${R0.e.lv!=null?' · Nivel '+LV_ROMAN[R0.e.lv]:''}</span></div>
       <div class="xr-ic">${ic(D.ic)}<span class="xr-seal">${ok?'✓':'✗'}</span></div>
@@ -5671,7 +5673,7 @@ if (typeof ITEM_LORE !== 'undefined') Object.assign(ITEM_LORE, {c_hoja:'La hoja 
 // ---- El Refugio del Cazador ----
 const REF_COST = [null, {g:150,e:10,c:0}, {g:400,e:25,c:1}, {g:900,e:50,c:3}, {g:1800,e:90,c:6}, {g:3500,e:150,c:10}];
 const REFUGIO = [
-  {id:'trofeos', n:'Sala de Trofeos', ic:'laurel-crown', c:'#f4c652', d:L=>`Todos tus golpes +${(L*0.5).toFixed(1).replace('.',',')} %, y +1 % por cada 5 jefes distintos derrotados`},
+  {id:'trofeos', n:'Sala de Trofeos', ic:'laurel-crown', c:'#f4c652', d:L=>{ const k = (typeof S!=='undefined' && S) ? distinctKills(S) : 0; const cur = Math.min(L, k*0.1); return `Cada jefe distinto derrotado suma +0,1 % a todos tus golpes, hasta +${L} %` + (k ? ` (llevas ${k}: +${cur.toFixed(1).replace('.',',')} %)` : ''); }},
   {id:'forja', n:'Forja', ic:'anvil', c:'#ff8a3d', d:L=>`Forjar cuesta un ${L*4} % menos de Esencia`},
   {id:'jardin', n:'Jardín de Criaturas', ic:'paw-heart', c:'#3ddc97', d:L=>`+${L} ${L===1?'Baya':'Bayas'} al limpiar la sala`},
   {id:'biblioteca', n:'Biblioteca', ic:'spell-book', c:'#a98bff', d:L=>`+${L*3} % de XP en lectura y chino`, need:s=>campInit(s).read.p0 ? null : 'Lee el Prólogo de la Campaña'},
@@ -5686,7 +5688,7 @@ function refUpgrade(s, id){ const R = REFUGIO.find(x=>x.id===id); if (!R) return
   if (s.gold < C.g || s.ess < C.e || s.cores < C.c) return {ok:false, why:'Te faltan materiales'}; s.gold -= C.g; s.ess -= C.e; s.cores -= C.c; s.ref = s.ref||{}; s.ref[id] = L+1; return {ok:true, lv:L+1}; }
 const distinctKills = s => Object.keys(s.kills||{}).filter(k=>s.kills[k]>0).length;
 { const _all = allFx; allFx = function(s, d){ const fx = _all(s, d); const L = id => refLv(s, id);
-    if (L('trofeos')) fx.push({t:'dmg', h:null, x:1 + L('trofeos')*0.005 + Math.floor(distinctKills(s)/5)*0.01});
+    if (L('trofeos')) fx.push({t:'dmg', h:null, x:1 + Math.min(L('trofeos')*0.01, distinctKills(s)*0.001)});
     if (L('forja')) fx.push({t:'forge', pct:L('forja')*4});
     if (L('biblioteca')) fx.push({t:'xp', h:['lectura','chino'], pct:L('biblioteca')*3});
     if (L('cuartel')) fx.push({t:'afk', pct:L('cuartel')*5});
@@ -6745,6 +6747,65 @@ function shLadder(hid){ const I = shRankInfo(S, hid); const sh = I.sh; const lim
        <div class="spread tiny" style="margin-top:4px"><span>Faltan <b>${I.left} ${I.unit}</b> cumplidos</span><span>Al subir: +${SH_XP[I.r+1]} % XP · ${SH_GOLD[I.r+1]} oro/día</span></div></div>`}
     ${sh.dorm ? '' : `<div class="shguard ${sh.miss ? 'warn' : ''}"><span>${'●'.repeat(sh.miss||0)}${'○'.repeat(Math.max(0, lim-(sh.miss||0)))}</span><small>${sh.miss ? `${sh.miss===1 ? (I.unit==='días'?'1 día':'1 semana')+' sin cumplir' : sh.miss+' '+I.unit+' seguidos sin cumplir'}: con ${lim} seguidos se congela.` : `Sin fallos recientes. Se congela con ${lim} ${I.unit} seguidos sin cumplir.`}</small></div>`}`; }
 { const _ss = shadowSheet; shadowSheet = function(hid){ const h = _ss(hid); const sh = S.shadows[hid]||{}; if (!sh.ext) return h; return h.replace('<div class="win vio">', shLadder(hid) + '<div class="win vio">').replace(/<p class="tiny" style="margin:6px 0 0; color:var\(--red\)">Lleva[^<]*<\/p>/, ''); }; }
+
+// ---- v5.3 · Protecciones coherentes (desde la semana del 30 de noviembre de 2026) ----
+const PROT_CUT = '2026-11-30';
+// Cumplido «de verdad»: marcado, comida libre en la grasa, o hábito cubierto por las Vendas (se salta, como la estasis)
+const fullDoneV = (s, d, hid) => fullDone(s,d,hid) || (d >= PROT_CUT && VENDAS_H.includes(hid) && inVendas(s,d));
+// 1) Los escudos ya no completan el día: sin sala ni bonus de día completo (rachas y sombras, a salvo igual)
+{ const _rc = roomClear; roomClear = function(s, d){ if (d < PROT_CUT) return _rc(s, d); if (inEstasis(s,d) || d < s.start) return false; return DAILY.every(h => fullDoneV(s,d,h.id)); }; }
+// 2) y 3) Semana perfecta: las Vendas no la rompen, y hacen falta al menos 4 días activos (si no, «semana en pausa»)
+const weekActiveDays = (s, ws) => { let n = 0; for (let i=0;i<7;i++){ const d = addD(ws,i); if (d >= s.start && !inEstasis(s,d)) n++; } return n; };
+const weekPaused = (s, ws) => ws >= PROT_CUT && weekActiveDays(s, ws) < 4;
+{ const _wp = weekPerfect; weekPerfect = function(s, ws){ if (ws < PROT_CUT) return _wp(s, ws); if (weekPaused(s, ws)) return false;
+    for (let i=0;i<7;i++){ const d = addD(ws,i); if (d < s.start || inEstasis(s,d)) continue; if (!DAILY.every(h=>fullDoneV(s,d,h.id))) return false; }
+    return WEEKLY.every(h => weekMet(s,ws,h)); }; }
+// Las semanas en pausa no rompen la racha de semanas perfectas (Mes Perfecto)
+{ const _as = achStats; achStats = function(s){ const st = _as(s); const ws = Object.keys(s.weeks).filter(w=>s.weeks[w].resolved).sort(); let pr = 0, best = 0;
+    for (const w of ws) { if (weekPaused(s, w)) continue; if (weekPerfect(s, w)) { pr++; best = Math.max(best, pr); } else pr = 0; } st.perfectRun = best; return st; }; }
+// Nombre: el objeto de estasis de 3 días deja de llamarse como el Refugio
+{ const it = SHOP.find(x=>x.id==='estasis'); if (it) it.n = 'Campamento del Cazador'; }
+
+// ===================== v5.4 · Economía atada a los hábitos =====================
+// Oro del Cazador: el que ganas tú (hábitos, salas, semanas perfectas, jefes, misiones, niveles y rango)
+const CAZ_SRC = new Set(['act','lvl','Sala','Jefe','Semana','Mision','Rango']);
+const CAZ_LEDGER = ['Hábitos','Niveles','Sala','Jefe','Semana','Mision','Rango'];
+let GSRC = null;
+{ const _gl = grantLoot; grantLoot = function(s, loot, src){ const p = GSRC; GSRC = src; try { return _gl(s, loot, src); } finally { GSRC = p; } }; }
+function cazInit(s){
+  if (!s.hg) { s.hg = []; const t = today(); const ws = wstart(t); const wl = s.wl || {}; const sumW = w => CAZ_LEDGER.reduce((a,k)=>a + (((wl[w]||{})[k] || {}).gold || 0), 0);
+    const cur = sumW(ws), prev = sumW(addD(ws,-7)); const n = dow(t); if (cur) s.hg.push([t, cur]); if (prev && n < 7) s.hg.push([addD(ws,-1), Math.round(prev*(7-n)/7)]); }
+  s.xg = s.xg || []; return s; }
+const sum7 = (arr) => { const cut = addD(today(),-7); return (arr||[]).filter(x=>x[0] > cut).reduce((a,x)=>a+x[1], 0); };
+const cazGold7 = s => Math.max(0, sum7(cazInit(s).hg));
+const expGold7 = s => sum7(cazInit(s).xg);
+const expGoldCap = s => Math.floor(cazGold7(s));
+{ const _ag = addGold; addGold = function(s, n, src){ const r = _ag(s, n, src); const k = (src==='act' || src==='lvl') ? src : GSRC;
+    if (r && k && CAZ_SRC.has(k)) { cazInit(s); const cut = addD(today(),-10); s.hg = s.hg.filter(x=>x[0] > cut); s.hg.push([today(), r]); }
+    return r; }; }
+// AFK: hasta el 50 % del Oro del Cazador de los últimos 7 días
+{ const _ap = afkPending; afkPending = function(s){ const p = _ap(s); if (p.rates.wage) return p;
+    const cut = addD(today(),-7); const afk7 = s.goldLog.filter(x=>x[0]>cut && x[2]==='afk').reduce((a,x)=>a+x[1],0);
+    const capLeft = Math.max(0, Math.floor(cazGold7(s)*(0.5 + petSum(s,'afkCap')/100)) - afk7);
+    p.capLeft = capLeft; p.gold = Math.min(Math.floor(p.rawGold), capLeft); return p; }; }
+// Expediciones: oro hasta el 100 % del Oro del Cazador de 7 días; lo que pasa del tope se pierde
+{ const _el = expLoot; expLoot = function(s, D, lv, ok, f){ const L = _el(s, D, lv, ok, f);
+    if (L && L.gold > 0) { const raw = L.gold; const cap = expGoldCap(s); const left = Math.max(0, cap - expGold7(s));
+      const got = Math.min(raw, left); L.gold = got;
+      cazInit(s); const cut = addD(today(),-10); s.xg = s.xg.filter(x=>x[0] > cut); s.xg.push([today(), got]);
+      if (got < raw) s._gcap = {raw, got, cap}; }
+    return L; }; }
+{ const _col = collectExp; collectExp = function(s, id){ delete s._gcap; const r = _col(s, id); if (s._gcap) { if (r && typeof r === 'object') r.gcap = s._gcap; delete s._gcap; } return r; }; }
+// Barra del tope en la pantalla de expediciones
+{ const _se = screenExp; screenExp = function(){ const h = _se(); if (!Object.values(S.shadows).some(v=>v.ext)) return h; const cap = expGoldCap(S), used = expGold7(S); const pc = cap ? Math.min(100, used/cap*100) : 100;
+    const bar = `<div class="win vio gcapw"><div class="spread small"><span>${ic('two-coins')} Oro de expediciones (7 días)</span><b>${nf(used)} / ${nf(cap)}</b></div><span class="gcapbar ${used>=cap?'full':''}"><i style="width:${pc}%"></i></span>${used>=cap?'<p class="small" style="margin:6px 0 0; color:var(--gold)"><b>Tope alcanzado:</b> hasta que ganes más tú, las expediciones no traen oro. Aprovecha para ir a por Esencia, Núcleos o fragmentos.</p>':''}<p class="tiny" style="margin:6px 0 0">Tus sombras traen como mucho el oro que ganaste tú en los últimos 7 días con tus hábitos, salas, jefes y misiones. Lo que pasa del tope se pierde. La Esencia, los Núcleos, los fragmentos y el favor no tienen tope.</p></div>`;
+    return h.replace('Mientras están fuera, tus sombras no farmean AFK.</p>', 'Mientras están fuera, tus sombras no farmean AFK.</p>' + bar); }; }
+// Cupos semanales: si el día que toca cae en estasis (o en Vendas para pesas y running), ese cupo se perdona
+{ const _q = quotaFor; quotaFor = function(s, ws, h){ if (ws < '2026-11-30' || !h.days) return _q(s, ws, h);
+    let lost = 0; for (const dw of h.days) { const d = addD(ws, dw-1); if (d < s.start || inEstasis(s,d) || (VENDAS_H.includes(h.id) && inVendas(s,d))) lost++; }
+    let q = Math.max(0, h.w - lost); if (h.id==='pierna' && s.reduced && s.reduced[ws]) q = Math.max(0, q-1); return q; }; }
+// Refugio: menos oro, más Esencia y Núcleos
+REF_COST.splice(1, 5, {g:100,e:30,c:0}, {g:280,e:75,c:2}, {g:630,e:150,c:6}, {g:1260,e:270,c:12}, {g:2450,e:450,c:20});
 
 function boot(){
   setInterval(tickTimers, 1000);
