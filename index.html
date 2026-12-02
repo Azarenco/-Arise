@@ -1154,6 +1154,23 @@ button.ptile{cursor:pointer}
 .xr-chip{display:flex; align-items:center; gap:8px; padding:6px 10px; text-align:left; border:1px solid} .xr-chip .ic{font-size:22px} .xr-chip b{display:block; font-size:12.5px} .xr-chip small{font-size:11px; color:var(--tx2)}
 .xr-chip.frag{border-color:rgba(79,210,200,.6); background:rgba(79,210,200,.1)} .xr-chip.frag .ic{color:#4fd2c8; filter:drop-shadow(0 0 6px #4fd2c8)}
 .xr-chip.fav{border-color:color-mix(in srgb, var(--rc) 60%, transparent); background:color-mix(in srgb, var(--rc) 10%, transparent)} .xr-chip.fav .ic{color:var(--rc)}
+
+/* v5.2 · Progreso de las sombras */
+.shp{position:relative; height:6px; margin:8px 0 3px; background:color-mix(in srgb, var(--vio) 15%, transparent); overflow:hidden}
+.shp i{display:block; height:100%; background:linear-gradient(90deg, var(--vio), var(--gold)); box-shadow:0 0 8px var(--vio)}
+.shp.thaw i{background:linear-gradient(90deg, #4fa8d8, #8fe6ff); box-shadow:0 0 8px #8fe6ff} .shp.big{height:10px; margin:6px 0 0}
+.shc .shl{display:block; font-size:10.5px; color:var(--tx2)} .shc .shl b{color:var(--gold)}
+.shc .shrisk{display:block; font-size:10px; color:var(--red); letter-spacing:1px}
+.shlad{position:relative; margin:12px 0 10px; padding:0 4px}
+.shline{position:absolute; left:10%; right:10%; top:15px; height:3px; background:color-mix(in srgb, var(--vio) 18%, transparent)} .shline i{display:block; height:100%; background:linear-gradient(90deg, var(--vio), var(--gold)); box-shadow:0 0 6px var(--vio)}
+.shnodes{position:relative; display:grid; grid-template-columns:repeat(5,1fr); text-align:center}
+.shn{display:flex; flex-direction:column; align-items:center; gap:3px} .shn .dot{display:grid; place-items:center; min-width:32px; height:32px; padding:0 4px; border-radius:16px; font-size:9px; line-height:1; border:2px solid color-mix(in srgb, var(--vio) 30%, var(--line)); background:var(--bg); color:var(--tx3)}
+.shn b{font-size:10.5px; color:var(--tx3)} .shn small{font-size:9.5px; color:var(--tx3)}
+.shn.past .dot{border-color:var(--vio); background:color-mix(in srgb, var(--vio) 25%, var(--bg)); color:var(--gold)} .shn.past b{color:var(--tx2)}
+.shn.cur .dot{border-color:var(--gold); background:color-mix(in srgb, var(--gold) 18%, var(--bg)); color:var(--gold); box-shadow:0 0 14px color-mix(in srgb, var(--gold) 60%, transparent); animation:scBreathe 2.6s ease-in-out infinite} .shn.cur b{color:var(--gold)}
+.shnext{padding:10px 12px; margin:0 0 8px; border:1px solid color-mix(in srgb, var(--vio) 40%, var(--line)); background:color-mix(in srgb, var(--vio) 7%, transparent)} .shnext.max{color:var(--gold); font-size:13px}
+.shguard{display:flex; align-items:center; gap:10px; padding:6px 12px; margin:0 0 10px; border:1px dashed var(--line)} .shguard span{letter-spacing:3px; color:var(--tx3)} .shguard small{font-size:11.5px; color:var(--tx2)}
+.shguard.warn{border-color:color-mix(in srgb, var(--red) 60%, transparent); background:color-mix(in srgb, var(--red) 7%, transparent)} .shguard.warn span{color:var(--red)}
 </style>
 </head>
 <body>
@@ -1193,7 +1210,7 @@ const HABITS = [
   {id:'danacol', n:'Danacol', b:'nutri', s:'VIT', xp:5, ic:'heart-bottle'},
   {id:'fibra', n:'Fibra soluble', d:'Avena, legumbre, fruta', b:'nutri', s:'VIT', xp:5, ic:'wheat'},
   {id:'grasa', n:'Grasa saturada controlada', d:'Máx. 1 ración de la lista roja', b:'nutri', s:'VIT', xp:5, ic:'butter'},
-  {id:'plan', n:'Comer según el plan', b:'nutri', s:'VIT', xp:10, ic:'meal'},
+  {id:'plan', n:'Fruta y verdura diaria', b:'nutri', s:'VIT', xp:10, ic:'shiny-apple'},
   {id:'legumbres', n:'Legumbres', d:'3 tuppers + 1 día de edamame', b:'nutri', s:'VIT', xp:10, w:4, days:[1,2,3,4], ic:'beanstalk'},
   {id:'pescado', n:'Pescado azul', d:'Cenas de lunes, miércoles y viernes', b:'nutri', s:'INT', xp:10, w:3, days:[1,3,5], ic:'double-fish'},
   {id:'chino', n:'Chino', d:'Martes y jueves', b:'estudio', s:'INT', xp:30, w:2, days:[2,4], ic:'scroll-unfurled'},
@@ -1293,7 +1310,7 @@ const SETS = {
   guardian:[
     {id:'bastion', n:'Set del Bastión', r:'rara', rank:0,
      p:['Martillo del Bastión','Yelmo del Bastión','Cota del Bastión','Guanteletes del Bastión','Botas del Bastión','Medallón del Vigía'],
-     w:{d:'+3 de oro los días de comer según el plan', fx:[{t:'gold',h:'plan',n:3}]},
+     w:{d:'+3 de oro los días de fruta y verdura', fx:[{t:'gold',h:'plan',n:3}]},
      b4:{d:'Bloque Nutrición completo: +10 XP', fx:[{t:'bonus',c:'nutri',xp:10,s:'VIT'}]},
      b6:{d:'Muralla: las 7 h de sueño golpean como crítico', fx:[{t:'dmg',h:['sueno'],x:2}]}},
     {id:'manantial', n:'Set del Manantial', r:'epica', rank:2,
@@ -1361,7 +1378,7 @@ const BOSSES_RAW = [
  ['serpiente','Serpiente de las Arenas',2,'VIT','sand-snake','Escamas del Desierto','armadura','guardian','La hidratación hace ×2,5',[{t:'dmg',h:['agua'],x:2.5}]],
  ['espectro','Espectro Bibliotecario',2,'INT','spectre','Tomo del Espectro','arma','erudito','Chino ×2,5 y +10 XP en la lectura',[{t:'dmg',h:['chino'],x:1.25},{t:'xpf',h:['lectura'],n:10}]],
  ['rosa','Caballero de la Rosa Marchita',2,'PRE','dagger-rose','Estoque de la Rosa','arma','noble','Con los dos skincare del día, +30 % de XP en PRE',[{t:'xp',s:'PRE',pct:30,c:'bothSkin'}]],
- ['ogro','Ogro Glotón de las Colinas',2,'VIT','ogre','Cinturón del Ogro','accesorio','guardian','Comer según el plan da +20 XP',[{t:'xpf',h:['plan'],n:20}]],
+ ['ogro','Ogro Glotón de las Colinas',2,'VIT','ogre','Cinturón del Ogro','accesorio','guardian','Fruta y verdura diaria da +20 XP',[{t:'xpf',h:['plan'],n:20}]],
  ['golem','Gólem de Obsidiana Ancestral',3,'FUE','rock-golem','Coraza de Obsidiana','armadura','guerrero','Las sesiones de pesas hacen ×2,5',[{t:'dmg',h:PESAS,x:1.25}]],
  ['kraken','Kraken del Abismo Sumergido',3,'VIT','kraken-tentacle','Escamas del Kraken','armadura','guardian','Pescado azul ×3 y +20 % de XP en VIT',[{t:'dmg',h:['pescado'],x:1.5},{t:'xp',s:'VIT',pct:20}]],
  ['grifo','Grifo Real de las Cumbres',3,'AGI','griffin-symbol','Alas del Grifo','accesorio','explorador','+30 % de XP en AGI',[{t:'xp',s:'AGI',pct:30}]],
@@ -1468,7 +1485,7 @@ const SHADOWS = {
   batido:['Kroth, el Forjador de Músculo','Enano con jarra de hierro','dwarf-face'],
   fibra:['Sylva, la Tejedora de Raíces','Dríade','tree-face'],
   grasa:['Vigil, el Inquisidor','Juez acorazado','executioner-hood'],
-  plan:['Grael, el Intendente','Ogro con armadura','ogre'],
+  plan:['Grael, el Hortelano','Ogro jardinero','ogre'],
   skin_n:['Nyx, la Dama del Crepúsculo','Hechicera velada','warlock-hood'],
   lectura:['Oriel, el Archivero','Búho espectral','owl'],
   sueno:['Somn, el Guardián del Letargo','Dragón dormido','dragon-spiral'],
@@ -1552,7 +1569,7 @@ const RED_CHALLENGES = [
 ];
 const TITLES = {
   despertado:'El Despertado', primera:'Primera Sangre', perfecta:'Semana Perfecta', arise:'Señor de las Sombras',
-  taper:'El que no falla un táper', hanzi:'Discípulo de Hànzì', roja:'Señor de la Puerta Roja',
+  taper:'Señor del Huerto', hanzi:'Discípulo de Hànzì', roja:'Señor de la Puerta Roja',
   rD:'Cazador de rango D', rC:'Cazador de rango C', rB:'Cazador de rango B', rA:'Cazador de rango A', rS:'Cazador de rango S',
   clase:'Portador de Clase', aniv:'Superviviente de un año'
 };
@@ -2876,7 +2893,7 @@ const ACHS = [
   ['legion','sombras','Legión','Extrae 5 sombras','nigromante',{ess:25},['aura','sombra'], st=>[st.shadows,5]],
   ['ejercito','sombras','Ejército Completo','Extrae las 22 sombras','monarcaS',{ess:100},['emblem','cazador'], st=>[st.shadows,HABITS.length]],
   ['mariscal','sombras','General','Sube una sombra a Mariscal','general',{ess:50},['frame','obsidiana'], st=>[st.mariscal,1]],
-  ['taper','sombras','Táper Eterno','Extrae la sombra de Comer según el plan','taper',{gold:30},null, st=>[st.shPlan,1]],
+  ['taper','sombras','Huerto Eterno','Extrae la sombra de Fruta y verdura diaria','taper',{gold:30},null, st=>[st.shPlan,1]],
   ['jade','sombras','Camino del Jade','Extrae la sombra de Chino','hanzi',{gold:30},null, st=>[st.shChino,1]],
   ['arm25','col','Coleccionista','Descubre el 25 % de la Armería','coleccionista',{ess:20},null, st=>[st.armory,25]],
   ['arm50','col','Maestro Armero','Descubre el 50 % de la Armería','armero',{ess:50},['frame','oro'], st=>[st.armory,50]],
@@ -3040,7 +3057,7 @@ Object.assign(COS.emblem, {ojo:{n:'Ojo del Mercader', ic:'evil-eyes', merch:true
 const ACH_LOOK = {
   racha7:['flame','b'], racha30:['flame','s'], racha100:['flame','g'], racha365:['flame','g'],
   jefe1:['crossed-swords','b'], jefe10:['wolf-head','s'], jefe25:['crowned-skull','s'], jefe52:['dragon-head','g'], fugado:['hooded-assassin','s'], roja:['magic-portal','s'], ascendido:['grim-reaper','g'],
-  arise:['two-shadows','b'], legion:['two-shadows','s'], ejercito:['cloak-dagger','g'], mariscal:['centurion-helmet','g'], taper:['meal','b'], jade:['scroll-unfurled','b'],
+  arise:['two-shadows','b'], legion:['two-shadows','s'], ejercito:['cloak-dagger','g'], mariscal:['centurion-helmet','g'], taper:['shiny-apple','b'], jade:['scroll-unfurled','b'],
   arm25:['swords-emblem','b'], arm50:['swords-emblem','s'], arm100:['open-treasure-chest','g'], set6:['breastplate','s'], runas12:['crystal-shine','g'], runa3:['crystal-shine','s'],
   pesas50:['biceps','b'], pesas200:['metal-golem-head','g'], chino100:['spell-book','s'], lectura100:['owl','s'], pasos100:['footsteps','s'], sueno100:['night-sleep','s'],
   inicio:['sunrise','b'], perfecta:['laurel-crown','b'], perfecta4:['lightning-storm','g'], misiones10:['alarm-clock','s'], expV:['treasure-map','g'], clase:['battle-axe','s'],
@@ -4137,7 +4154,7 @@ function regionsSheet(){ return `<h3>📜 El mundo de ARISE</h3><p class="small 
 
 // ---- Nombres épicos de las rutinas (debajo, el nombre de siempre) ----
 const EPIC = {skin_m:'Ritual del Alba', batido:'Brebaje del Titán', frutos:'Ofrenda del Bosque', pasos:'Marcha del Peregrino', tramos:'Carrera del Relámpago',
-  agua:'Agua del Manantial Sagrado', danacol:'Elixir del Corazón de Hierro', fibra:'Polvo de Raíz Ancestral', grasa:'Juramento de Templanza', plan:'Mesa del Estratega',
+  agua:'Agua del Manantial Sagrado', danacol:'Elixir del Corazón de Hierro', fibra:'Polvo de Raíz Ancestral', grasa:'Juramento de Templanza', plan:'Fruto del Árbol del Mundo',
   skin_n:'Ritual de la Luna', supl:'Píldoras del Alquimista', creatina:'Polvo de Fuerza Rúnica', lectura:'Tomo de Medianoche', sueno:'Descanso del Guardián',
   torso:'Forja del Coloso', pierna:'Pilares de Piedra', running:'Ruta del Corredor de Sombras', chino:'Lengua del Dragón', retinol:'Elixir de la Eterna Juventud',
   legumbres:'Cosecha de la Tierra', pescado:'Pesca del Mar Profundo'};
@@ -4634,7 +4651,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '5.1.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '5.2.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -5043,7 +5060,7 @@ function screenSombras(){
     const cls = sh.ext ? (sh.dorm ? 'ext dorm' : 'ext') : ready ? 'ready' : 'lock';
     html += `<button class="shc ${cls}" data-act="shadow" data-v="${h.id}">${sh.ext?`<span class="rank">${sh.dorm?'🧊 '+SH_RANKS[sh.rank]:SH_RANKS[sh.rank]}</span><span class="sstars" aria-label="Rango ${sh.rank+1} de 5">${'★'.repeat(sh.rank+1)}<i>${'★'.repeat(4-sh.rank)}</i></span>`:''}
       <div class="fig">${ic(icn)}</div><b>${esc(n.split(',')[0])}</b><small>${esc(h.n)}</small>
-      ${sh.ext?`<small style="color:var(--vio)">${sh.dorm?'Sin bonus':'+'+SH_XP[sh.rank]+' % de XP'}</small>`:`<div class="ringp"><i style="width:${Math.min(100,pr.cur/pr.need*100)}%"></i></div><small>${ready?'¡Lista para extraer!':Math.min(pr.cur,pr.need)+'/'+pr.need+' '+pr.unit}</small>`}</button>`;
+      ${sh.ext?shCardExt(h, sh):`<div class="ringp"><i style="width:${Math.min(100,pr.cur/pr.need*100)}%"></i></div><small>${ready?'¡Lista para extraer!':Math.min(pr.cur,pr.need)+'/'+pr.need+' '+pr.unit}</small>`}</button>`;
   }
   return html + `</div>`;
 }
@@ -6706,6 +6723,28 @@ const CHAINS2 = [
     {t:'Lys te pide que decidas qué hacer con la sombra pequeña. Ella la quiere, pero sabe de dónde viene.', o:[{l:'Dejar que se quede con Lys', ok:'La sombra se acurruca a los pies de la niña. Desde entonces, Lys nunca tiene miedo en la niebla.', rep:{ulmorth:150}, loot:{ess:20, cores:1}}, {l:'Llevarla a tu Cuartel', ok:'La sombra pequeña se une a las tuyas. Lys te hace prometer que la cuidarás. Lo prometes.', rep:{ulmorth:170}, loot:{frags:2}}]}]}
 ];
 ENC.push(...ENC2); for (const x of ENC2) ENC_BY[x.id] = x; CHAINS.push(...CHAINS2);
+
+Object.assign(ICONS, {"shiny-apple": "M255.563 19.75c-13.31 57.822-16.625 100.686-13.907 156.938l18.813.03c3.31-49.616 18.56-88.618 45.874-133-4.86-9.134-13.465-14.956-23.813-18.78-8.908-3.293-18.82-4.77-26.967-5.188zm98.75 94.156c-9.067.133-18.416 1.204-28 3.313-13.76 3.026-27.176 7.952-39.97 14.56-3.905 14.615-6.346 29.844-7.406 46.595 1.25-.216 2.51-.432 3.75-.688 24.965-5.135 43.288-17.244 52.344-32.25-.298 19.943-25.12 41.175-56.81 49.97-2.525.7-5.086 1.34-7.69 1.874-44.29 9.114-85.27-8.315-99.842-35.343-4.366-8.097-5.176-16.436-3.094-24.343 9.834 17.98 30.633 31.534 55.25 38.156-.748-16.246-.974-31.515-.625-46.406-11.004-4.878-22.38-8.548-33.97-10.875-11.18-2.246-22.044-3.414-32.094-3.064-71.757 2.496-132.96 64.885-131.78 154.688C25.73 373.264 101.85 472.424 190 490.124c11.178 2.246 24.934 3.42 37.22 2.282 12.283-1.138 22.775-4.762 28.405-10.156l5.97-5.72 6.405 5.25c5.378 4.426 16.542 8.05 29.125 9.22 12.583 1.17 26.514.195 37.344-2.188 87.533-19.257 153.047-119.08 151.686-222.718-.677-51.615-19.354-93.606-48.22-120.22-21.647-19.96-48.954-31.508-79.748-31.968-1.284-.02-2.58-.02-3.875 0zm49.906 41.125c53.69 32.478 75.357 115.23 37.092 200.626-30.48 68.017-93.18 121.256-140.843 118.75C411.304 407.96 458.192 271.063 404.22 155.03z"});
+
+// ---- v5.2 · Progreso de las sombras ----
+function shRankInfo(s, hid){ const h = HB[hid]; const sh = s.shadows[hid]||{}; const TH = h.w ? SH_WEEKS : SH_DAYS; const n = shadowProgress(s, hid).cur; const unit = h.w ? 'semanas' : 'días';
+  const r = sh.rank||0; const max = r >= 4; const from = TH[r], to = max ? TH[4] : TH[r+1]; const pct = max ? 100 : Math.max(0, Math.min(100, (n - from) / (to - from) * 100));
+  return {h, sh, TH, n, unit, r, max, from, to, pct, left: max ? 0 : Math.max(0, to - n), lim: h.w ? 2 : 3}; }
+function shCardExt(h, sh){ const I = shRankInfo(S, h.id);
+  if (sh.dorm) { const th = shThaw(S, h.id); return `<div class="shp thaw"><i style="width:${th ? th.cur/th.need*100 : 0}%"></i></div><small class="shl" style="color:#8fe6ff">🧊 Descongelando ${th ? th.cur+'/'+th.need : ''}</small>`; }
+  return `<div class="shp"><i style="width:${I.pct}%"></i></div><small class="shl">${I.max ? '<b>Rango máximo</b>' : `${I.n}/${I.to} ${I.unit} → <b>${SH_RANKS[I.r+1]}</b>`}</small>
+    <small style="color:var(--vio)">+${SH_XP[I.r]} % XP · ${SH_GOLD[I.r]} oro/día</small>
+    ${sh.miss ? `<small class="shrisk">${'●'.repeat(sh.miss)}${'○'.repeat(Math.max(0, I.lim - sh.miss))} sin cumplir</small>` : ''}`; }
+function shLadder(hid){ const I = shRankInfo(S, hid); const sh = I.sh; const lim = I.lim;
+  const nodes = SH_RANKS.map((rn, i) => { const st = i < I.r ? 'past' : i === I.r ? 'cur' : 'fut';
+    return `<div class="shn ${st}"><span class="dot">${i <= I.r ? '★'.repeat(i+1) : i+1}</span><b>${rn}</b><small>${I.TH[i]} ${I.unit === 'días' ? 'd' : 'sem'}</small></div>`; }).join('');
+  const lineFill = Math.min(100, (I.r + (I.max ? 0 : I.pct/100)) / 4 * 100);
+  return `<div class="shlad"><div class="shline"><i style="width:${lineFill}%"></i></div><div class="shnodes">${nodes}</div></div>
+    ${sh.dorm ? '' : I.max ? `<div class="shnext max">👑 <b>Mariscal</b>: la sombra ya está en su rango máximo.</div>` :
+      `<div class="shnext"><div class="spread small"><span>Hacia <b>${SH_RANKS[I.r+1]}</b></span><b>${I.n}/${I.to} ${I.unit}</b></div><div class="shp big"><i style="width:${I.pct}%"></i></div>
+       <div class="spread tiny" style="margin-top:4px"><span>Faltan <b>${I.left} ${I.unit}</b> cumplidos</span><span>Al subir: +${SH_XP[I.r+1]} % XP · ${SH_GOLD[I.r+1]} oro/día</span></div></div>`}
+    ${sh.dorm ? '' : `<div class="shguard ${sh.miss ? 'warn' : ''}"><span>${'●'.repeat(sh.miss||0)}${'○'.repeat(Math.max(0, lim-(sh.miss||0)))}</span><small>${sh.miss ? `${sh.miss===1 ? (I.unit==='días'?'1 día':'1 semana')+' sin cumplir' : sh.miss+' '+I.unit+' seguidos sin cumplir'}: con ${lim} seguidos se congela.` : `Sin fallos recientes. Se congela con ${lim} ${I.unit} seguidos sin cumplir.`}</small></div>`}`; }
+{ const _ss = shadowSheet; shadowSheet = function(hid){ const h = _ss(hid); const sh = S.shadows[hid]||{}; if (!sh.ext) return h; return h.replace('<div class="win vio">', shLadder(hid) + '<div class="win vio">').replace(/<p class="tiny" style="margin:6px 0 0; color:var\(--red\)">Lleva[^<]*<\/p>/, ''); }; }
 
 function boot(){
   setInterval(tickTimers, 1000);
