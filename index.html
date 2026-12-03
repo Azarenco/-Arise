@@ -1231,6 +1231,14 @@ button.ptile{cursor:pointer}
 .scene .sc-star, .scene .sc-shoot, .scene.sc-obs .st{display:none !important}
 .gate.gate-bg{background-size:cover; background-position:center 35%; border:1px solid rgba(120,150,200,.25)}
 .win.merch .sillc, .win.merch .sillc .ic, .win.merch [data-act="twbuy"]{color:var(--sill) !important}
+.btn.blue{--sys:var(--core)}
+.engw{margin-top:14px; padding:12px; border:1px solid color-mix(in srgb, var(--core) 45%, transparent); background:color-mix(in srgb, var(--core) 7%, transparent)}
+.engw .spread b{display:flex; align-items:center; gap:6px; color:var(--core)} .engw b .ic{color:var(--core)}
+.eng-row{display:flex; gap:10px; justify-content:center; margin:10px 0 2px}
+.eng-s{width:38px; height:38px; display:grid; place-items:center; transform:rotate(45deg); border:2px dashed color-mix(in srgb, var(--core) 50%, transparent); background:rgba(0,0,0,.25)}
+.eng-s .ic{transform:rotate(-45deg); font-size:20px; color:#fff}
+.eng-s.on{border:2px solid var(--core); background:radial-gradient(circle, color-mix(in srgb, var(--core) 80%, #fff 20%), color-mix(in srgb, var(--core) 35%, transparent)); box-shadow:0 0 14px color-mix(in srgb, var(--core) 80%, transparent)}
+.aniv{margin:0 0 10px; padding:8px 10px; font-size:13px; border:1px solid rgba(244,198,82,.5); background:rgba(244,198,82,.08)}
 </style>
 </head>
 <body>
@@ -3052,7 +3060,7 @@ function achSheet(){
   let h = `<h3>Logros</h3><p class="small muted" style="margin:0 0 6px">${n} de ${ACHS.length} desbloqueados. Cada logro da un título y, algunos, un marco, un aura o un emblema para tu perfil.</p>`;
   for (const [fam, name, icn] of ACH_FAM) { const list = pr.filter(x=>x.a.fam===fam);
     h += `<div class="tier-h"><h3>${ic(icn)} ${name}</h3><span class="tiny">${list.filter(x=>x.done).length}/${list.length}</span></div>`;
-    for (const x of list) { const a = x.a; const rw = [a.rw.gold?`${nf(a.rw.gold)} de oro`:'', a.rw.ess?`${a.rw.ess} de Esencia`:'', a.rw.cores?`${a.rw.cores} ${a.rw.cores===1?'Núcleo':'Núcleos'}`:''].filter(Boolean).join(' · ');
+    for (const x of list) { const a = x.a; const rw = achRw(a, '');
       const cos = a.cos ? `${{frame:'marco',aura:'aura',emblem:'emblema'}[a.cos[0]]} ${COS[a.cos[0]][a.cos[1]].n}` : '';
       const [aic, tier] = ACH_LOOK[a.id] || ['laurel-crown','b'];
       h += `<div class="ach ${x.done?'done':''}" style="--tc:${ACH_TIER_C[tier]}"><span class="ach-ic">${ic(aic)}${x.done?'':`<i class="ach-lock">${ic('padlock')}</i>`}</span><div class="ach-b"><div class="spread"><b>${esc(a.n)}</b>${x.done?`<span class="tiny">${dLabel(S.ach[a.id]).replace(/^\w+ /,'')}</span>`:`<span class="tiny">${nf(x.cur)}/${nf(x.max)}</span>`}</div>
@@ -3074,7 +3082,7 @@ function lookSheet(){
 }
 function achCine(ids){
   const r = curRank(S);
-  const rows = ids.map((id,i)=>{ const a = ACH[id]; const rw = [a.rw.gold?`+${nf(a.rw.gold)} de oro`:'', a.rw.ess?`+${a.rw.ess} de Esencia`:'', a.rw.cores?`+${a.rw.cores} ${a.rw.cores===1?'Núcleo':'Núcleos'}`:''].filter(Boolean).join(' · ');
+  const rows = ids.map((id,i)=>{ const a = ACH[id]; const rw = achRw(a, '+');
     const [aic, tier] = ACH_LOOK[a.id] || ['laurel-crown','b'];
     const pv = a.cos ? emblemHTML(Object.assign({}, lookOf(S), {[a.cos[0]]:a.cos[1]}), r, 'md') : `<span class="ach-ic big" style="--tc:${ACH_TIER_C[tier]}">${ic(aic)}</span>`;
     return `<div class="achrow" style="animation-delay:${(0.3+i*0.2).toFixed(2)}s">${pv}<div style="text-align:left; min-width:0"><b>${esc(a.n)}</b><small>Título: ${esc(TITLES[a.title])}${rw?' · '+rw:''}${a.cos?` · nuevo ${{frame:'marco',aura:'aura',emblem:'emblema'}[a.cos[0]]}: ${COS[a.cos[0]][a.cos[1]].n}`:''}</small></div></div>`; }).join('');
@@ -4713,7 +4721,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '5.9.1'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '6.0.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -7084,6 +7092,104 @@ WALLET.eco = ['anvil', 'Ecos', s=>s.eco||0, '#ff8a3d', true];
 { const _br = bagResources; bagResources = function(){ ecoInit(S); const T = towerInit(S);
     const extra = [['brick-wall','Sillares',nf(T.sill),'var(--sill)'],['anvil','Ecos',S.eco,'#ff8a3d']].map(([i,n,v,c])=>`<div class="res"><span style="color:${c}">${ic(i)}</span><b>${v}</b><small>${n}</small></div>`).join('');
     return _br().replace(`<span style="color:var(--sys)">${ic('crystal-shine')}</span>`, `<span style="color:var(--core)">${ic('crystal-shine')}</span>`).replace('</div>\n    ', extra + '</div>\n    '); }; }
+
+// ===================== v6.0 · Engarces, logros por sistema y aniversario de mascotas =====================
+// ---- Engarces: Núcleos en piezas a +5 ----
+const ENG_COST = [10, 20, 40, 80, 160];
+const engMain = st => Object.keys(st).sort((a,b)=>st[b]-st[a])[0];
+{ const _iv = ivStats; ivStats = function(iv, it, k){ const st = _iv(iv, it, k); if (iv && iv.eng) { const out = Object.assign({}, st); const m = engMain(out); if (m) out[m] = (out[m]||0) + iv.eng; return out; } return st; }; }
+function engarce(s, uid){ const iv = invGet(s, uid); if (!iv) return {ok:false, why:'No encontrada'}; if ((iv.plus||0) < 5) return {ok:false, why:'Solo en piezas a +5'};
+  const n = iv.eng || 0; if (n >= 5) return {ok:false, why:'Ya tiene los 5 engarces'}; const c = ENG_COST[n]; if (s.cores < c) return {ok:false, why:'Te faltan Núcleos'};
+  s.cores -= c; iv.eng = n + 1; s.engN = (s.engN||0) + 1; return {ok:true, n:iv.eng, c}; }
+function engBlock(uid){ const iv = invGet(S, uid); if (!iv || (iv.plus||0) < 5) return ''; const it = effItem(iv); const n = iv.eng || 0;
+  const base = ivStats(Object.assign({}, iv, {eng:0}), it, itemK(S, it)); const m = engMain(base); const c = ENG_COST[n];
+  const sockets = [0,1,2,3,4].map(i=>`<span class="eng-s ${i<n?'on':''}">${i<n?ic('crystal-shine'):''}</span>`).join('');
+  return `<div class="engw"><div class="spread"><b>${ic('crystal-shine')} Engarces</b><span class="tiny">${n}/5${n?` · +${n} ${m}`:''}</span></div>
+    <div class="eng-row">${sockets}</div>
+    <p class="tiny" style="margin:6px 0 8px">Cada Núcleo engarzado suma +1 a la stat principal de la pieza${m?` (<b style="color:${STAT_INFO[m].c}">${m}</b>)`:''}. Los engarces se quedan en la pieza: si la fundes, se pierden.</p>
+    ${n<5 ? `<button class="btn blue" data-act="engarce" data-v="${uid}" ${S.cores>=c?'':'disabled'}>💠 Engarzar el ${n+1}.º · ${c} Núcleos</button><span class="tiny" style="margin-left:8px">Tienes ${nf(S.cores)}</span>` : '<span class="chip" style="color:var(--core)">Engarces completos</span>'}</div>`; }
+{ const _is = itemSheet; itemSheet = function(uid){ const h = _is(uid); const b = engBlock(uid); return b ? h.replace('<div class="meltw">', b + '<div class="meltw">') : h; }; }
+// ---- Aniversario: una mascota de evento vuelve a casa en su evento del año siguiente ----
+function petGotInit(s){ petInit(s); s.petGot = s.petGot || {}; for (const pi of s.pets) if (!s.petGot[pi.uid]) s.petGot[pi.uid] = today(); return s.petGot; }
+function isAniv(s, pi){ const P = PET[pi.id]; if (!P || !P.ev) return false; const ws = wstart(today()); if (eventFor(ws) !== P.ev) return false;
+  const got = (s.petGot||{})[pi.uid]; return !!got && got <= addD(ws, -180); }
+const anivPets = s => activePets(s).filter(pi=>isAniv(s, pi));
+{ const _pm = petMult; petMult = function(s, pi){ const m = _pm(s, pi); return isAniv(s, pi) ? m * 1.5 : m; }; }
+{ const _ss = screenSantuario; screenSantuario = function(){ const h = _ss(); const a = anivPets(S); if (!a.length) return h;
+    const line = `<p class="aniv">🎉 <b>Aniversario:</b> ${a.map(pi=>esc(PET[pi.id].n)).join(' y ')} ${a.length===1?'ha':'han'} vuelto a casa por su evento. Su bonus se multiplica ×1,5 esta semana (×3 en total con el del evento).</p>`;
+    return h.replace(/(<section class="win altar"><div class="wh"[\s\S]*?<\/div>)/, '$1' + line); }; }
+// ---- Seguimiento para los logros nuevos ----
+{ const _col = collectExp; collectExp = function(s, id){ const e = (s.exps||[]).find(x=>x.id===id); const r = _col(s, id); if (e && r && r.ok && DEST[e.dest] && DEST[e.dest].reg) { s.expReg = s.expReg || {}; s.expReg[DEST[e.dest].reg] = 1; } return r; }; }
+{ const _er = encResolve; encResolve = function(s, idx, oi){ const r = _er(s, idx, oi); if (r && r.ok) s.encN = (s.encN||0) + 1; return r; }; }
+{ const _ff = forgeFirma; forgeFirma = function(s, bid){ const r = _ff(s, bid); if (r && r.ok) s.firmasN = (s.firmasN||0) + 1; return r; }; }
+{ const _tb = towerBuy; towerBuy = function(s, id){ const r = _tb(s, id); if (r && r.ok) { const T = towerInit(s); T.spent = (T.spent||0) + r.it.p; } return r; }; }
+{ const _ta = towerAltUp; towerAltUp = function(s, k){ const L = towerAlt(s, k); const C = TW_ALT[k] && L < TW_ALT[k].max ? TW_ALT[k].cost(L) : null; const r = _ta(s, k); if (r && r.ok && C) { const T = towerInit(s); T.spent = (T.spent||0) + C.s; } return r; }; }
+{ const _tk = tick; tick = function(s){ petGotInit(s); if (anivPets(s).length) s.anivDone = 1; return _tk(s); }; }
+// ---- Recompensas de logros: también Ecos y Sillares ----
+const achRw = (a, plus) => [a.rw.gold?`${plus}${nf(a.rw.gold)} de oro`:'', a.rw.ess?`${plus}${a.rw.ess} de Esencia`:'', a.rw.cores?`${plus}${a.rw.cores} ${a.rw.cores===1?'Núcleo':'Núcleos'}`:'', a.rw.eco?`${plus}${a.rw.eco} ${a.rw.eco===1?'Eco':'Ecos'}`:'', a.rw.sill?`${plus}${a.rw.sill} Sillares`:''].filter(Boolean).join(' · ');
+{ const _ca = checkAchievements; checkAchievements = function(s, events){ const before = new Set(Object.keys(s.ach||{})); _ca(s, events);
+    for (const id of Object.keys(s.ach||{})) if (!before.has(id)) { const a = ACH[id]; if (!a) continue; if (a.rw.eco) { ecoInit(s); s.eco += a.rw.eco; } if (a.rw.sill) towerInit(s).sill += a.rw.sill; } }; }
+// ---- Familias y logros nuevos ----
+ACH_FAM.push(['torre','Torre Infinita','stone-tower'], ['exped','Expediciones','treasure-map'], ['favor','Favor y encuentros','laurel-crown'], ['santuario','Santuario','paw-heart'], ['forja','Forja','anvil'], ['refugio','Refugio','castle']);
+for (const id of ['ref1','ref8','ref5']) if (ACH[id]) ACH[id].fam = 'refugio';
+if (ACH.expV) ACH.expV.fam = 'exped';
+Object.assign(TITLES, {tw_g1:'Rompeguardianes', tw_25:'Escalador Incansable', tw_50:'Pisador de Nubes', tw_100:'Centinela del Cielo', tw_alt:'Bendecido por la Torre', tw_alt3:'Elegido del Altar', tw_int:'Cliente del Intendente',
+  ex10:'Viajero', ex50:'Trotamundos', ex200:'Señor de los Caminos', exReg:'Pies en las Seis Tierras',
+  fav1:'Cara Conocida', fav3:'Amigo del Reino', favV3:'Venerado', favAll:'Héroe del Mundo', enc10:'Buen Oyente', enc50:'Voz del Mundo', chain1:'Hasta el Final',
+  pet1:'Primer Latido', pet10:'Cuidador', pet25:'Arca del Cazador', shiny:'Cazador de Brillos', stars3:'Tres Estrellas', syn10:'Alquimista de Vínculos', aniv:'Quien Vuelve a Casa',
+  f5:'Al Rojo Vivo', firma1:'Eco Forjado', firma10:'Maestro de Ecos', res3:'Resonante', eng1:'Engarzador', eng30:'Corazón de Núcleo', ref40:'Refugio Legendario'});
+const NEW_ACHS = [
+  ['tw_g1','torre','Rompeguardianes','Vence a tu primer guardián de la Torre','tw_g1',{sill:30}, st=>[st.twTop,5]],
+  ['tw_25','torre','La Torre Caída','Llega al piso 25 de la Torre','tw_25',{ess:100}, st=>[st.twTop,25]],
+  ['tw_50','torre','Por encima de las nubes','Llega al piso 50 de la Torre','tw_50',{ess:200, cores:10}, st=>[st.twTop,50]],
+  ['tw_100','torre','Centenario','Llega al piso 100 de la Torre','tw_100',{eco:3}, st=>[st.twTop,100]],
+  ['tw_alt','torre','Bendecido por la Torre','Lleva una bendición del Altar al máximo','tw_alt',{sill:100}, st=>[st.twAltMax,1]],
+  ['tw_alt3','torre','Elegido del Altar','Lleva las tres bendiciones del Altar al máximo','tw_alt3',{eco:3}, st=>[st.twAltMax,3]],
+  ['tw_int','torre','Cliente del Intendente','Gasta 1.000 Sillares en el Altar y el Intendente','tw_int',{ess:100}, st=>[st.twSpent,1000]],
+  ['ex10','exped','Viajero','Completa 10 expediciones','ex10',{ess:30}, st=>[st.expDone,10]],
+  ['ex50','exped','Trotamundos','Completa 50 expediciones','ex50',{ess:80}, st=>[st.expDone,50]],
+  ['ex200','exped','Señor de los Caminos','Completa 200 expediciones','ex200',{cores:20}, st=>[st.expDone,200]],
+  ['exReg','exped','Las Seis Tierras','Completa con éxito una expedición en cada una de las 6 regiones','exReg',{ess:150}, st=>[st.expReg,6]],
+  ['fav1','favor','Cara Conocida','Llega a Conocido en una región','fav1',{ess:20}, st=>[st.favMax>=1?1:0,1]],
+  ['fav3','favor','Amigo del Reino','Llega a Honorable en una región','fav3',{ess:80}, st=>[st.favMax>=3?1:0,1]],
+  ['favV3','favor','Venerado','Llega a Venerado en 3 regiones','favV3',{cores:15}, st=>[st.favVen,3]],
+  ['favAll','favor','Héroe del Mundo','Llega a Exaltado en las 6 regiones','favAll',{eco:3}, st=>[st.favExa,6]],
+  ['enc10','favor','Buen Oyente','Resuelve 10 encuentros','enc10',{ess:30}, st=>[st.encN,10]],
+  ['enc50','favor','Voz del Mundo','Resuelve 50 encuentros','enc50',{ess:100}, st=>[st.encN,50]],
+  ['chain1','favor','Hasta el Final','Completa una cadena de encuentros','chain1',{ess:50}, st=>[st.chains,1]],
+  ['pet1','santuario','Primer Latido','Consigue tu primera mascota','pet1',{ess:20}, st=>[st.petsN,1]],
+  ['pet10','santuario','Cuidador','Reúne 10 mascotas distintas','pet10',{ess:60}, st=>[st.petsN,10]],
+  ['pet25','santuario','Arca del Cazador','Reúne 25 mascotas distintas','pet25',{cores:15}, st=>[st.petsN,25]],
+  ['shiny','santuario','Brillo Raro','Consigue una mascota brillante','shiny',{ess:50}, st=>[st.shiny,1]],
+  ['stars3','santuario','Tres Estrellas','Sube una mascota a 3 estrellas','stars3',{ess:80}, st=>[st.stars3,1]],
+  ['syn10','santuario','Alquimista de Vínculos','Descubre 10 sinergias','syn10',{cores:10}, st=>[st.synN,10]],
+  ['aniv','santuario','La mascota vuelve a casa','Ten en el Altar una mascota de evento durante su evento del año siguiente','aniv',{ess:100}, st=>[st.aniv,1]],
+  ['f5','forja','Al Rojo Vivo','Sube una pieza a +5','f5',{ess:30}, st=>[st.plus5,1]],
+  ['firma1','forja','Eco Forjado','Forja tu primera pieza firma','firma1',{cores:5}, st=>[st.firmasN,1]],
+  ['firma10','forja','Maestro de Ecos','Forja 10 piezas firma','firma10',{eco:3}, st=>[st.firmasN,10]],
+  ['res3','forja','Resonante','Lleva una pieza a Resonancia III','res3',{cores:10}, st=>[st.resMax,3]],
+  ['eng1','forja','Engarzador','Engarza tu primer Núcleo','eng1',{cores:10}, st=>[st.engN,1]],
+  ['eng30','forja','Corazón de Núcleo','Lleva las 6 piezas equipadas con los 5 engarces','eng30',{ess:200}, st=>[st.engFull,6]],
+  ['ref40','refugio','Refugio Legendario','Lleva las 8 estancias del Refugio a nivel 5','ref40',{cores:20}, st=>[st.refTot,40]]
+].map(([id,fam,n,how,title,rw,test])=>({id,fam,n,how,title,rw,cos:null,test}));
+for (const a of NEW_ACHS) { ACHS.push(a); ACH[a.id] = a; }
+Object.assign(ACH_LOOK, {tw_g1:['skull-shield','b'], tw_25:['stone-tower','s'], tw_50:['stone-tower','g'], tw_100:['tower-fall','g'], tw_alt:['fire','s'], tw_alt3:['fire','g'], tw_int:['shop','b'],
+  ex10:['treasure-map','b'], ex50:['compass','s'], ex200:['mountain-road','g'], exReg:['ancient-ruins','g'], fav1:['laurel-crown','b'], fav3:['laurel-crown','s'], favV3:['laurel-crown','g'], favAll:['jewel-crown','g'],
+  enc10:['scroll-unfurled','b'], enc50:['scroll-unfurled','s'], chain1:['linked-rings','s'], pet1:['egg-clutch','b'], pet10:['paw-heart','s'], pet25:['paw-heart','g'], shiny:['sparkles','s'], stars3:['sparkles','g'],
+  syn10:['linked-rings','g'], aniv:['present','g'], f5:['anvil','b'], firma1:['anvil-impact','b'], firma10:['anvil-impact','g'], res3:['musical-notes','s'], eng1:['crystal-shine','b'], eng30:['crystal-shine','g'], ref40:['castle','g']});
+{ const _as = achStats; achStats = function(s){ const st = _as(s); const T = towerInit(s); const e = encInit(s);
+    st.twTop = T.top||0; st.twAltMax = Object.keys(TW_ALT).filter(k=>towerAlt(s,k) >= TW_ALT[k].max).length; st.twSpent = T.spent||0;
+    st.expDone = s.expDone||0; st.expReg = Object.keys(s.expReg||{}).length;
+    const ranks = REG_ORDER.map(r=>favRank(e.rep[r]||0)); st.favMax = Math.max(0, ...ranks); st.favVen = ranks.filter(k=>k>=4).length; st.favExa = ranks.filter(k=>k>=5).length;
+    st.encN = s.encN||0; st.chains = Object.values(e.chain||{}).filter(c=>c && (c.done || c.end)).length;
+    petInit(s); st.petsN = new Set(s.pets.map(p=>p.id)).size; st.shiny = s.pets.some(p=>p.shiny) ? 1 : 0; st.stars3 = s.pets.some(p=>(p.stars||0)>=3) ? 1 : 0; st.synN = Object.keys(s.synSeen||{}).length; st.aniv = s.anivDone ? 1 : 0;
+    st.plus5 = s.inv.some(iv=>(iv.plus||0)>=5) ? 1 : 0; st.firmasN = s.firmasN||0; st.resMax = Math.max(0, ...s.inv.map(iv=>iv.res||0)); st.engN = s.engN||0;
+    st.engFull = Object.values(s.eq).map(u=>invGet(s,u)).filter(iv=>iv && (iv.eng||0)>=5).length; st.refTot = REFUGIO.reduce((a,R)=>a+refLv(s,R.id),0);
+    return st; }; }
+// ---- Acciones ----
+{ const _act2 = act; act = function(name, v, el){
+    if (name==='engarce') { const r = engarce(S, v); if (!r.ok) return toast(r.why, 'red'); save(); openSheet(itemSheet(v)); particles({color:'sys', n:60}); toast(`<b>Engarce</b> ${r.n}/5 · −${r.c} Núcleos.`, 'vio'); return; }
+    return _act2(name, v, el); }; }
 
 function boot(){
   setInterval(tickTimers, 1000);
