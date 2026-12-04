@@ -1360,6 +1360,8 @@ button.ptile{cursor:pointer}
 .rs-node.on .ic{color:#fff; border-color:var(--rc); background:color-mix(in srgb, var(--rc) 35%, #0a0c14); box-shadow:0 0 10px var(--rc)}
 .rs-node.on small{color:var(--tx)}
 @media (prefers-reduced-motion: reduce){ .rs-sl.full{animation:none} }
+.chip.ecoc, .chip.ecoc .ic{color:#ff8a3d !important} .chip.ecoc{border-color:color-mix(in srgb, #ff8a3d 55%, transparent)}
+.firm-bal{display:flex; align-items:center; gap:8px; margin:4px 0 8px}
 </style>
 </head>
 <body>
@@ -4291,7 +4293,7 @@ function firmasPanel(){ const e = ecoInit(S); const ids = Object.keys(S.kills||{
   return `<div class="tier-h"><h3>⚒️ Forja de firmas</h3><span class="chip">${ic('anvil')} ${e} ${e===1?'Eco':'Ecos'}</span></div><p class="tiny" style="margin:-4px 0 8px">Los Ecos son una moneda única: los consigues al volver a derrotar a un jefe que ya conocías y en los guardianes de la Torre. Con 3 Ecos forjas la pieza firma que quieras de cualquier jefe que hayas derrotado.</p>
     ${ids.length ? ids.map(k=>{ const B = BOSS[k]; const C = FIRMA_COST(B.rank); const ok = e>=3 && S.gold>=C.g && S.ess>=C.e && S.cores>=C.c;
       return `<div class="shop-item"><div class="sic">${ic(itemIcon(ITEMS[B.item]))}</div><div class="info"><b>${esc(ITEMS[B.item].n)}</b><small>${esc(B.n)}${own(k)?' · ya la tienes':''} · 3 Ecos · ${nf(C.g)} de oro · ${C.e} de Esencia · ${C.c} Núcleos</small></div><button class="btn sm gold" data-act="firma" data-v="${k}" ${ok?'':'disabled'}>Forjar</button></div>`; }).join('') : '<p class="tiny">Derrota algún jefe con pieza firma para poder forjarla.</p>'}`; }
-if (typeof bestiarySheet === 'function') { const _b = bestiarySheet; bestiarySheet = function(){ return _b() + firmasPanel() + wallet(['gold','ess','cores']); }; }
+if (typeof bestiarySheet === 'function') { const _b = bestiarySheet; bestiarySheet = function(){ return _b(); }; }
 
 // ---- Resonancia: copias que refuerzan el efecto de la pieza ----
 const hasFx = it => !!(it && it.fx && it.fx.length && it.d && it.d.trim());
@@ -7480,10 +7482,10 @@ firmasPanel = function(){ const e = ecoInit(S); const ids = Object.keys(S.kills|
   const list = ids.filter(k=>FIRMF==='todo' || FIRM_RK(BOSS[k].rank)===FIRMF);
   const chips = ranks.length > 1 ? `<div class="firmf">${['todo',...ranks].map(r=>{ const c = r==='todo' ? ids.length : ids.filter(k=>FIRM_RK(BOSS[k].rank)===r).length;
     return `<button class="chip ${FIRMF===r?'on':''}" data-act="firmf" data-v="${r}" aria-pressed="${FIRMF===r}">${r==='todo'?'Todos':r==='ev'?'Evento':'Rango '+r} · ${c}</button>`; }).join('')}</div>` : '';
-  return `<div class="tier-h"><h3>⚒️ Forja de firmas</h3><span class="chip">${ic('anvil')} ${e} ${e===1?'Eco':'Ecos'}</span></div><p class="tiny" style="margin:-4px 0 8px">Los Ecos son una moneda única: caen al volver a derrotar a un jefe que ya conocías, en los guardianes de la Torre y en el Intendente. Con 3 Ecos forjas la pieza firma que quieras de cualquier jefe que hayas derrotado.</p>${chips}
+  return `<div class="tier-h"><h3>⚒️ Forja de firmas</h3><span class="chip ecoc">${ic('anvil')} ${e} ${e===1?'Eco':'Ecos'}</span></div><p class="tiny" style="margin:-4px 0 8px">Los Ecos son una moneda única: caen al volver a derrotar a un jefe que ya conocías, en los guardianes de la Torre y en el Intendente. Con 3 Ecos forjas la pieza firma que quieras de cualquier jefe que hayas derrotado.</p>${chips}
     ${list.length ? list.map(k=>{ const B = BOSS[k]; const C = FIRMA_COST(B.rank); const ok = e>=3 && S.gold>=C.g && S.ess>=C.e && S.cores>=C.c;
       return `<div class="shop-item"><div class="sic">${ic(itemIcon(ITEMS[B.item]))}</div><div class="info"><b>${esc(ITEMS[B.item].n)}</b><small>${esc(B.n)} · ${B.rank<0?'Evento':'Rango '+RANKS[B.rank]}${own(k)?' · ya la tienes':''} · 3 Ecos · ${nf(C.g)} de oro · ${C.e} de Esencia · ${C.c} Núcleos</small></div><button class="btn sm gold" data-act="firma" data-v="${k}" ${ok?'':'disabled'}>Forjar</button></div>`; }).join('') : '<p class="tiny">Derrota algún jefe con pieza firma para poder forjarla.</p>'}`; };
-function firmasSheet(){ return `<h3>⚒️ Forja de firmas</h3>` + firmasPanel().replace('<div class="tier-h"><h3>⚒️ Forja de firmas</h3>', '<div class="tier-h firm-top"><span class="small muted">Tus Ecos</span>') + wallet(['gold','ess','cores']); }
+function firmasSheet(){ return `<h3>⚒️ Forja de firmas</h3>` + firmasPanel().replace(/<div class="tier-h"><h3>⚒️ Forja de firmas<\/h3>(<span class="chip ecoc">[\s\S]*?<\/span>)<\/div>/, '<div class="firm-bal"><span class="small muted">Tienes</span>$1</div>') + wallet(['gold','ess','cores']); }
 { const _bs = bestiarySheet; bestiarySheet = function(...a){ FIRM_CTX = 'best'; return _bs(...a); }; }
 { const _act4 = act; act = function(name, v, el){
     if (name==='firmas') { FIRM_CTX = 'firmas'; openSheet(firmasSheet()); return; }
