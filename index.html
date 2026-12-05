@@ -2038,9 +2038,9 @@ function roomClear(s, d){
   if (inEstasis(s,d) || d < s.start) return false;
   return DAILY.every(h => done(s,d,h.id) || isProtected(s,d,h.id));
 }
-function roomFull(s, d){ // todos marcados sin protecciones
+function roomFull(s, d){ // todos marcados sin protecciones (la comida libre cuenta como hecho)
   const dy = dayR(s,d); if (!dy || inEstasis(s,d) || dy.frz || Object.keys(dy.sh).length) return false;
-  return DAILY.every(h => dy.c[h.id]);
+  return DAILY.every(h => dy.c[h.id] || (h.id==='grasa' && +dy.libre > 0));
 }
 function weekCount(s, ws, hid, uptoD){
   let n=0; for (let i=0;i<7;i++){ const d = addD(ws,i); if (uptoD && d>uptoD) break; if (done(s,d,hid)) n++; } return n;
@@ -4199,10 +4199,11 @@ const PRESAGIOS = [
   {id:'rafaga',  n:'Ráfaga',              ic:'running-ninja',   c:'#3ddc97', d:'Los hábitos de AGI golpean ×1,3',             fx:()=>[{t:'dmg', h:H_STAT('AGI'), x:1.3}]},
   {id:'tranquilo',n:'Cielo Tranquilo',    ic:'cloud',           c:'#8a9bb8', d:'Un día normal. El Sistema descansa.'}
 ];
+let PRES_D = null;
 function presagio(d){ return PRESAGIOS[hashStr((d||today())+'|presagio') % PRESAGIOS.length]; }
 { const _all = allFx; allFx = function(s, d){ const fx = _all(s, d); const P = presagio(d || today()); if (P.fx) fx.push(...P.fx()); return fx; };
-  const _sum = petSum; petSum = function(s, t, extra){ let v = _sum(s, t, extra); if (!extra) { const P = presagio(today()); if (P.sum && P.sum[t]) v += P.sum[t]; } return v; };
-  const _val = petVal; petVal = function(s, pi){ const v = _val(s, pi); return presagio(today()).id==='brisa' ? v*1.5 : v; };
+  const _sum = petSum; petSum = function(s, t, extra){ let v = _sum(s, t, extra); if (!extra) { const P = presagio(PRES_D || today()); if (P.sum && P.sum[t]) v += P.sum[t]; } return v; };
+  const _val = petVal; petVal = function(s, pi){ const v = _val(s, pi); return presagio(PRES_D || today()).id==='brisa' ? v*1.5 : v; };
   const _dp = dealPrice; dealPrice = function(s, dl){ const p = _dp(s, dl); return presagio(today()).id==='mercader' ? Math.round(p*0.7) : p; }; }
 function presagioBanner(d){ const P = presagio(d); return `<div class="presagio" style="--pc:${P.c}"><span class="pr-ic">${ic(P.ic)}</span><div><small>Presagio del día</small><b>${esc(P.n)}</b><span>${esc(P.d)}</span></div></div>`; }
 
@@ -4844,7 +4845,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '6.4.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '6.5.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -7509,6 +7510,26 @@ function refStrip(id, L){
   return ''; }
 { const _rs = refScene; refScene = function(id, L){ const lv = REF_LV[id]; if (!lv || !L) return _rs(id, L); const R = REFUGIO.find(x=>x.id===id); const img = lv[Math.min(5, L)];
     return `<div class="scene sc-${id} bgimg clean" style="--rc:${R.c}; background-image:url(${img})"></div><div class="ref-strip" style="--rc:${R.c}">${refStrip(id, L)}</div>`; }; }
+
+// ===================== v6.5 · Daño estable y comida libre en el cambio de clase =====================
+// Cada golpe usa el presagio de SU día (no el de hoy) y, una vez pasado su día, su daño queda fijado:
+// subir de nivel, cambiar de equipo o el presagio de hoy ya no reescriben golpes de días anteriores.
+{ const _hd = hitDmg; hitDmg = function(s, d, hid, weak, w, stats, bid){
+    const p = PRES_D; PRES_D = d;
+    try {
+      if (!d || d >= today()) return _hd(s, d, hid, weak, w, stats, bid);
+      s.hitFz = s.hitFz || {}; const day = s.hitFz[d] = s.hitFz[d] || {}; const k = hid+'|'+bid+'|'+(weak||'');
+      if (day[k]) { const [dmg, crit, res, rune] = day[k]; return {dmg, crit:!!crit, res:!!res, rune:!!rune}; }
+      const r = _hd(s, d, hid, weak, w, stats, bid); day[k] = [r.dmg, r.crit?1:0, r.res?1:0, r.rune?1:0]; return r;
+    } finally { PRES_D = p; } }; }
+// Si el jefe ya se dio por derrotado (y se cobró su botín), sigue derrotado aunque se recalcule algo
+{ const _bt = battle; battle = function(s, ws){ const b = _bt(s, ws); if (b && b.w && b.w.claimed && !b.allDead && b.w.special!=='horda') {
+      for (const x of b.bosses) if (!x.dead) { x.dmg = Math.max(x.dmg, x.hp); x.dead = true; x.deadOn = x.deadOn || today(); }
+      b.allDead = true; b.dealt = b.total; } return b; }; }
+// Limpieza: solo se guardan los golpes fijados de las últimas 3 semanas
+{ const _tk = tick; tick = function(s){ if (s && s.hitFz) { const cut = addD(today(), -21); for (const k in s.hitFz) if (k < cut) delete s.hitFz[k]; } return _tk(s); }; }
+// La Torre nunca resta: si un recálculo da menos golpes de sobra de los ya contados, se mantiene lo que ya subiste
+{ const _wi = towerWeekInfo; towerWeekInfo = function(s, ws){ const r = _wi(s, ws); const T = towerInit(s); const prev = Math.max(T.live[ws]||0, T.lock[ws]||0); if (r.dmg < prev) r.dmg = prev; return r; }; }
 
 function boot(){
   setInterval(tickTimers, 1000);
