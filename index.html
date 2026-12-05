@@ -1362,6 +1362,11 @@ button.ptile{cursor:pointer}
 @media (prefers-reduced-motion: reduce){ .rs-sl.full{animation:none} }
 .chip.ecoc, .chip.ecoc .ic{color:#ff8a3d !important} .chip.ecoc{border-color:color-mix(in srgb, #ff8a3d 55%, transparent)}
 .firm-bal{display:flex; align-items:center; gap:8px; margin:4px 0 8px}
+/* v6.6 · contratos con personaje */
+.ct-npc{display:flex; align-items:center; gap:10px}
+.ct-av{width:36px; height:36px; flex:none; display:grid; place-items:center; font-size:20px; border-radius:50%; color:var(--rc); border:1px solid color-mix(in srgb, var(--rc) 55%, transparent); background:color-mix(in srgb, var(--rc) 14%, rgba(5,7,14,.6))}
+.ct-who{flex:1; min-width:0} .ct-who small{display:block; font-size:11px; color:var(--tx3); margin:0} .ct-who b{display:block; font-family:var(--f-ep); font-size:14.5px; line-height:1.25}
+.ct-how{margin:6px 0 0; font-size:13px; color:var(--tx)}
 </style>
 </head>
 <body>
@@ -4225,7 +4230,7 @@ const bump = (s, k, n=1) => { const a = actLog(s); a[k] = (a[k]||0) + n; };
 
 // ---- Contratos del Gremio: 10 por dificultad ----
 const XP_TODAY = s => Object.values((dayR(s,today())||{}).xp||{}).reduce((a,b)=>a+b,0);
-const BLOCKS_TODAY = s => ['manana','mov','nutri','noche'].filter(b=>blockDone(s,today(),b)).length;
+const BLOCKS_TODAY = s => ['manana','mov','nutri','noche'].filter(b=>BLOCK_H(b).filter(h=>h!=='sueno').every(h=>fullDone(s,today(),h))).length;
 const CRIT_TODAY = s => { const b = battle(s, wstart(today())); return b ? b.log.filter(x=>x.d===today() && x.crit).length : 0; };
 const MANANA_BEFORE = (s, h) => { const dy = dayR(s,today()); if (!dy || !blockDone(s,today(),'manana')) return false; return BLOCK_H('manana').every(id=>!dy.t || !dy.t[id] || new Date(dy.t[id]).getHours() < h); };
 const CONTRATOS = {
@@ -4265,13 +4270,13 @@ const TIER_N = {f:'Fácil', m:'Medio', d:'Difícil'};
 function contratos(s){ const t = today(); if (!s.ct || s.ct.d !== t) { const pk = k => CONTRATOS[k][hashStr(t+'|'+k) % 10].id; s.ct = {d:t, list:[pk('f'), pk('m'), pk('d')], done:{}, swap:0}; s.dirty = 1; } return s.ct; }
 const ctGive = (s, g) => !g || Object.entries(g).every(([k,v])=>(k==='bayas'?(s.bayas||0):s[k]) >= v);
 const ctReady = (s, c) => c.give ? ctGive(s, c.give) : !!(c.ok && c.ok(s));
-const rewTxt = r => Object.entries(r).map(([k,v])=>({gold:`${v} de oro`, ess:`${v} de Esencia`, cores:`${v} ${v===1?'Núcleo':'Núcleos'}`, frags:`${v} ${v===1?'Fragmento':'Fragmentos'}`, bayas:`${v} Bayas`, cobre:'1 Piedra de Cobre', hdir:'1 Huevo dirigido (a la Bolsa como huevo al azar)', egg:'1 huevo al azar'}[k])).join(' · ');
+const rewTxt = r => Object.entries(r).map(([k,v])=>({gold:`${v} de oro`, ess:`${v} de Esencia`, cores:`${v} ${v===1?'Núcleo':'Núcleos'}`, frags:`${v} ${v===1?'Fragmento':'Fragmentos'}`, bayas:`${v} Bayas`, cobre:'1 Piedra de Cobre', hdir:'1 Huevo dirigido (a la Bolsa)', egg:'1 huevo al azar'}[k])).join(' · ');
 function claimContract(s, id){ const C = contratos(s); if (!C.list.includes(id) || C.done[id]) return {ok:false, why:'Ese contrato ya está cerrado'}; const c = CT_ALL[id];
   if (!ctReady(s, c)) return {ok:false, why: c.give ? 'Te faltan recursos para entregarlo' : 'Aún no lo has cumplido'};
   if (c.give) for (const [k,v] of Object.entries(c.give)) { if (k==='bayas') s.bayas -= v; else s[k] -= v; }
   const r = c.r; const loot = {gold:r.gold||0, ess:r.ess||0, cores:r.cores||0, frags:r.frags||0, items:[], runes:[], eggs:[]};
   if (r.bayas) { petInit(s); s.bayas += r.bayas; loot.bayas = r.bayas; } if (r.cobre) { s.bag.cobre = (s.bag.cobre||0)+1; loot.cobre = 1; }
-  if (r.egg || r.hdir) loot.eggs.push({egg: pick(EGG_ORDER)});
+  if (r.egg) loot.eggs.push({egg: pick(EGG_ORDER)}); if (r.hdir) { s.bag.hdir = (s.bag.hdir||0) + 1; loot.hdir = 1; }
   C.done[id] = 1; return {ok:true, loot: grantLoot(s, loot, 'Contrato')}; }
 function swapContract(s, id){ const C = contratos(s); if (C.swap) return {ok:false, why:'Ya cambiaste un contrato hoy'}; const i = C.list.indexOf(id); if (i<0 || C.done[id]) return {ok:false, why:'No se puede cambiar'};
   const tier = id[0]; const pool = CONTRATOS[tier].filter(c=>c.id!==id); C.list[i] = pick(pool).id; C.swap = 1; return {ok:true}; }
@@ -4845,7 +4850,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '6.5.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '6.6.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -5404,7 +5409,7 @@ function screenTienda(){
   } else {
     const ids = Object.keys(S.bag).filter(k=>S.bag[k]>0);
     html += bagResources();
-    html += `<section class="win"><div class="wh">${ic('locked-chest')}<h2>Objetos</h2></div>${ids.length?ids.map(id=>{ const it = SHOP.find(x=>x.id===id); return `<div class="shop-item"><div class="sic">${ic(it.ic)}</div><div class="info"><b>${esc(it.n)} × ${S.bag[id]}</b><small>${esc(it.d)}</small></div>${id==='cobre'?'<button class="btn sm vio" data-act="cobre">Usar</button>':''}</div>`; }).join(''):'<div class="empty">No tienes objetos guardados. Se compran en el Bazar.</div>'}
+    html += `<section class="win"><div class="wh">${ic('locked-chest')}<h2>Objetos</h2></div>${ids.length?ids.map(id=>{ const it = SHOP.find(x=>x.id===id); return `<div class="shop-item"><div class="sic">${ic(it.ic)}</div><div class="info"><b>${esc(it.n)} × ${S.bag[id]}</b><small>${esc(it.d)}</small></div>${id==='cobre'?'<button class="btn sm vio" data-act="cobre">Usar</button>':''}${id==='hdir'?'<button class="btn sm vio" data-act="hdirbag">Usar</button>':''}</div>`; }).join(''):'<div class="empty">No tienes objetos guardados. Se compran en el Bazar.</div>'}
       ${ids.length?`<button class="btn vio wide" data-act="usesheet" style="margin-top:10px">Usar un objeto</button>`:''}</section>`;
   }
   return html;
@@ -7530,6 +7535,144 @@ function refStrip(id, L){
 { const _tk = tick; tick = function(s){ if (s && s.hitFz) { const cut = addD(today(), -21); for (const k in s.hitFz) if (k < cut) delete s.hitFz[k]; } return _tk(s); }; }
 // La Torre nunca resta: si un recálculo da menos golpes de sobra de los ya contados, se mantiene lo que ya subiste
 { const _wi = towerWeekInfo; towerWeekInfo = function(s, ws){ const r = _wi(s, ws); const T = towerInit(s); const prev = Math.max(T.live[ws]||0, T.lock[ws]||0); if (r.dmg < prev) r.dmg = prev; return r; }; }
+// ---- Contratos: el sueño se marca a la mañana siguiente, así que no cuenta para los contratos del día ----
+const DAILY_NS = DAILY.filter(h=>h.id!=='sueno');
+const salaHoy = s => { const t = today(); return !inEstasis(s,t) && DAILY_NS.every(h=>done(s,t,h.id) || isProtected(s,t,h.id)); };
+CT_ALL.f3.n = 'Limpia la sala de hoy (sin contar el sueño)'; CT_ALL.f3.ok = salaHoy;
+CT_ALL.d1.n = 'Consigue un día perfecto (sin contar el sueño)'; CT_ALL.d1.ok = s => DAILY_NS.every(h=>fullDone(s,today(),h.id));
+CT_ALL.d10.n = 'Completa los 4 bloques sin escudos (sin contar el sueño)'; CT_ALL.d10.ok = s => BLOCKS_TODAY(s) >= 4 && roomFull_ns(s);
+function roomFull_ns(s){ const t = today(); const dy = dayR(s,t); if (!dy || inEstasis(s,t) || dy.frz || Object.keys(dy.sh||{}).length) return false; return DAILY_NS.every(h => dy.c[h.id] || (h.id==='grasa' && +dy.libre > 0)); }
+// ---- Huevo dirigido de verdad: va a la Bolsa y se usa gratis desde allí ----
+{ const _uh = useHdir; useHdir = function(s, egg){ if ((s.bag.hdir||0) > 0) { if (!EGGS[egg] || egg==='evento') return {ok:false, why:'Elige un tipo de huevo'}; s.bag.hdir--; if (!s.bag.hdir) delete s.bag.hdir; addEgg(s, egg); return {ok:true, msg:EGGS[egg].n+': ya está en el Redil'}; } return _uh(s, egg); }; }
+{ const _hs = hdirSheet; hdirSheet = function(){ const n = S.bag.hdir||0; const h = _hs(); return n ? h.replace(/<p class="small muted">Elige el huevo que quieres \([^)]*\)\.<\/p>/, `<p class="small muted">Elige el huevo que quieres. Gratis: tienes ${n} en la Bolsa.</p>`) : h; }; }
+{ const _act5 = act; act = function(name, v, el){ if (name==='hdirbag') { openSheet(hdirSheet()); return; } return _act5(name, v, el); }; }
+
+// ===================== v6.6 · Contratos del Gremio: 90 encargos de los personajes de las seis regiones =====================
+// Seguimiento de acciones nuevas para los contratos
+{ const tr = (name, key) => { let f; try { f = eval(name); } catch (e) { return; } if (typeof f !== 'function') return;
+    const g = function(...a){ const r = f.apply(this, a); if (r && r.ok !== false) bump(a[0], key); return r; }; eval(name+' = g'); };
+  tr('buy','buy'); tr('encResolve','enc'); tr('towerBuy','twbuy'); tr('towerAltUp','twalt'); tr('hatch','hatch'); tr('useFragment','frag'); tr('refUpgrade','ref'); tr('forgeFirma','firma'); tr('engarce','eng'); }
+const CTd = s => dayR(s, today()) || {c:{}, t:{}};
+const ctH = (s, ...ids) => ids.every(id => fullDone(s, today(), id));
+const ctBefore = (s, ids, h) => { const dy = CTd(s); return ids.every(id => dy.c[id] && dy.t && dy.t[id] && new Date(dy.t[id]).getHours() < h); };
+const ctBlk = (s, b) => BLOCK_H(b).filter(h=>h!=='sueno').every(h => fullDone(s, today(), h));
+const ctBlkBefore = (s, b, h) => ctBefore(s, BLOCK_H(b).filter(x=>x!=='sueno').filter(x=>!(x==='grasa' && +CTd(s).libre>0)), h) && ctBlk(s, b);
+const ctCount = (s, h) => { const dy = CTd(s); return [...DAILY_NS, ...WEEKLY].filter(x => dy.c[x.id] && dy.t && dy.t[x.id] && new Date(dy.t[x.id]).getHours() < h).length; };
+const ctA = (s, k) => actLog(s)[k] || 0;
+const ctWk = s => WEEKLY.filter(h => done(s, today(), h.id)).length;
+const NOCHE_NS = () => BLOCK_H('noche').filter(h=>h!=='sueno');
+// [id, personaje, título, qué hay que hacer, condición o entrega, recompensa]
+const CT_DEF = {
+f:[
+ ['f01','maerwen','Regar el brote de la linde','Marca la hidratación y la fruta y verdura', s=>ctH(s,'agua','plan'), {gold:15}],
+ ['f02','maerwen','Semillas para el bosque','Entrega 5 Bayas Lunares', {bayas:5}, {gold:15}],
+ ['f03','tobin','Recoger setas antes de que se pongan feas','Frutos secos y batido antes de las 10:00', s=>ctBefore(s,['frutos','batido'],10), {gold:15}],
+ ['f04','tobin','Un paseo por el claro','Haz los 10.000 pasos', s=>ctH(s,'pasos'), {ess:5}],
+ ['f05','zaira','Turno de guardia al alba','Skincare de mañana antes de las 9:00', s=>ctBefore(s,['skin_m'],9), {gold:15}],
+ ['f06','zaira','Avistar la caravana','Recoge una expedición', s=>ctA(s,'col')>0, {ess:5}],
+ ['f07','ossian','Saldar la deuda del Bazar','Entrega 30 de oro', {gold:30}, {ess:5}],
+ ['f08','ossian','Una ganga para Ossian','Compra la Oferta del día', s=>ctA(s,'deal')>0, {ess:10}],
+ ['f09','nerea','Bucear sin perder el aliento','Hidratación antes de las 18:00', s=>ctBefore(s,['agua'],18), {gold:15}],
+ ['f10','nerea','Perlas para Nerea','Marca la fibra soluble y el Danacol', s=>ctH(s,'fibra','danacol'), {ess:8}],
+ ['f11','holt','Pasar lista a la tripulación','Marca los suplementos y la creatina', s=>ctH(s,'supl','creatina'), {gold:15}],
+ ['f12','holt','Un timón que no se queja','Resuelve un imprevisto de expedición', s=>ctA(s,'inc')>0, {gold:15}],
+ ['f13','brann','Calentar las manos del refugiado','Marca el batido y el Danacol', s=>ctH(s,'batido','danacol'), {ess:5}],
+ ['f14','brann','Un cuento antes de dormir','Haz la lectura nocturna', s=>ctH(s,'lectura'), {gold:15}],
+ ['f15','ysolde','Saludo de esgrima','Skincare de mañana y de noche', s=>ctH(s,'skin_m','skin_n'), {gold:15}],
+ ['f16','ysolde','Paso de baile helado','Haz los tramos de intensidad', s=>ctH(s,'tramos'), {ess:5}],
+ ['f17','kurz','Un encargo para la fragua','Compra un objeto del Bazar', s=>ctA(s,'buy')>0, {ess:10}],
+ ['f18','kurz','Carbón para el horno','Marca un cupo semanal hoy', s=>ctWk(s)>0, {gold:15}],
+ ['f19','ember','La primera chispa','Completa 2 bloques', s=>BLOCKS_TODAY(s)>=2, {gold:15}],
+ ['f20','ember','Ascuas para la aprendiz','Da 5 Bayas a una mascota', s=>ctA(s,'fed')>=5, {gold:20}],
+ ['f21','vesper','Ordenar los anaqueles','Haz la lectura antes de las 23:00', s=>ctBefore(s,['lectura'],23), {gold:15}],
+ ['f22','vesper','El índice perdido','Gana 50 de XP hoy', s=>XP_TODAY(s)>=50, {bayas:5}],
+ ['f23','ciego','La vela del desertor','Completa el bloque Noche (sin el sueño)', s=>ctBlk(s,'noche'), {ess:8}],
+ ['f24','ciego','Ayuno de la Secta','Grasa saturada controlada sin comida libre', s=>!!CTd(s).c.grasa, {gold:15}],
+ ['f25','aldric','Guiar al peregrino','Completa el bloque Mañana antes de las 12:00', s=>MANANA_BEFORE(s,12), {gold:15}],
+ ['f26','aldric','Agua para el camino','Marca la fruta y verdura y la hidratación antes de las 20:00', s=>ctBefore(s,['plan','agua'],20), {gold:15}],
+ ['f27','rook','Mercancía sin preguntas','Compra algo en el Intendente de la Torre', s=>ctA(s,'twbuy')>0, {ess:10}],
+ ['f28','rook','Un favor entre colegas','Marca 3 hábitos antes de las 10:00', s=>ctCount(s,10)>=3, {gold:15}],
+ ['f29','bardo','Una canción por una historia','Resuelve un encuentro', s=>ctA(s,'enc')>0, {gold:15}],
+ ['f30','bardo','Rima de la mañana','Marca 5 hábitos antes de las 12:00', s=>ctCount(s,12)>=5, {gold:15}] ],
+m:[
+ ['m01','maerwen','El ritual del amanecer verde','Completa el bloque Mañana antes de las 11:00', s=>MANANA_BEFORE(s,11), {ess:15}],
+ ['m02','maerwen','Alimentar a los guardianes del bosque','Da 15 Bayas a una mascota', s=>ctA(s,'fed')>=15, {cores:1}],
+ ['m03','tobin','Seguir el rastro del ciervo blanco','Pasos y tramos antes de las 18:00', s=>ctBefore(s,['pasos','tramos'],18), {gold:30}],
+ ['m04','tobin','La cesta de Tobin','Completa los bloques Mañana y Movimiento', s=>ctBlk(s,'manana') && ctBlk(s,'mov'), {bayas:10}],
+ ['m05','zaira','Patrullar las dunas','Envía una expedición de nivel II o más', s=>ctA(s,'expLv')>=2, {ess:15}],
+ ['m06','zaira','Encender la hoguera del puesto','Golpea al jefe con 2 críticos hoy', s=>CRIT_TODAY(s)>=2, {cores:1}],
+ ['m07','ossian','Reponer el puesto de especias','Entrega 60 de oro y 5 de Esencia', {gold:60, ess:5}, {frags:1}],
+ ['m08','ossian','Regatear con el Mercader errante','Compra algo al Mercader errante', s=>ctA(s,'merch')>0, {ess:10}],
+ ['m09','nerea','Las corrientes de Naer\'ys','Completa 3 bloques', s=>BLOCKS_TODAY(s)>=3, {gold:25}],
+ ['m10','nerea','El banco de peces dorados','Gana 100 de XP hoy', s=>XP_TODAY(s)>=100, {bayas:10}],
+ ['m11','holt','Zarpar con la marea','Marca un cupo semanal y completa 2 bloques', s=>ctWk(s)>0 && BLOCKS_TODAY(s)>=2, {gold:30}],
+ ['m12','holt','Calafatear el casco','Forja una pieza', s=>ctA(s,'forge')>0, {gold:40}],
+ ['m13','brann','Reforzar las puertas','Completa el bloque Nutrición', s=>ctBlk(s,'nutri'), {gold:30}],
+ ['m14','brann','Pan para el campamento','Entrega 20 de Esencia', {ess:20}, {cores:3}],
+ ['m15','ysolde','Duelo al amanecer','Completa el bloque Movimiento antes de las 14:00', s=>ctBlkBefore(s,'mov',14), {ess:15}],
+ ['m16','ysolde','La gala del invierno','Compra 2 objetos del Bazar', s=>ctA(s,'buy')>=2, {gold:25}],
+ ['m17','kurz','Templar el acero de Kurzhal','Funde una pieza', s=>ctA(s,'melt')>0, {gold:25}],
+ ['m18','kurz','Mineral de las Fraguas','Entrega 2 Núcleos', {cores:2}, {ess:15, gold:10}],
+ ['m19','ember','La runa de la aprendiz','Usa una runa', s=>ctA(s,'rune')>0, {frags:1}],
+ ['m20','ember','Mantener vivo el fuego','Gana 150 de XP hoy', s=>XP_TODAY(s)>=150, {gold:25}],
+ ['m21','vesper','Un tomo de la sección prohibida','Resuelve un encuentro', s=>ctA(s,'enc')>0, {ess:15}],
+ ['m22','vesper','Copiar los registros','Completa el bloque Noche antes de las 23:30 (sin el sueño)', s=>{ const dy = CTd(s); return ctBlk(s,'noche') && NOCHE_NS().every(id=>dy.t && dy.t[id] && (new Date(dy.t[id]).getHours() < 23 || (new Date(dy.t[id]).getHours()===23 && new Date(dy.t[id]).getMinutes() < 30))); }, {gold:25}],
+ ['m23','ciego','Sombras que obedecen','Usa un Fragmento de Sombra', s=>ctA(s,'frag')>0, {ess:15}],
+ ['m24','ciego','Ofrenda a la penumbra','Entrega 10 Bayas y 30 de oro', {bayas:10, gold:30}, {cores:1}],
+ ['m25','aldric','La senda del peregrino','Recoge una expedición y envía otra', s=>ctA(s,'col')>0 && (ctA(s,'exp')||0)>0, {ess:15}],
+ ['m26','aldric','Hierbas para el camino','Hidratación, fruta y verdura y fibra antes de las 16:00', s=>ctBefore(s,['agua','plan','fibra'],16), {gold:30}],
+ ['m27','rook','Un trato en la Torre','Mejora una bendición del Altar de la Torre', s=>ctA(s,'twalt')>0, {cores:1}],
+ ['m28','rook','Contrabando de huevos','Eclosiona un huevo', s=>ctA(s,'hatch')>0, {bayas:10}],
+ ['m29','bardo','La balada del cazador madrugador','Completa el bloque Mañana antes de las 10:00', s=>MANANA_BEFORE(s,10), {ess:20}],
+ ['m30','bardo','Diez versos antes de comer','Marca 10 hábitos antes de las 15:00', s=>ctCount(s,15)>=10, {gold:30}] ],
+d:[
+ ['d01','maerwen','Purificar la linde corrupta','Deja la sala limpia hoy (sin contar el sueño)', s=>salaHoy(s), {cores:1, gold:20}],
+ ['d02','maerwen','El corazón del primer árbol','Entrega 30 Bayas y 20 de Esencia', {bayas:30, ess:20}, {egg:1}],
+ ['d03','tobin','Proteger el huerto de Tobin','Completa Mañana, Movimiento y Nutrición antes de las 20:00', s=>['manana','mov','nutri'].every(b=>ctBlkBefore(s,b,20)), {cores:1, gold:30}],
+ ['d04','tobin','Encontrar al zorro perdido','Envía una expedición de nivel IV o más', s=>ctA(s,'expLv')>=4, {cores:2}],
+ ['d05','zaira','Repeler el asalto nocturno','Golpea al jefe con 4 críticos hoy', s=>CRIT_TODAY(s)>=4, {cores:2}],
+ ['d06','zaira','El fuego que no se apaga','Gana 250 de XP hoy', s=>XP_TODAY(s)>=250, {gold:60}],
+ ['d07','ossian','El gran trueque','Entrega 3 Núcleos y 100 de oro', {cores:3, gold:100}, {frags:1, ess:10}],
+ ['d08','ossian','Recuperar la mercancía robada','Envía una expedición de nivel III o más y recoge otra', s=>ctA(s,'expLv')>=3 && ctA(s,'col')>0, {cores:1, gold:40}],
+ ['d09','nerea','El templo bajo la marea','Consigue un día perfecto (sin contar el sueño)', s=>DAILY_NS.every(h=>fullDone(s,today(),h.id)), {cores:1, gold:30}],
+ ['d10','nerea','La perla negra','Cumple la misión urgente', s=>ctA(s,'mission')>0, {cobre:1}],
+ ['d11','holt','El barco que vuelve del abismo','Completa los 4 bloques sin escudos (sin contar el sueño)', s=>BLOCKS_TODAY(s)>=4 && roomFull_ns(s), {gold:50, bayas:5}],
+ ['d12','holt','La bodega maldita','Funde 3 piezas', s=>ctA(s,'melt')>=3, {hdir:1}],
+ ['d13','brann','Cerrar la grieta del paso','Todos los diarios (sin el sueño) antes de las 22:00', s=>ctBefore(s, DAILY_NS.filter(h=>!(h.id==='grasa' && +CTd(s).libre>0)).map(h=>h.id), 22) && DAILY_NS.every(h=>fullDone(s,today(),h.id)), {cores:2}],
+ ['d14','brann','El juramento de Brann','Usa el Yunque', s=>ctA(s,'fuse')>0, {cores:2}],
+ ['d15','ysolde','Duelo de honor','Día perfecto (sin el sueño) y 200 de XP hoy', s=>DAILY_NS.every(h=>fullDone(s,today(),h.id)) && XP_TODAY(s)>=200, {cores:2}],
+ ['d16','ysolde','La corona de escarcha','Bloque Mañana antes de las 10:00 y bloque Noche antes de las 23:30', s=>MANANA_BEFORE(s,10) && CT_ALL.m22.ok(s), {cores:1, gold:30}],
+ ['d17','kurz','La hoja que cerró la Grieta','Forja una pieza firma', s=>ctA(s,'firma')>0, {cores:2}],
+ ['d18','kurz','Un Núcleo en el acero','Engarza un Núcleo en una pieza', s=>ctA(s,'eng')>0, {gold:60}],
+ ['d19','ember','La forja de la aprendiz','Gana 300 de XP hoy', s=>XP_TODAY(s)>=300, {cores:1, gold:50}],
+ ['d20','ember','Fuego cruzado','Golpea al jefe con 3 críticos y completa 3 bloques', s=>CRIT_TODAY(s)>=3 && BLOCKS_TODAY(s)>=3, {cores:2}],
+ ['d21','vesper','Restaurar el ala oeste','Mejora una estancia del Refugio', s=>ctA(s,'ref')>0, {cores:1, ess:20}],
+ ['d22','vesper','El códice de las cenizas','Entrega 50 de Esencia', {ess:50}, {hdir:1}],
+ ['d23','ciego','Velar la noche sin descanso','Día perfecto sin escudos ni comida libre (sin contar el sueño)', s=>roomFull_ns(s) && !!CTd(s).c.grasa, {cores:2, gold:20}],
+ ['d24','ciego','El pacto de las sombras','Usa 2 Fragmentos de Sombra', s=>ctA(s,'frag')>=2, {cores:1, ess:20}],
+ ['d25','aldric','El último tramo del peregrinaje','Bloque Movimiento antes de las 12:00 y 2 críticos', s=>ctBlkBefore(s,'mov',12) && CRIT_TODAY(s)>=2, {cores:1, gold:30}],
+ ['d26','aldric','La luz del amanecer','Completa el bloque Mañana antes de las 9:00', s=>MANANA_BEFORE(s,9), {cores:1, gold:40}],
+ ['d27','rook','Un golpe limpio','Usa una runa y golpea al jefe con 3 críticos', s=>ctA(s,'rune')>0 && CRIT_TODAY(s)>=3, {cobre:1}],
+ ['d28','rook','El botín del contrabandista','Entrega 150 de oro', {gold:150}, {frags:2}],
+ ['d29','bardo','La epopeya del día entero','Marca 12 hábitos antes de las 18:00', s=>ctCount(s,18)>=12, {cores:2}],
+ ['d30','bardo','El huevo de la leyenda','Eclosiona un huevo y da 10 Bayas a una mascota', s=>ctA(s,'hatch')>0 && ctA(s,'fed')>=10, {cores:2}] ] };
+for (const k of ['f','m','d']) CONTRATOS[k] = CT_DEF[k].map(([id, npc, n, how, x, r]) => Object.assign({id, npc, n, how, r}, typeof x === 'function' ? {ok:x} : {give:x}));
+for (const k in CT_ALL) delete CT_ALL[k];
+for (const c of Object.values(CONTRATOS).flat()) CT_ALL[c.id] = c;
+// Reparto del día: uno por dificultad, sin repetir los de los últimos 10 días
+contratos = function(s){ const t = today(); if (s.ct && s.ct.d === t && s.ct.list.every(id=>CT_ALL[id])) return s.ct;
+  const hist = (s.ctHist = (s.ctHist||[]).filter(x=>x[0] >= addD(t,-10)));
+  const recent = new Set(hist.flatMap(x=>x[1]));
+  const pk = k => { const L = CONTRATOS[k]; let i = hashStr(t+'|'+k) % L.length; for (let n = 0; n < L.length && recent.has(L[i].id); n++) i = (i+1) % L.length; return L[i].id; };
+  s.ct = {d:t, list:[pk('f'), pk('m'), pk('d')], done:{}, swap:0}; hist.push([t, s.ct.list.slice()]); s.dirty = 1; return s.ct; };
+{ const _sw = swapContract; swapContract = function(s, id){ const r = _sw(s, id); if (r && r.ok) { const h = (s.ctHist||[]).find(x=>x[0]===today()); if (h) h[1] = s.ct.list.slice(); } return r; }; }
+contratosPanel = function(){ const C = contratos(S);
+  return `<section class="win ctw"><div class="wh">${ic('scroll-unfurled')}<h2>Contratos del Gremio</h2><span class="tiny">Se renuevan a medianoche</span></div>
+    ${C.list.map(id=>{ const c = CT_ALL[id]; const done = C.done[id]; const ready = !done && ctReady(S, c); const tier = id[0]; const P = NPC[c.npc]; const R = P && P.reg && REGIONS[P.reg];
+      return `<div class="ct ${done?'done':''} t-${tier}"><div class="ct-npc"><span class="ct-av" style="--rc:${R?R.c:'#c49bff'}">${ic(P?P.ic:'scroll-unfurled')}</span><div class="ct-who"><small>${esc(P?P.n:'')} · ${esc(R?R.n:'Errante')}</small><b>«${esc(c.n)}»</b></div><span class="chip">${TIER_N[tier]}</span></div>
+        <p class="ct-how">${esc(c.how)}</p><small>Recompensa: ${rewTxt(c.r)}</small>
+        <div class="row" style="gap:8px; margin-top:6px">${done?'<span class="tiny" style="color:var(--ok)">✓ Cobrado</span>':`<button class="btn sm ${ready?'gold':''}" data-act="ctgo" data-v="${id}" ${ready?'':'disabled'}>${c.give?'Entregar':'Cobrar'}</button>${C.swap?'':`<button class="btn sm" data-act="ctswap" data-v="${id}">Cambiar</button>`}`}</div></div>`; }).join('')}
+  </section>`; };
 
 function boot(){
   setInterval(tickTimers, 1000);
