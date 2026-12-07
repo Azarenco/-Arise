@@ -1417,6 +1417,28 @@ button.ptile{cursor:pointer}
 @media (prefers-reduced-motion: reduce){ .au-ascension{animation:none} }
 /* v7.1.2: estrellas de mascota en su propia línea */
 .pstars{display:block; margin:2px 0 0; line-height:1.1; white-space:nowrap}
+/* v7.2 */
+.rimg-btn{position:absolute; top:6px; right:6px; z-index:3; width:28px; height:28px; display:grid; place-items:center; padding:0; border-radius:50%; border:1px solid rgba(255,255,255,.14); background:rgba(5,7,14,.38); color:rgba(255,255,255,.55); font-size:14px; cursor:pointer; opacity:.75; backdrop-filter:blur(2px)}
+.rimg-btn:hover, .rimg-btn:focus-visible{opacity:1; color:#fff} .rimg-btn.on{color:var(--rc); border-color:color-mix(in srgb, var(--rc) 50%, transparent)}
+.scene.clean{position:relative}
+.rs-act{display:flex; justify-content:center; margin:8px 0 0}
+.lore-b{margin:12px 0; padding:10px 12px; border-left:2px solid var(--gc); background:color-mix(in srgb, var(--gc) 7%, rgba(5,7,14,.5))}
+.lore-b small{display:block; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--gc)} .lore-b p{margin:4px 0 0; font-size:13px; font-style:italic; line-height:1.45}
+.pchron{display:grid; gap:8px} .pc-it{display:flex; gap:10px; padding:10px; border:1px solid color-mix(in srgb, var(--pc, #8a93a8) 35%, var(--line)); background:rgba(0,0,0,.15)}
+.pc-it .pr-ic{font-size:26px; color:var(--pc, #8a93a8); flex:none} .pc-it b{font-size:13.5px} .pc-it small{display:block; font-size:11px; color:var(--tx3)} .pc-it p{margin:6px 0 0; font-size:12.5px; font-style:italic; line-height:1.4} .pc-it.unk{opacity:.5}
+.best.mob{position:relative} .mobk{position:absolute; top:3px; right:5px; font-size:10px; color:var(--tx3)}
+.visit{margin:10px 0 2px; padding:12px; border:1px solid color-mix(in srgb, var(--rc) 55%, transparent); background:linear-gradient(135deg, color-mix(in srgb, var(--rc) 16%, rgba(5,7,14,.85)), rgba(5,7,14,.85)); position:relative; box-shadow:0 0 18px color-mix(in srgb, var(--rc) 25%, transparent)}
+.visit .vh{display:flex; gap:10px; align-items:center} .visit .vav{display:grid; place-items:center; width:48px; height:48px; flex:none; border-radius:50%; font-size:28px; color:var(--rc); border:1px solid var(--rc); background:color-mix(in srgb, var(--rc) 14%, transparent); box-shadow:0 0 12px color-mix(in srgb, var(--rc) 50%, transparent); animation:auPulse 2.4s ease-in-out infinite}
+.visit .vt small{display:block; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--rc)} .visit .vt b{font-size:14px}
+.visit .vq{margin:10px 0; font-size:13px; font-style:italic; border-left:2px solid var(--rc); padding-left:10px}
+.visit .vg{display:flex; align-items:center; justify-content:space-between; gap:10px} .visit .vgift{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--rc)} .visit .vgift b{color:var(--tx1, #e8ecf4)} .visit .vgift small{color:var(--tx3)}
+.visit .badge{position:absolute; top:-9px; right:10px; background:var(--rc); color:#120a00; font-size:10.5px; font-weight:700; padding:2px 8px; letter-spacing:.05em}
+@media (prefers-reduced-motion: reduce){ .visit .vav{animation:none} }
+.tl-row{display:grid; grid-template-columns:1fr auto auto; gap:8px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line)} .tl-row small{display:block; font-size:11px; color:var(--tx3)}
+.synw{margin:10px 0; padding:10px} .syn-row{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px}
+.syn{display:flex; gap:6px; align-items:center; padding:6px; border:1px solid var(--line); opacity:.45; font-size:18px; color:var(--tx3)} .syn b{display:block; font-size:12px} .syn small{display:block; font-size:10px; line-height:1.25}
+.syn.on{opacity:1; color:var(--gold); border-color:color-mix(in srgb, var(--gold) 55%, var(--line)); background:color-mix(in srgb, var(--gold) 8%, transparent)} .syn.on b{color:var(--gold)}
+.shf-sel{width:100%; margin:8px 0; padding:8px 10px; background:var(--panel); color:inherit; border:1px solid var(--line); font:inherit; font-size:14px}
 </style>
 </head>
 <body>
@@ -1909,7 +1931,7 @@ const MISSIONS = [
   {id:'maraton', n:'Maratón de Hànzì', d:'45 minutos de chino, entre libro, app y escritura.', t:'d'}
 ];
 const MISSION = Object.fromEntries(MISSIONS.map(m=>[m.id,m]));
-const M_TIER = {f:{n:'Fácil', c:'#52e3a6', gold:30, ess:3}, m:{n:'Media', c:'#f4c652', gold:60, ess:6, rune:5}, d:{n:'Difícil', c:'#ff4a60', gold:100, ess:10, cores:1, rune:10}};
+const M_TIER = {f:{n:'Fácil', c:'#52e3a6', gold:30, ess:3}, m:{n:'Media', c:'#f4c652', gold:60, ess:6, rune:15}, d:{n:'Difícil', c:'#ff4a60', gold:100, ess:10, cores:1, rune:25}};
 
 // ---- Expediciones ----
 const DESTS = [
@@ -2390,7 +2412,7 @@ function lootBosses(s, w){
     if (first || Math.random()<0.15) loot.items.push(BOSS[b.id].item);
     for (let k=0;k<(b.fug?2:1);k++) loot.items.push(rollPiece(s, rollRar(w.rank, th && th.rarUp)));
     if (Math.random()<0.05) loot.keys++;
-    if (Math.random()<0.15 + petSum(s,'rune')/100) loot.runes.push(rollRune());
+    if (Math.random()<0.30 + petSum(s,'rune')/100) loot.runes.push(rollRune());
     if (b.id.startsWith('ev_')) { if (EVENTS[w.event] && EVENTS[w.event].rune) loot.runes.push(EVENTS[w.event].rune); loot.eggs = (loot.eggs||[]).concat([{egg:'evento', ev:w.event}]); s.esq[w.event] = (s.esq[w.event]||0) + 3; loot.esq = w.event; loot.esqN = 3; }
     else if (Math.random() < 0.2) loot.eggs = (loot.eggs||[]).concat([{egg:randomEgg()}]);
   }
@@ -2451,7 +2473,7 @@ function syncWeeks(s, events){
         if (b.allDead) { const l = lootBosses(s,w); w.claimed = true; events.push({type:'boss', loot:l, w}); }
         else if (!w.event && !inEstasisWeek(s,ws)) { const alive = w.bosses.find((x,i)=>!b.bosses[i].dead); if (alive) { fug = {id:alive.id}; events.push({type:'fug', boss:alive.id}); } }
       }
-      if (weekPerfect(s, ws)) { const l = grantLoot(s, {gold:Math.round(50*goldMul(s,ws)), frags:1, cores:1, items:[rollPiece(s, rollRar(w.rank,1))], runes: Math.random()<0.3 ? [rollRune()] : [], titles: s.titles.includes('perfecta')?[]:['perfecta']}, 'Semana');
+      if (weekPerfect(s, ws)) { const l = grantLoot(s, {gold:Math.round(50*goldMul(s,ws)), frags:1, cores:1, items:[rollPiece(s, rollRar(w.rank,1))], runes: Math.random()<0.6 ? [rollRune()] : [], titles: s.titles.includes('perfecta')?[]:['perfecta']}, 'Semana');
         events.push({type:'perfect', loot:l}); }
       w.resolved = true; delete s._lootWs; if (ws >= wstart(s.start)) events.push({type:'gateClose', ws});
     }
@@ -4900,7 +4922,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.1.3'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.2.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -6240,7 +6262,7 @@ campSync = function(s){ const c = campInit(s); if (!c.mig41) { if (c.gk) { const
 
 // ---- Interfaz: Encuentros en el Cuartel ----
 function encPanel(){ const e = encInit(S); if (!e.cur.length) return '';
-  return e.cur.map((x,i)=>{ const D = encData(x); const N = NPC[D.npc]; const R = N.reg ? REGIONS[N.reg] : null; const col = R ? R.c : '#c49bff';
+  return e.cur.map((x,i)=>{ const D = encData(x); const N = NPC[D.npc]; const R = N.reg ? REGIONS[N.reg] : null; const col = R ? R.c : '#cfd3dc';
     return `<section class="win encw" style="--sys:${col}"><div class="wh" style="color:${col}">${ic(N.ic)}<h2>${esc(N.n)}</h2><span class="tiny">${R?esc(R.n):'Errante'}</span></div>
       ${D.chainName?`<p class="tiny" style="margin:-4px 0 6px; color:var(--gold)">⛓️ ${esc(D.chainName)} · paso ${D.stepN}/${D.steps}</p>`:''}<p class="small" style="margin:0 0 8px"><i>${esc(N.r)}.</i> ${esc(D.t)}</p>
       <div class="encops">${D.o.map((o,oi)=>`<button class="choice" data-act="encgo" data-v="${i}:${oi}"><b>${esc(o.l)}</b><small>${o.c?Object.entries(o.c).map(([k,v])=>`Cuesta ${v} ${({gold:'de oro',bayas:'Bayas',ess:'de Esencia'})[k]}`).join(' · '):''}${o.p!=null?`${o.c?' · ':''}${Math.round(o.p*100)} % de salir bien`:''}${o.next?`${(o.c||o.p!=null)?' · ':''}Sigue la historia`:''}${o.end?' · Termina aquí':''}</small></button>`).join('')}</div>
@@ -6817,7 +6839,7 @@ ACHS.push(...[['runas30','col','Maestro Rúnico','Aprende las '+RUNES.length+' r
 for (const a of ACHS) ACH[a.id] = a;
 { const _as = achStats; achStats = function(s){ const st = _as(s); st.armN = Object.keys(s.seen||{}).filter(id=>ITEMS[id]).length; st.runesAll = RUNES.filter(r=>runeLevel(s,r.id)).length; return st; }; }
 // Aviso de encuentro, como el de la misión urgente
-function encAlert(x){ const D = encData(x); const N = NPC[D.npc]; const R = N.reg ? REGIONS[N.reg] : null; const col = R ? R.c : '#c49bff';
+function encAlert(x){ const D = encData(x); const N = NPC[D.npc]; const R = N.reg ? REGIONS[N.reg] : null; const col = R ? R.c : '#cfd3dc';
   const c = document.createElement('div'); c.className = 'malert enc'; c.id = 'malert'; c.style.setProperty('--ec', col);
   c.innerHTML = `<div class="mabox" role="alertdialog" aria-modal="true" aria-label="Encuentro"><div class="maglitch" data-t="${D.chainName?'La historia continúa':'Un viajero te busca'}">${D.chainName?'La historia continúa':'Un viajero te busca'}</div>
     <div class="mawin"><span class="enc-ic" style="color:${col}">${ic(N.ic)}</span><div class="mlabel" style="color:${col}">${R?esc(R.n):'Errante'}${D.chainName?' · ⛓️ '+esc(D.chainName)+' ('+D.stepN+'/'+D.steps+')':''}</div><h2 class="mname" style="font-size:24px">${esc(N.n)}</h2>
@@ -7719,7 +7741,7 @@ contratos = function(s){ const t = today(); if (s.ct && s.ct.d === t && s.ct.lis
 contratosPanel = function(){ const C = contratos(S);
   return `<section class="win ctw"><div class="wh">${ic('scroll-unfurled')}<h2>Contratos del Gremio</h2><span class="tiny">Se renuevan a medianoche</span></div>
     ${C.list.map(id=>{ const c = CT_ALL[id]; const done = C.done[id]; const ready = !done && ctReady(S, c); const tier = id[0]; const P = NPC[c.npc]; const R = P && P.reg && REGIONS[P.reg];
-      return `<div class="ct ${done?'done':''} t-${tier}"><div class="ct-npc"><span class="ct-av" style="--rc:${R?R.c:'#c49bff'}">${ic(P?P.ic:'scroll-unfurled')}</span><div class="ct-who"><small>${esc(P?P.n:'')} · ${esc(R?R.n:'Errante')}</small><b>«${esc(c.n)}»</b></div><span class="chip">${TIER_N[tier]}</span></div>
+      return `<div class="ct ${done?'done':''} t-${tier}"><div class="ct-npc"><span class="ct-av" style="--rc:${R?R.c:'#cfd3dc'}">${ic(P?P.ic:'scroll-unfurled')}</span><div class="ct-who"><small>${esc(P?P.n:'')} · ${esc(R?R.n:'Errante')}</small><b>«${esc(c.n)}»</b></div><span class="chip">${TIER_N[tier]}</span></div>
         <p class="ct-how">${esc(c.how)}</p><small>Recompensa: ${rewTxt(c.r)}</small>
         <div class="row" style="gap:8px; margin-top:6px">${done?'<span class="tiny" style="color:var(--ok)">✓ Cobrado</span>':`<button class="btn sm ${ready?'gold':''}" data-act="ctgo" data-v="${id}" ${ready?'':'disabled'}>${c.give?'Entregar':'Cobrar'}</button>${C.swap?'':`<button class="btn sm" data-act="ctswap" data-v="${id}">Cambiar</button>`}`}</div></div>`; }).join('')}
   </section>`; };
@@ -7733,10 +7755,9 @@ if (PET['dragonjade']) PET['dragonjade'].ic = 'spiked-dragon-head';
 if (PET['raiju']) PET['raiju'].ic = 'thunderball';
 // ---- Refugio: eliges qué ilustración ver entre los niveles que ya tienes ----
 { const _rs = refScene; refScene = function(id, L){ const lv = REF_LV[id]; const pick = S && S.refImg && S.refImg[id];
-    if (!lv || !L || pick === undefined || pick === null || pick > L) return _rs(id, L);
-    const R = REFUGIO.find(x=>x.id===id); const h = _rs(id, L); return h.replace(/background-image:url\([^)]*\)/, `background-image:url(${lv[pick]})`); }; }
-{ const _st = refStrip; refStrip = function(id, L){ const h = _st(id, L); if (!REF_LV[id] || !L) return h; const pick = S.refImg && S.refImg[id];
-    return h + `<div class="rs-img"><button class="btn sm" data-act="refimg" data-v="${id}">🖼️ Imagen: ${pick===undefined||pick===null ? 'la de tu nivel' : pick===0 ? 'ruinas' : 'nivel '+pick}</button></div>`; }; }
+    let h = _rs(id, L); if (!lv || !L) return h;
+    if (!(pick === undefined || pick === null || pick > L)) h = h.replace(/background-image:url\([^)]*\)/, `background-image:url(${lv[pick]})`);
+    return h.replace(/(<div class="scene [^"]*clean"[^>]*>)/, `$1<button class="rimg-btn ${pick===undefined||pick===null?'':'on'}" data-act="refimg" data-v="${id}" aria-label="Cambiar la imagen de la estancia">${ic('photo-camera')}</button>`); }; }
 function refImgSheet(id){ const L = refLv(S, id); const lv = REF_LV[id]; const pick = S.refImg && S.refImg[id]; const R = REFUGIO.find(x=>x.id===id);
   return `<h3>${ic(R.ic)} ${esc(R.n)}</h3><p class="small muted">Elige qué ilustración quieres ver. Solo puedes elegir entre las que ya has desbloqueado.</p>
     <div class="rimg-grid">${[...Array(L+1)].map((_,n)=>{ const on = (pick===undefined||pick===null) ? n===L : pick===n;
@@ -7843,7 +7864,7 @@ function rumUnread(s){ const k = rumSlot(); return k >= 0 && s.rumSeen !== today
 function rumoresPanel(){ const k = rumSlot(); const L = rumoresHoy(S); const nx = RUM_SLOTS[k+1];
   return `<section class="win rumw"><div class="wh">${ic('beer-stein')}<h2>Rumores de la taberna</h2><span class="tiny">La Jarra Rota</span></div>
     ${L.length ? L.slice().reverse().map((r,j)=>{ const P = NPC[r.npc]; const R = P && P.reg && REGIONS[P.reg];
-      return `<div class="rum ${j===0?'new':''}"><span class="ct-av" style="--rc:${R?R.c:'#c49bff'}">${ic(P?P.ic:'beer-stein')}</span><div><small>${esc(P?P.n:'')} · ${RUM_SLOTS[r.i][1]}</small><p>${r.txt}</p></div></div>`; }).join('')
+      return `<div class="rum ${j===0?'new':''}"><span class="ct-av" style="--rc:${R?R.c:'#cfd3dc'}">${ic(P?P.ic:'beer-stein')}</span><div><small>${esc(P?P.n:'')} · ${RUM_SLOTS[r.i][1]}</small><p>${r.txt}</p></div></div>`; }).join('')
       : '<p class="tiny" style="margin:0">La taberna abre a las 8:00. El primer rumor llega con el desayuno.</p>'}
     <p class="tiny" style="margin:8px 0 0">${nx ? `El próximo rumor llega a las ${nx[0]}:00.` : 'Mañana, a las 8:00, más rumores.'}</p></section>`; }
 { const _sc = screenCuartel; screenCuartel = function(){ let h = _sc(); const pan = rumoresPanel(); const k = rumSlot(); if (k >= 0 && S.rumSeen !== today()+'|'+k) { S.rumSeen = today()+'|'+k; S.dirty = 1; }
@@ -7953,7 +7974,7 @@ function npcMet(s){ const e = encInit(s); if (!s.npcMet) { const m = {};
 { const _er = encResolve; encResolve = function(s, idx, oi){ const e = encInit(s); const x = e.cur[idx]; const D = x ? encData(x) : null; npcMet(s); const r = _er(s, idx, oi);
     if (r && r.ok && D) { const m = s.npcMet[D.npc] = s.npcMet[D.npc]||{n:0, win:0}; m.n++; if (r.win) m.win++; m.last = today(); } return r; }; }
 let npcRel = n => NPC_REL.reduce((a, [k, t]) => n >= k ? t : a, 'Desconocido');
-function npcSheet(id){ const P = NPC[id], I = NPC_INFO[id], m = npcMet(S)[id] || {n:0, win:0}; const R = P.reg && REGIONS[P.reg]; const c = R ? R.c : '#c49bff';
+function npcSheet(id){ const P = NPC[id], I = NPC_INFO[id], m = npcMet(S)[id] || {n:0, win:0}; const R = P.reg && REGIONS[P.reg]; const c = R ? R.c : '#cfd3dc';
   if (!m.n) return `<div style="text-align:center"><span class="npc-big" style="--rc:${c}">${ic('padlock')}</span><h3>???</h3><p class="small muted">${R?'Vive en '+esc(R.n):'Recorre los caminos'}. Aún no os habéis cruzado: aparecerá en algún encuentro.</p></div>`;
   const fav = R ? FAV[favRank(encInit(S).rep[P.reg]||0)][1] : null;
   return `<div style="text-align:center"><span class="npc-big" style="--rc:${c}">${ic(P.ic)}</span><h3>${esc(P.n)}</h3><p class="small" style="margin:0; color:${c}">${esc(P.r)} · ${R?esc(R.n):'Errante'}</p></div>
@@ -7963,7 +7984,7 @@ function npcSheet(id){ const P = NPC[id], I = NPC_INFO[id], m = npcMet(S)[id] ||
       <div class="full"><small>Le gusta</small><b>${esc(I.likes)}</b></div><div class="full"><small>No soporta</small><b>${esc(I.hates)}</b></div></div>`; }
 function npcPanel(){ const m = npcMet(S); const ro = r => r ? REG_ORDER.indexOf(r) : 99; const ids = Object.keys(NPC).sort((a,b)=>ro(NPC[a].reg)-ro(NPC[b].reg)); const known = ids.filter(id=>(m[id]||{}).n).length;
   return `<section class="win npcw"><div class="wh">${ic('person')}<h2>Personajes</h2><span class="tiny">${known}/${ids.length} conocidos</span></div><div class="npc-list">
-    ${ids.map(id=>{ const P = NPC[id], R = P.reg && REGIONS[P.reg], n = (m[id]||{}).n||0; return `<button class="npc-c ${n?'':'unk'}" data-act="npc" data-v="${id}" style="--rc:${R?R.c:'#c49bff'}"><span class="ct-av">${ic(n?P.ic:'padlock')}</span><b>${n?esc(P.n):'???'}</b><small>${n?npcRel(n):(R?esc(R.n):'Errante')}</small></button>`; }).join('')}</div></section>`; }
+    ${ids.map(id=>{ const P = NPC[id], R = P.reg && REGIONS[P.reg], n = (m[id]||{}).n||0; return `<button class="npc-c ${n?'':'unk'}" data-act="npc" data-v="${id}" style="--rc:${R?R.c:'#cfd3dc'}"><span class="ct-av">${ic(n?P.ic:'padlock')}</span><b>${n?esc(P.n):'???'}</b><small>${n?npcRel(n):(R?esc(R.n):'Errante')}</small></button>`; }).join('')}</div></section>`; }
 { const _sf = screenFavor; screenFavor = function(){ const h = _sf(); const k = h.indexOf('<section class="win"><div class="wh">'+ic('scroll-unfurled')+'<h2>Últimos encuentros'); return k >= 0 ? h.slice(0,k) + npcPanel() + h.slice(k) : h + npcPanel(); }; }
 { const _act7 = act; act = function(name, v, el){
     if (name==='ascend') { const r = ascend(S, v); if (!r.ok) return toast(r.why,'red'); save(); openSheet(shadowSheet(v)); render(); particles({color:'sys', n:80}); toast(`<b>Ascensión</b> ${esc(SHADOWS[v][0].split(',')[0])} sube a nivel ${r.asc} · poder ${5+r.asc}.`, 'vio'); return; }
@@ -8157,7 +8178,7 @@ rumoresHoy = function(s){ const t = today(); const k = rumSlot(); const list = [
     list.push({i, npc:r[0], txt:r[1], lore:!useHint}); }
   return list; };
 // Ficha: amistad con puntos y lo que da cada nivel
-npcSheet = function(id){ const P = NPC[id], I = NPC_INFO[id], m = npcMet(S)[id] || {n:0, win:0}; const pts = amiInit(S)[id]||0; const L = amiLv(pts); const R = P.reg && REGIONS[P.reg]; const c = R ? R.c : '#c49bff';
+npcSheet = function(id){ const P = NPC[id], I = NPC_INFO[id], m = npcMet(S)[id] || {n:0, win:0}; const pts = amiInit(S)[id]||0; const L = amiLv(pts); const R = P.reg && REGIONS[P.reg]; const c = R ? R.c : '#cfd3dc';
   if (!m.n && !pts) return `<div style="text-align:center"><span class="npc-big" style="--rc:${c}">${ic('padlock')}</span><h3>???</h3><p class="small muted">${R?'Vive en '+esc(R.n):'Recorre los caminos'}. Aún no os habéis cruzado: aparecerá en algún encuentro o en un contrato del Gremio.</p></div>`;
   const fav = R ? FAV[favRank(encInit(S).rep[P.reg]||0)][1] : null; const nx = AMI[L+1];
   const bar = nx ? `<div class="bar" style="margin:6px 0 2px"><i style="width:${Math.round((pts-AMI[L][0])/(nx[0]-AMI[L][0])*100)}%; background:var(--gold)"></i></div><small class="tiny">${pts} puntos · ${nx[0]-pts} para ${nx[1]}</small>` : `<small class="tiny" style="color:var(--gold)">${pts} puntos · amistad máxima</small>`;
@@ -8174,7 +8195,7 @@ npcPanel = function(){ const A = amiInit(S); const m = npcMet(S); const ro = r =
   const known = ids.filter(id=>(m[id]||{}).n || A[id]).length; const conf = ids.filter(id=>amiLv(A[id]||0)>=4).length;
   return `<section class="win npcw"><div class="wh">${ic('three-friends')}<h2>Personajes</h2><span class="tiny">${known}/${ids.length} conocidos · ${conf} confidentes</span></div><div class="npc-list">
     ${ids.map(id=>{ const P = NPC[id], R = P.reg && REGIONS[P.reg], p = A[id]||0, k = (m[id]||{}).n || p; const L = amiLv(p); const nx = AMI[L+1];
-      return `<button class="npc-c ${k?'':'unk'} ${L>=4?'conf':''}" data-act="npc" data-v="${id}" style="--rc:${R?R.c:'#c49bff'}"><span class="ct-av">${ic(k?P.ic:'padlock')}</span><b>${k?esc(P.n):'???'}</b><small>${k?AMI[L][1]:(R?esc(R.n):'Errante')}</small>${k?`<span class="npc-bar"><i style="width:${nx?Math.round((p-AMI[L][0])/(nx[0]-AMI[L][0])*100):100}%"></i></span>`:''}</button>`; }).join('')}</div>
+      return `<button class="npc-c ${k?'':'unk'} ${L>=4?'conf':''}" data-act="npc" data-v="${id}" style="--rc:${R?R.c:'#cfd3dc'}"><span class="ct-av">${ic(k?P.ic:'padlock')}</span><b>${k?esc(P.n):'???'}</b><small>${k?AMI[L][1]:(R?esc(R.n):'Errante')}</small>${k?`<span class="npc-bar"><i style="width:${nx?Math.round((p-AMI[L][0])/(nx[0]-AMI[L][0])*100):100}%"></i></span>`:''}</button>`; }).join('')}</div>
     <p class="tiny" style="margin:8px 0 0">La amistad sube con sus encuentros, sus cadenas y sus contratos del Gremio.</p></section>`; };
 
 // ---- Logros nuevos: Legión Ascendida y amistad ----
@@ -8204,6 +8225,287 @@ Object.entries({pagina:'Pergamino Perdido', repaso:'Runas del Dragón', recup:'T
   sorbo:'Primer Trago del Manantial', profunda:'Tomo de las Profundidades', desco:'Silencio del Vacío', foam:'Rodillo del Herrero', redac:'Crónica en Lengua del Dragón', calma:'Meditación del Monje Ciego',
   memoria:'Sellos de Memoria', leccion:'El Códice del Dragón', sinredes:'Ayuno de Espejos Negros', yoga:'Ritual del Junco', epica:'Saga del Erudito', maraton:'Asedio a la Lengua del Dragón'})
   .forEach(([id, n]) => { if (MISSION[id]) MISSION[id].n = n; });
+
+// ===================== v7.2 · Lore, visitas de los Confidentes, sinergias de escuadra, runas y piezas dirigidas =====================
+const ERR_C = '#cfd3dc';
+Object.assign(ICONS, {"telescope": "M275.3 19.02c-1 0-1.6.19-1.9.37c-.5.35-1.5 1.93-.9 6.16c.7 4.17 3.4 9.96 8 15.36s10.1 9.2 14.3 10.81c4.4 1.55 6.3 1.04 6.8.69s1.5-1.93.9-6.16c-.7-4.17-3.4-9.96-8-15.36s-10.1-9.2-14.3-10.81c-2.2-.78-3.8-1.04-4.9-1.06M404.4 35.2c-.7.1-1.1.24-1.5.45c-.7.42-1.5 1.25-2.2 3.91c-.7 2.75-.9 6.99-.1 12.13c.5 3.22 1.4 6.85 2.5 10.63a35.08 13.15 58.61 0 1 3.2-8.44a35.08 13.15 58.61 0 1 29.5 23.09a35.08 13.15 58.61 0 1 7 36.83a35.08 13.15 58.61 0 1-8.8-1c2.8 2.7 5.6 5.2 8.2 7c4.2 3.1 8.1 4.8 10.8 5.5c2.7.6 3.8.2 4.5-.2s1.4-1.2 2.2-3.9c.6-2.7.8-7 .1-12.1c-1.5-10.32-6.6-24.17-14.9-37.74c-8.2-13.57-18.2-24.35-26.7-30.41c-4.2-3.05-8.1-4.79-10.8-5.45c-1.3-.29-2.3-.36-3-.3m-146.6 3.98l-10 8.93c-.2.17-.6.3.4 3.65s3.9 8.19 7.5 12.28s8.1 7.46 11.3 8.85c3.2 1.37 3.3.98 3.4.84l10.6-9.49c-5.5-3.2-10.6-7.54-15.1-12.85c-3.4-3.95-6.1-8.05-8.1-12.21m125.5 18.34l-28.5 17.47c-1.8 1.1-2.8 2.36-3.6 4.83s-1 6.16-.5 10.59c1.2 8.87 5.7 20.39 12 30.79s14.5 19.7 21.9 24.8c3.6 2.5 7 3.9 9.6 4.4c2.5.4 4.1.1 5.9-1l28.4-17.4c-10.1-7.9-20-19.3-28.4-33.22c-8.7-14.16-14.4-28.41-16.8-41.26M234.6 65.3l-48.5 49.9l-.2.2c-1.3 1.2-1.4 1.6-1.2 3.2s1.3 4.1 3.1 6.2c1.8 2 4.2 3.4 5.8 3.8s2.1.4 3.6-.9l.2-.2l54.7-42.54c-3.6-2.55-6.8-5.62-9.8-8.98c-3-3.31-5.6-6.89-7.7-10.68m98.9 30.96L214.7 181.1l-.3.2c-15.4 9.4-3 38.2 13 45L169 489l17.6 4l34.3-154.3l63.2 31.5l12.8 121.7l17.9-1.8l-13.1-123.9l44.9-27.9l47.6 143.9l17-5.6l-90-271.8l-16.1 8.3l35.6 107.6l-41.1 25.6l-13-123.6l-17.1 8.8L281.9 349l-57-28.5l21.7-97.4l124.8-64.6c-7.1-5.4-13.5-12.5-19.1-20.4l-45 27.4l-9.4-15.4l45-27.4c-4.4-8.6-7.8-17.6-9.4-26.44m-90.9 18.94l-14.1 10.9l11.7 14.7l14.5-10.4zm-52.4 87.4L74.44 287.5l-.33.2c-4.7 2.8 4.27 17.4 8.94 14.6l.29-.2l128.16-64.5c-10.8-8.3-18.9-21.6-21.3-35M65.44 221.9c-3.46.2-7.08 2.2-9.92 5.1c-2.16 2.2-3.41 4.8-3.65 6.3c-.25 1.4-.3 1.5.82 2.6l.12.1l26.11 25.8l21.98-16.1l-30.59-22.9c-1.07-.5-2.21-.9-3.4-.9z"});
+const fmtDate = d => { const x = dparse(d); return ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][x.getDay()] + ' ' + x.getDate(); };
+
+// ---- Lore de las runas (se lee en su ficha) ----
+const RUNE_LORE = {
+  sed:"La tallaron los primeros cazadores con la punta de una lanza rota. Dicen que quien la lleva oye un tambor lejano antes de cada golpe certero.",
+  paso:"Se encontró en el suelo de una mazmorra, justo donde un cazador desapareció sin dejar huellas. Desde entonces nadie la ha vuelto a ver quieta.",
+  fortaleza:"Uruz, el uro de las montañas. Los guardias de Vel'Ghar la grababan en sus escudos la noche antes de las grandes nevadas.",
+  mente:"Vesper asegura que la talló un archivista que se aprendió de memoria la Biblioteca entera. Murió olvidando su propio nombre.",
+  aura:"Brilla un poco más cuando la miras con la espalda recta. Nadie sabe si es la runa o eres tú.",
+  ojo:"Un cazador ciego la llevaba colgada del cuello. Nunca falló un tiro. Nunca explicó cómo.",
+  banquete:"Grabada en la mesa de un salón de Vel'Ghar donde, durante siete días, nadie pasó hambre aunque fuera invierno.",
+  ritual:"Los guerreros de Brak'ar la pintaban con ceniza en la frente antes de bajar a las minas. Los que volvían se la dejaban puesta una semana.",
+  rompe:"Kurz dice que la forjó él, por error, golpeando una armadura que no quería romperse. La armadura acabó cediendo. El martillo también.",
+  bendicion:"Nadie la talló. Apareció un día sobre el altar del Sistema, todavía caliente, junto a un mensaje: «Sigue así».",
+  ejec:"La llevaba el verdugo del último rey de Arvel. La tiró al río el día que se negó a cumplir una orden. El río la devolvió.",
+  dominio:"Eihwaz, el tejo que une los mundos. Fue la primera runa que tocó el Monarca de las Sombras. Todavía está fría.",
+  ev_dragon:"Cae del cielo cada Año Nuevo Lunar, cuando el dragón de jade cruza las nubes y sacude las escamas.",
+  ev_polvora:"Huele a pólvora y a naranja. Se enciende sola cuando la gente salta las hogueras de San Juan.",
+  ev_renacer:"Una pluma de fénix convertida en piedra. Si la acercas al fuego, por un momento, se convierte otra vez en pluma.",
+  ev_sol:"Se talla al amanecer del día más largo del año, con la sombra que deja una espada clavada en la arena.",
+  ev_deseo:"Una estrella fugaz que no llegó a apagarse. Dicen que si pides un deseo con ella en la mano, la piedra lo recuerda.",
+  ev_cosecha:"Los campesinos de Sylvaren la entierran en el último surco del año. Si al año siguiente la encuentran, la cosecha será buena.",
+  ev_animas:"La noche de las Ánimas, las sombras salen a dar un paseo. Esta runa es la que las llama de vuelta antes del alba.",
+  ev_despertar:"La primera runa que viste. O eso cree el Sistema. Lleva grabada la fecha de tu primer día.",
+  ev_trueque:"Ossian jura que la ganó en una partida de cartas. Rook jura que se la robó a Ossian. Los dos tienen razón.",
+  ev_escarcha:"Se forma sola en los cristales de las ventanas de Vel'Ghar durante la noche más larga del año.",
+  nido:"La encontró Tobin dentro de un nido abandonado, entre tres huevos que no eran de pájaro.",
+  bruma:"Talla de los contrabandistas de Mah'er. Cuando la frotas, el mundo se emborrona un poco y nadie te ve llegar.",
+  peregrino:"Aldric lleva una igual, gastada por los años. Dice que la suya ya ha dado la vuelta al mundo dos veces.",
+  gremio:"El sello original del Gremio de Cazadores. Cada contrato firmado desde entonces lleva un pedacito de ella.",
+  oraculo:"El Hermano Ciego la llevó a la Secta del Eclipse. La Secta la usó para ver el futuro. Él la usó para huir.",
+  alquimista:"Una alquimista de Khar'adun intentó convertir arena en oro durante cuarenta años. Lo único que consiguió fue esta runa. Valió la pena.",
+  roble:"Maerwen la grabó en el tronco del roble más viejo de Sylvaren. El roble sigue en pie después de tres incendios.",
+  tejo:"Abre caminos donde no los hay. Las expediciones que la llevan vuelven contando lugares que no aparecen en ningún mapa." };
+{ const _rsh = runeSheet; runeSheet = function(id){ let h = _rsh(id);
+    h = h.replace('Las Piedras de Runa caen de los jefes (15 %), de las semanas perfectas (30 %), de la Puerta Roja (2 seguras), de las misiones urgentes medias y difíciles y de la Biblioteca Prohibida.',
+      'Las Piedras de Runa caen de los jefes (30 %), de las semanas perfectas (60 %), de la Puerta Roja (2 seguras), de las misiones urgentes medias y difíciles y de algunas expediciones. También puedes tallarlas en el Círculo de Runas del Refugio.');
+    if (runeLevel(S, id) && RUNE_LORE[id]) h += `<div class="lore-b" style="--gc:${RUNE[id].gc}"><small>Historia de la runa</small><p>${esc(RUNE_LORE[id])}</p></div>`;
+    return h; }; }
+
+// ---- Crónicas del cielo: la historia de cada presagio (en el Observatorio) ----
+const PRES_LORE = {
+  tinta:"Cuando la luna se tiñe de negro, los escribas de Ul'Morth dejan de escribir: dicen que esa noche la tinta escribe sola.",
+  viento:"Los marineros de Mah'er lo llaman el viento de Holt. Nadie sabe si sopla a favor de los barcos o del capitán.",
+  hierro:"Un sol pálido y frío que hace que el metal pese menos. Los herreros de Brak'ar trabajan esos días sin descanso.",
+  mana:"Gotas azules que no mojan. Si las recoges en un cuenco antes del alba, al mediodía se han convertido en Esencia.",
+  dorado:"El cielo de Khar'adun se vuelve oro, y los mercaderes suben los precios. Ossian los sube el doble.",
+  noche:"Una noche tan limpia que se ven las estrellas que todavía no han nacido. Es buen momento para cerrar el día bien.",
+  alba:"El sol sale rojo como una brasa. Los guerreros antiguos decían que quien madruga ese día no se cansa hasta la noche.",
+  marea:"La marea sube tanto que el puerto de Mah'er se llena de peces. Marisol enciende los faroles antes de tiempo.",
+  paso:"El suelo parece empujarte hacia delante. Los mensajeros de Khar'adun hacen el doble de camino esos días.",
+  cosecha:"Los árboles de Sylvaren dan fruto antes de tiempo. Tobin se pasa el día subido a las ramas.",
+  eclipse:"El sol y la luna se cruzan un instante. La Secta del Eclipse lo espera todo el año. Tú solo tienes que golpear un poco más fuerte.",
+  niebla:"Una niebla tan espesa que los monstruos de sala se pierden y sueltan lo que llevan encima.",
+  estrella:"Una estrella cruza el cielo y deja polvo en el aire. Dicen que los golpes certeros brillan un poco ese día.",
+  sombra:"El sol se queda bajo todo el día y las sombras se alargan. Las tuyas aprovechan para trabajar el doble.",
+  calma:"No se mueve ni una hoja. Es un día para descansar bien y beber mucha agua, como dicen las abuelas de Sylvaren.",
+  furia:"Un cielo rojo y violeta que pone de mal humor hasta a los monstruos. Esos días los críticos duelen más.",
+  mercader:"Un arcoíris que termina, siempre, en la tienda de algún mercader. Hoy le toca a la Oferta del día.",
+  forja:"El aire se calienta tanto que el metal se ablanda solo. Kurz enciende la fragua sin necesidad de fuelle.",
+  brisa:"Una brisa fresca baja de la luna por la noche y entra por las ventanas. Las mascotas duermen más tranquilas.",
+  llama:"Una llama pequeña arde dentro de cada cazador. Los días de Llama Interior, se nota desde fuera.",
+  tierra:"La tierra se queda quieta y firme, como un suelo recién barrido. Buen día para entrenar las piernas.",
+  mente:"Un cielo despejado de pensamientos. Vesper dice que es el único día del mes en que se puede leer sin distraerse.",
+  porte:"El sol cae justo sobre tus hombros. Ese día la gente se aparta un poco a tu paso sin saber por qué.",
+  ancestral:"Los antiguos cazadores bajan del cielo para mirar cómo entrenas. No hablan, pero se nota que aprueban.",
+  rafaga:"Ráfagas cortas y rápidas, como golpes de viento. Los cazadores de agilidad las esperan como agua de mayo.",
+  tranquilo:"Un cielo sin nada especial. Aldric dice que son los mejores días: los que no esperan nada de ti.",
+  rocio:"El rocío de la mañana brilla como cristal. Si te levantas pronto, el día entero parece más ligero.",
+  corriente:"Un río de plata cruza el cielo durante la noche. Las expediciones que salen ese día vuelven antes.",
+  lunallena:"La luna llena hace crecer todo lo que se siembra. También las ganas de comer bien.",
+  aurora:"Luces verdes y violetas sobre Vel'Ghar. Los refugiados de Brann salen a mirarlas en silencio. Nadie entrena tan bien como bajo una aurora." };
+function presSeen(s){ const seen = {}; const t = today(); let d = s.start || t; let n = 0;
+  while (d <= t && n < 800) { const P = presagio(d); seen[P.id] = (seen[P.id]||0) + 1; d = addD(d, 1); n++; } return seen; }
+function presChronSheet(){ const seen = presSeen(S); const n = PRESAGIOS.filter(P=>seen[P.id]).length;
+  return `<h3>${ic('telescope')} Crónicas del cielo</h3><p class="small muted" style="margin:0 0 12px">Cada presagio que ha cruzado tu cielo queda escrito aquí, con su historia. ${n}/${PRESAGIOS.length} vistos.</p>
+    <div class="pchron">${PRESAGIOS.map(P=>{ const k = seen[P.id]; return k ? `<div class="pc-it" style="--pc:${P.c}"><span class="pr-ic">${ic(P.ic)}</span><div><b>${esc(P.n)}</b><small>${esc(P.d)} · ${k} ${k===1?'vez':'veces'}</small><p>${esc(PRES_LORE[P.id]||'')}</p></div></div>`
+      : `<div class="pc-it unk"><span class="pr-ic">${ic('padlock')}</span><div><b>???</b><small>Aún no ha cruzado tu cielo</small></div></div>`; }).join('')}</div>`; }
+
+// ---- Crónicas de los 40 monstruos de sala (en el Bestiario) ----
+const MOB_LORE = [
+  "Se alimenta de los restos de las pociones que los cazadores tiran al suelo. Por eso cambia de color según lo que hayas bebido.",
+  "Se ríe de todo, sobre todo de los cazadores que fallan. Si le aciertas a la primera, se enfada tanto que se olvida de huir.",
+  "Duermen cabeza abajo en las cuevas de Ithra y despiertan a la vez cuando oyen un paso. Nunca uno solo.",
+  "Un soldado de Arvel que se olvidó de morir. Sigue haciendo la ronda que le mandaron hace trescientos años.",
+  "Roba cualquier cosa que brille. Tiene una cueva llena de cucharas, monedas y alguna corona.",
+  "Vive bajo las dunas de Khar'adun y sale cuando la arena se calienta. Samira lo ha dibujado en todos sus mapas.",
+  "Su caparazón es tan duro que los herreros de Brak'ar lo usan como yunque cuando muere.",
+  "Camina despacio, pero no para nunca. Si le das la espalda demasiado tiempo, ya lo tienes encima.",
+  "Una momia pequeña que se escapó del Templo Hundido. Todavía lleva puesto el collar de su faraón.",
+  "Un sapo con colmillos que croa en las ciénagas de Ul'Morth. Lys dice que solo muerde a los que hablan mal de las ranas.",
+  "Excava túneles bajo las minas de Orrvek. Durga sabe cuándo se acerca porque la tierra deja de cantar.",
+  "Barro que aprendió a odiar. Se forma en los charcos de las mazmorras donde alguien perdió la esperanza.",
+  "Se esconde entre las rocas del puerto y pellizca los tobillos de los pescadores. Nerea le tiene cariño.",
+  "Una avispa que murió y siguió zumbando. Su aguijón atraviesa armaduras porque ya no tiene miedo a nada.",
+  "Las ratas de las alcantarillas de Mah'er son listas, organizadas y tienen un rey. Esta no es el rey. Todavía.",
+  "Cien patas y cien venenos distintos. Los alquimistas pagan bien por cada una.",
+  "Sigue a los cazadores heridos durante días, esperando. Ossian dice que traen mala suerte; Rook los vende como mascotas.",
+  "Flota por los pasillos inundados del Templo Hundido. Brilla en la oscuridad y quema al tocarla.",
+  "Vive en las cloacas y se lleva todo lo que cae por el desagüe. Tiene una colección de anillos de boda perdidos.",
+  "Vuela tan rápido que sus alas cortan como cuchillas. Los niños de Sylvaren juegan a esquivarlas.",
+  "Parece un cofre de sala. No lo es. Los cazadores con experiencia golpean cada cofre antes de abrirlo.",
+  "Un murciélago que bebe sangre y maná a partes iguales. Se le reconoce por los ojos rojos en la oscuridad.",
+  "Todavía no controla la luna. Cambia a medias, a destiempo, y se enfada consigo mismo.",
+  "Embiste contra todo lo que se mueve, incluidos los árboles. Fenn conoce a varios por su nombre.",
+  "Duerme todo el invierno en las cuevas de Vel'Ghar. Si lo despiertas antes de tiempo, tienes un problema.",
+  "Un guerrero de las ciénagas que perdió su tribu. Pelea por costumbre, no por odio.",
+  "Le encanta esconder las llaves de los cazadores. No es malvada: solo se aburre mucho.",
+  "Lo moldeó un niño de Brak'ar con barro del río. El niño creció. El gólem, no.",
+  "Nunca va sola. Si ves una, hay mil detrás esperando la orden de su reina.",
+  "Vive en los ríos de Mah'er y lo huele todo. Una gota de sangre a tres leguas y ya viene.",
+  "Empuja su bola de estiércol durante días. Nadie sabe adónde la lleva, pero parece muy importante.",
+  "La serpiente favorita de los encantadores de Khar'adun. Baila con la música y muerde cuando para.",
+  "Lento, pero deja un rastro de ácido que derrite el acero. Los herreros lo odian con todo su corazón.",
+  "Un cíclope joven, de los que todavía caben por las puertas. Su madre está buscándolo.",
+  "Una mano sin cuerpo que repta por las criptas de Arvel. Dicen que busca el anillo que llevaba.",
+  "Siempre parece saber hacia dónde vas a moverte. Rook dice que es primo suyo.",
+  "Sus colores avisan del veneno, pero los cazadores novatos nunca escuchan.",
+  "Viene de colmenas que nadie ha encontrado nunca. Zumba la misma canción que canta Durga en las minas.",
+  "Crece en los rincones húmedos de las mazmorras. Huele a fruta para atraer a los incautos.",
+  "Pasea por los bosques de Sylvaren después de la lluvia. Maerwen dice que solo ataca si le pisas los hijos." ];
+function mobKillsBy(s){ const k = {}; const t = today(); for (const d in s.days) { if (d < s.start || d > t || inEstasis(s,d)) continue;
+    for (const m of minionsOf(s, d)) if (m.dead && m.hs.some(h=>done(s,d,h))) k[m.n] = (k[m.n]||0) + 1; } return k; }
+{ const _bs = bestiarySheet; bestiarySheet = function(){ const k = mobKillsBy(S); const n = MINIONS.filter(m=>k[m[0]]).length;
+    return _bs() + `<div class="tier-h"><h3>Monstruos de sala</h3><span class="tiny">${n}/${MINIONS.length}</span></div><div class="best-grid">${MINIONS.map((m,i)=>{ const x = k[m[0]];
+      return `<button class="best mob ${x?'':'unk'}" data-act="mobinfo" data-v="${i}">${ic(m[1])}<small>${x?esc(m[0]):'???'}</small>${x?`<span class="mobk">×${x}</span>`:''}</button>`; }).join('')}</div>`; }; }
+function mobSheet(i){ const m = MINIONS[i]; const x = mobKillsBy(S)[m[0]]||0;
+  if (!x) return `<div style="text-align:center"><span class="npc-big" style="--rc:#8a93a8">${ic('padlock')}</span><h3>???</h3><p class="small muted">Todavía no lo has derrotado. Limpia salas para encontrarlo.</p></div><button class="btn wide" data-act="bestiary">← Volver al Bestiario</button>`;
+  return `<div style="text-align:center"><span class="npc-big" style="--rc:var(--red)">${ic(m[1])}</span><h3>${esc(m[0])}</h3><p class="small" style="margin:0; color:var(--tx3)">Monstruo de sala · derrotado ${x} ${x===1?'vez':'veces'}</p></div>
+    <div class="lore-b" style="--gc:var(--red)"><small>Crónica</small><p>${esc(MOB_LORE[i]||'')}</p></div><button class="btn wide" data-act="bestiary">← Volver al Bestiario</button>`; }
+
+// ---- Visitas de los Confidentes en el Refugio (máximo 3 por semana) ----
+const VIS_MAX = 3;
+const VIS_ROOM = {kurz:'forja', ember:'forja', durga:'forja', maerwen:'jardin', tobin:'jardin', fenn:'jardin', samira:'mapa', zaira:'mapa', ossian:'mapa', rook:'mapa',
+  ciego:'observatorio', aldric:'observatorio', marisol:'observatorio', vesper:'biblioteca', bardo:'biblioteca', lys:'runas', nerea:'runas', ysolde:'trofeos', hrolf:'trofeos', brann:'cuartel', holt:'cuartel'};
+const VIS_GIFT = {
+  kurz:[{cores:2}, '2 Núcleos', {item:'rara', p:0.2}], ember:[{cores:1, ess:10}, '1 Núcleo y 10 de Esencia'], durga:[{cores:2, gold:15}, '2 Núcleos y 15 de oro'],
+  maerwen:[{bayas:8}, '8 Bayas Lunares'], tobin:[{bayas:5, gold:15}, '5 Bayas y 15 de oro'], fenn:[{frags:1}, '1 Fragmento de Sombra'],
+  samira:[{ess:15}, '15 de Esencia'], zaira:[{frags:1}, '1 Fragmento de Sombra'], ossian:[{gold:50}, '50 de oro'], rook:[{bag:1}, 'un objeto de contrabando para tu Bolsa'],
+  ciego:[{frags:1}, '1 Fragmento de Sombra'], aldric:[{ess:20}, '20 de Esencia'], marisol:[{ess:15, bayas:3}, '15 de Esencia y 3 Bayas'],
+  vesper:[{ess:15}, '15 de Esencia', {rune:1, p:0.4}], bardo:[{gold:40}, '40 de oro'], lys:[{frags:1}, '1 Fragmento de Sombra', {rune:1, p:0.4}], nerea:[{ess:15}, '15 de Esencia', {rune:1, p:0.4}],
+  ysolde:[{cores:2}, '2 Núcleos'], hrolf:[{frags:1}, '1 Fragmento de Sombra'], brann:[{bayas:6, ess:10}, '6 Bayas y 10 de Esencia'], holt:[{gold:60}, '60 de oro en monedas antiguas'] };
+const VIS_Q = {
+  kurz:["Tu yunque suena a hojalata, chaval. Toma, que no se diga que el viejo Kurz no cuida de los suyos.", "No he venido a ver tu forja. He venido a ver si la estás usando. Bien. Toma esto."],
+  ember:["¡He quemado solo una mesa esta semana! Kurz dice que es un récord. Te he traído algo de su taller… él no lo sabe.", "¿Me dejas usar tu fragua un rato? La mía está… bueno, ya no está."],
+  durga:["En la mina se canta para que nadie se pierda. Aquí se nota que tú tampoco te pierdes. Toma, de la última veta.", "Te he traído Núcleos de la veta que canta. Escucha, ¿lo oyes? Aún suenan."],
+  maerwen:["Tu jardín respira mejor que el año pasado. Las plantas notan cuando alguien las cuida. Y cuando se cuida a sí mismo.", "He traído bayas del primer árbol. No se las des todas a la misma mascota."],
+  tobin:["¡He encontrado esto para ti! Bueno, lo he encontrado para mí, pero te lo regalo. ¿A que soy generoso?", "Maerwen dice que no te moleste. No te estoy molestando, ¿verdad? ¿Verdad?"],
+  fenn:["He entrado sin hacer ruido. Tus guardias no me han visto. Deberías hablar con ellos. Toma, lo encontré en una trampa.", "El bosque me ha dicho que viniera. No suele equivocarse."],
+  samira:["He dibujado tu Refugio en mi mapa. Es lo único que no se ha movido en toda la semana.", "Mira este mapa. ¿A que no sabes dónde está ese lugar? Yo tampoco. Toma, para tus expediciones."],
+  zaira:["Una muesca menos en el poste esta semana. Gracias a cazadores como tú. Toma.", "Vigilo desde aquí un rato, si no te importa. Tu Refugio se ve bien desde la mesa de guerra."],
+  ossian:["Un regalo. Sin intereses. Sin letra pequeña. …Bueno, casi sin letra pequeña.", "Tus mapas valen una fortuna, amigo. No te los compro, pero te dejo esto por si cambias de idea."],
+  rook:["No preguntes de dónde ha salido. Tampoco preguntes adónde iba. Es tuyo.", "Me buscan en tres ciudades. Aquí no me busca nadie. Por eso me gusta venir."],
+  ciego:["Tu cielo está limpio esta noche. No necesito ojos para saberlo. Toma, un pedazo de sombra que encontré por el camino.", "He mirado por tu telescopio. Sí, ya sé. Pero algo veo."],
+  aldric:["Pasaba por aquí. Paso por todas partes, pero hoy pasaba por aquí.", "El camino me ha traído a tu puerta. El camino casi nunca se equivoca."],
+  marisol:["He encendido una vela en tu observatorio. Para que encuentres siempre el camino de vuelta.", "Las estrellas de aquí se parecen a las del puerto. Me quedo un ratito, ¿vale?"],
+  vesper:["He traído un libro. No, no te lo presto. Solo quería leerlo en un sitio tranquilo. Toma, por las molestias.", "Tu biblioteca tiene más polvo que la mía. Me gusta."],
+  bardo:["He compuesto una estrofa sobre tu Refugio. Rima con «sudor» y con «honor». Te la canto otro día. Toma.", "Vengo a buscar inspiración. Contigo nunca falla."],
+  lys:["Tu círculo de runas dice cosas bonitas de ti. Las piedras nunca mienten.", "Tu sombra me ha pedido que te dé esto. No me ha dicho por qué."],
+  nerea:["He encontrado esta piedra en el fondo del mar. Brillaba igual que tus runas.", "Las conchas me han contado dónde vives. Son muy cotillas."],
+  ysolde:["He venido a ver tus trofeos. No están mal. Para ser tuyos.", "Si algún día quieres un duelo de verdad, ya sabes dónde estoy. Mientras tanto, toma."],
+  hrolf:["Los lobos no se acercan a tu Refugio. Buena señal. Toma, de la última cacería.", "Te he tallado algo. Es un lobo. O un perro. Depende de cómo lo mires."],
+  brann:["Los niños del campamento quieren conocerte. Les he dicho que eres muy ocupado. Te mandan esto.", "Tu cuartel está ordenado como un cuartel de verdad. Hacía años que no veía uno así."],
+  holt:["Monedas de mi barco. Ya no valen nada en ningún puerto, pero el oro es oro.", "Tu cuartel me recuerda a la cubierta de mi barco. Mucho fantasma, mucho orden."] };
+function visWeek(s){ const ws = wstart(today()); s.vis = s.vis || {}; for (const k in s.vis) if (diffD(k, ws) > 21) delete s.vis[k];
+  const W = s.vis[ws] = s.vis[ws] || []; if (W.length >= VIS_MAX) return W;
+  const A = amiInit(s); const t = today();
+  const elig = Object.keys(VIS_ROOM).filter(id => amiLv(A[id]||0) >= 4 && refLv(s, VIS_ROOM[id]) >= 1 && !W.some(x=>x.npc===id)).sort((a,b)=>hashStr(ws+'|'+a)-hashStr(ws+'|'+b));
+  const used = new Set(W.map(x=>x.d)); const free = [0,1,2,3,4,5,6].map(i=>addD(ws,i)).filter(d=>d >= t && !used.has(d)).sort((a,b)=>hashStr(ws+'|d|'+a)-hashStr(ws+'|d|'+b));
+  while (W.length < VIS_MAX && elig.length && free.length) W.push({npc:elig.shift(), d:free.shift()});
+  W.sort((a,b)=>a.d < b.d ? -1 : 1); return W; }
+const visToday = s => visWeek(s).find(x=>x.d===today() && !x.got);
+const roomName = id => (REFUGIO.find(R=>R.id===id)||{}).n || id;
+function visCollect(s){ const v = visToday(s); if (!v) return {ok:false, why:'Hoy no hay visitas'}; const G = VIS_GIFT[v.npc]; const L = Object.assign({items:[], runes:[]}, G[0]); let extra = '';
+  if (L.bayas) { petInit(s); s.bayas += L.bayas; delete L.bayas; }
+  if (L.bag) { const id = pick(MERCH_POOL.filter(x=>{ const it = SHOP.find(y=>y.id===x); return it && ['shield','estasis','vendas','dxp','bag1','pess','doro'].includes(it.kind); })); s.bag[id] = (s.bag[id]||0)+1; extra = SHOP.find(x=>x.id===id).n; delete L.bag; }
+  const X = G[2]; if (X && Math.random() < X.p) { if (X.item) L.items.push(rollPiece(s, X.item)); if (X.rune) L.runes.push(rollRune()); }
+  v.got = 1; const loot = grantLoot(s, L, 'Visita'); return {ok:true, v, loot, extra}; }
+function visitHTML(id){ const v = visToday(S); if (!v || VIS_ROOM[v.npc] !== id) return ''; const P = NPC[v.npc], R = P.reg && REGIONS[P.reg]; const c = R ? R.c : ERR_C; const G = VIS_GIFT[v.npc];
+  const q = VIS_Q[v.npc][hashStr(v.d+'|'+v.npc) % VIS_Q[v.npc].length];
+  return `<div class="visit" style="--rc:${c}"><span class="badge">DE VISITA HOY</span><div class="vh"><span class="vav">${ic(P.ic)}</span><div class="vt"><small>Confidente · ${R?esc(R.n):'Errante'}</small><b>${esc(P.n)} ha venido a tu ${esc(roomName(id))}</b></div></div>
+    <p class="vq">«${esc(q)}»</p><div class="vg"><span class="vgift">${ic('present')}<span><b>${esc(G[1])}</b>${G[2]?`<br><small>+ ${Math.round(G[2].p*100)} % de ${G[2].rune?'Piedra de Runa':'pieza '+G[2].item}</small>`:''}</span></span><button class="btn sm gold" data-act="visgo">Aceptar regalo</button></div></div>`; }
+{ const _rs = refScene; refScene = function(id, L){ return _rs(id, L) + (L ? visitHTML(id) + refExtra(id, L) : ''); }; }
+{ const _ti = tablonItems; tablonItems = function(){ const it = _ti(); try { const v = visToday(S); if (v) it.unshift([NPC[v.npc].ic, `${NPC[v.npc].n} te espera en tu ${roomName(VIS_ROOM[v.npc])}`, 'sombras:ref', NPC[v.npc].reg ? REGIONS[NPC[v.npc].reg].c : ERR_C]);
+    if (S.encargo && today() >= S.encargo.at) it.unshift(['anvil', 'Kurz ha terminado tu encargo', 'sombras:ref', '#ff8a3d']); } catch(e) {} return it; }; }
+
+// ---- Extras de las estancias: Crónicas del cielo, Tallar runas y Encargo a Kurz ----
+function refExtra(id, L){
+  if (id === 'observatorio') { const seen = presSeen(S); return `<div class="rs-act"><button class="btn sm" data-act="preschron">${ic('telescope')}Crónicas del cielo · ${PRESAGIOS.filter(P=>seen[P.id]).length}/${PRESAGIOS.length}</button></div>`; }
+  if (id === 'runas') { const u = tallaLeft(S); return `<div class="rs-act"><button class="btn sm" data-act="talla">${ic('rune-stone')}Tallar runa · ${u} esta semana</button></div>`; }
+  if (id === 'forja') { const E = S.encargo; return `<div class="rs-act"><button class="btn sm" data-act="encargo">${ic('anvil')}${E ? (today() >= E.at ? 'Recoger el encargo de Kurz' : 'Encargo listo el '+fmtDate(E.at)) : 'Encargo a Kurz'}</button></div>`; }
+  return ''; }
+
+// Tallar runas en el Círculo de Runas
+const TALLA = {comun:{e:60, c:5, n:'Común'}, rara:{e:120, c:12, n:'Rara'}, epica:{e:250, c:25, n:'Épica'}};
+const tallaMax = s => refLv(s, 'runas') >= 5 ? 2 : 1;
+const tallaLeft = s => Math.max(0, tallaMax(s) - (((s.talla||{})[wstart(today())])||0));
+function tallar(s, r){ const T = TALLA[r]; if (!T) return {ok:false, why:'Elige una rareza'}; if (refLv(s,'runas') < 1) return {ok:false, why:'Construye antes el Círculo de Runas'};
+  if (!tallaLeft(s)) return {ok:false, why:'Ya has tallado esta semana'}; if (s.ess < T.e || s.cores < T.c) return {ok:false, why:'Te faltan materiales'};
+  s.ess -= T.e; s.cores -= T.c; s.talla = s.talla || {}; const ws = wstart(today()); s.talla[ws] = (s.talla[ws]||0) + 1; for (const k in s.talla) if (diffD(k, ws) > 35) delete s.talla[k];
+  const id = pick(RUNES.filter(x=>x.r===r)).id; const loot = grantLoot(s, {runes:[id], items:[]}, 'Talla'); return {ok:true, id, loot}; }
+function tallaSheet(){ const u = tallaLeft(S);
+  return `<h3>${ic('rune-stone')} Tallar runa</h3><p class="small muted" style="margin:0 0 12px">Eliges la rareza y el Círculo talla una runa al azar de ese tipo. Si ya la tienes, sube de nivel. ${tallaMax(S)} por semana${tallaMax(S)<2?' (2 con el Círculo a nivel 5)':''}.</p>
+    ${Object.entries(TALLA).map(([r,T])=>`<div class="tl-row"><div><b style="color:${RUNE_RAR_C[r]}">${T.n}</b><small>${RUNES.filter(x=>x.r===r).length} runas posibles</small></div><span class="tiny">${T.e} de Esencia · ${T.c} Núcleos</span><button class="btn sm gold" data-act="tallago" data-v="${r}" ${u && S.ess>=T.e && S.cores>=T.c ? '' : 'disabled'}>Tallar</button></div>`).join('')}
+    ${u ? '' : '<p class="tiny" style="margin:8px 0 0">Ya has tallado esta semana. Vuelve el lunes.</p>'}${wallet(['ess','cores'])}`; }
+
+// Encargo a Kurz en la Forja: eliges hueco y rareza; en 2 días tienes la pieza
+const ENCARGO = {comun:{g:120, e:20, f:0}, rara:{g:300, e:50, f:0}, epica:{g:700, e:120, f:2}, legendaria:{g:1500, e:250, f:4}};
+const RAR_N = {comun:'Común', rara:'Rara', epica:'Épica', legendaria:'Legendaria'};
+let ENCSEL = {slot:'arma', r:'rara'};
+function encargar(s, slot, r){ const C = ENCARGO[r]; if (!C || !SLOTS.includes(slot)) return {ok:false, why:'Elige hueco y rareza'}; if (s.encargo) return {ok:false, why:'Kurz ya está con un encargo tuyo'};
+  if (refLv(s,'forja') < Math.max(1, C.f)) return {ok:false, why:'Necesitas la Forja a nivel '+Math.max(1, C.f)}; if (s.gold < C.g || s.ess < C.e) return {ok:false, why:'Te faltan materiales'};
+  s.gold -= C.g; s.ess -= C.e; s.encargo = {slot, r, at:addD(today(), 2)}; return {ok:true}; }
+function encargoClaim(s){ const E = s.encargo; if (!E || today() < E.at) return {ok:false, why:'Aún no está listo'};
+  let pool = Object.values(ITEMS).filter(it=>it.drop && it.r===E.r && it.slot===E.slot); if (s.cls && Math.random() < 0.5) { const p2 = pool.filter(it=>it.cls===s.cls); if (p2.length) pool = p2; }
+  const id = pool.length ? pick(pool).id : rollPiece(s, E.r); s.encargo = null; const loot = grantLoot(s, {items:[id], runes:[]}, 'Encargo'); return {ok:true, id, loot}; }
+function encargoSheet(){ const E = S.encargo;
+  if (E) return `<h3>${ic('anvil')} Encargo a Kurz</h3><p class="small">Kurz está forjando ${E.slot==='armadura'||E.slot==='botas'||E.slot==='guanteletes'?'unas':'un'} <b>${SLOT_N[E.slot].toLowerCase()}</b> de rareza <b>${RAR_N[E.r].toLowerCase()}</b>.</p>
+    ${today() >= E.at ? `<button class="btn gold wide" data-act="encgo">Recoger la pieza</button>` : `<p class="small muted">«Esto no se hace con prisas, chaval.» Estará lista el <b>${fmtDate(E.at)}</b>.</p>`}`;
+  const C = ENCARGO[ENCSEL.r]; const lvF = refLv(S,'forja'); const lock = lvF < Math.max(1, C.f);
+  return `<h3>${ic('anvil')} Encargo a Kurz</h3><p class="small muted" style="margin:0 0 12px">Elige el hueco y la rareza. Kurz la tiene en 2 días. Solo un encargo a la vez.</p>
+    <small class="tiny">Hueco</small><div class="firmf">${SLOTS.map(sl=>`<button class="chip ${ENCSEL.slot===sl?'on':''}" data-act="encsel" data-v="slot:${sl}">${SLOT_N[sl]}</button>`).join('')}</div>
+    <small class="tiny">Rareza</small><div class="firmf">${Object.keys(ENCARGO).map(r=>`<button class="chip r-${r} ${ENCSEL.r===r?'on':''}" data-act="encsel" data-v="r:${r}">${RAR_N[r]}${lvF < Math.max(1, ENCARGO[r].f) ? ' 🔒' : ''}</button>`).join('')}</div>
+    <div class="win" style="margin-top:10px"><div class="spread"><span>Coste</span><b>${nf(C.g)} de oro · ${C.e} de Esencia</b></div>${lock?`<p class="tiny" style="margin:6px 0 0; color:var(--red)">Necesitas la Forja a nivel ${Math.max(1, C.f)}.</p>`:''}</div>
+    <button class="btn gold wide" data-act="encok" ${!lock && S.gold>=C.g && S.ess>=C.e ? '' : 'disabled'}>Encargar</button>${wallet(['gold','ess'])}`; }
+
+// ---- Sinergias de escuadra en expediciones ----
+const SYN_X = {escuadra:{n:'Escuadra', ic:'checked-shield', d:'3 sombras del mismo bloque · +2 de poder'}, equilibrio:{n:'Equilibrio', ic:'linked-rings', d:'3 estadísticas distintas · +15 % de botín'},
+  guia:{n:'Guía local', ic:'treasure-map', d:'Aliado de la región · +10 % de éxito'}, veteranos:{n:'Veteranos', ic:'crown', d:'3 Mariscales · −25 % de duración'}};
+const habOf = id => HABITS.find(h=>h.id===id);
+function expSynList(s, team, destId){ const out = []; const H = team.map(habOf).filter(Boolean);
+  if (H.length === 3) { if (new Set(H.map(h=>h.b)).size === 1) out.push('escuadra'); else if (new Set(H.map(h=>h.s)).size === 3) out.push('equilibrio');
+    if (team.every(h=>((s.shadows[h]||{}).rank||0) >= 4)) out.push('veteranos'); }
+  const D = destId && DEST[destId]; if (D && D.reg && team.length) { const A = amiInit(s); if (Object.keys(NPC).some(id=>NPC[id].reg===D.reg && amiLv(A[id]||0) >= 3)) out.push('guia'); }
+  return out; }
+{ const _ep = expPower; expPower = function(s, team){ const p = _ep(s, team); const H = team.map(habOf).filter(Boolean); return p + (H.length === 3 && new Set(H.map(h=>h.b)).size === 1 ? 2 : 0); }; }
+{ const _send = sendExp; sendExp = function(s, destId, lv, team){ const syn = expSynList(s, team, destId); const r = _send(s, destId, lv, team);
+    if (r.ok) { const e = s.exps[s.exps.length-1]; e.syn = syn;
+      if (syn.includes('guia')) e.ch = Math.min(98, e.ch + 10);
+      if (syn.includes('equilibrio')) e.lootMul = (e.lootMul||1) * 1.15;
+      if (syn.includes('veteranos')) { const span = (e.end - e.start) * 0.75; e.end = e.start + span; if (e.incs) e.incs = rollIncidents(span/3600e3, e.start, e.end, destId); } }
+    return r; }; }
+{ const _es = expSheet; expSheet = function(){ let h = _es(); if (!EXPSEL) return h; const syn = expSynList(S, EXPSEL.team||[], EXPSEL.dest);
+    if (syn.includes('guia')) h = h.replace(/(Probabilidad de éxito<\/span><b[^>]*>)(\d+)/, (m, a, n) => a + Math.min(98, +n + 10));
+    const chips = `<div class="syn-row">${Object.keys(SYN_X).map(k=>`<span class="syn ${syn.includes(k)?'on':''}" title="${esc(SYN_X[k].d)}">${ic(SYN_X[k].ic)}<span><b>${SYN_X[k].n}</b><small>${esc(SYN_X[k].d)}</small></span></span>`).join('')}</div>`;
+    return h.replace('<button class="btn primary vio wide" data-act="expsend"', `<div class="win synw"><b class="small">Sinergias de escuadra</b>${chips}</div><button class="btn primary vio wide" data-act="expsend"`); }; }
+
+// ---- Filtro de sombras en expediciones: por rango, bloque o estadística ----
+expSheet = (function(){ const _es = expSheet; return function(){ const keep = SHF; SHF = 'todo'; let h = _es(); SHF = keep; const av = availShadows(S); if (av.length < 2) return h;
+    h = h.replace(/<div class="firmf expf">[\s\S]*?<\/div>/, '');
+    const cnt = f => av.filter(f).length; const ranks = [...new Set(av.map(x=>S.shadows[x].rank))].sort((a,b)=>b-a);
+    const blocks = BLOCKS.filter(b=>cnt(x=>(habOf(x)||{}).b===b.id)); const stats = Object.keys(STAT_INFO).filter(k=>cnt(x=>(habOf(x)||{}).s===k));
+    const opt = (v, t) => `<option value="${v}" ${SHF===v?'selected':''}>${t}</option>`;
+    const sel = `<select class="shf-sel" data-chg="shf2" aria-label="Filtrar sombras">${opt('todo','Todas · '+av.length)}
+      <optgroup label="Rango">${ranks.map(r=>opt('r:'+r, SH_RANKS[r]+' · '+cnt(x=>S.shadows[x].rank===r))).join('')}</optgroup>
+      <optgroup label="Bloque">${blocks.map(b=>opt('b:'+b.id, b.n+' · '+cnt(x=>(habOf(x)||{}).b===b.id))).join('')}</optgroup>
+      <optgroup label="Estadística">${stats.map(k=>opt('s:'+k, STAT_INFO[k].n+' · '+cnt(x=>(habOf(x)||{}).s===k))).join('')}</optgroup></select>`;
+    h = h.replace('<b class="small">Elige hasta 3 sombras</b>', '<b class="small">Elige hasta 3 sombras</b>' + sel);
+    const [t, v] = String(SHF).split(':');
+    const okF = x => { const H = habOf(x)||{}; return t==='r' ? String(S.shadows[x].rank)===v : t==='b' ? H.b===v : t==='s' ? H.s===v : true; };
+    if (SHF !== 'todo') h = h.replace(/<button class="schip[^"]*" data-act="expteam" data-v="(\w+)"[\s\S]*?<\/button>/g, (m, x) => okF(x) || (EXPSEL && (EXPSEL.team||[]).includes(x)) ? m : '');
+    return h; }; })();
+document.addEventListener('change', e=>{ if (e.target.dataset.chg === 'shf2') { SHF = e.target.value; openSheet(expSheet()); } });
+
+// ---- Acciones ----
+{ const _a72 = act; act = function(name, v, el){
+    if (name==='visgo') { const r = visCollect(S); if (!r.ok) return toast(r.why,'red'); save(); render(); const P = NPC[r.v.npc];
+      QUEUE.unshift({type:'room', loot:r.loot, icon:P.ic, msg:`${P.n} te deja su regalo${r.extra?': '+r.extra:''}. Vuelve a visitarte otra semana.`}); showNext(); return; }
+    if (name==='preschron') { openSheet(presChronSheet()); return; }
+    if (name==='mobinfo') { openSheet(mobSheet(+v)); return; }
+    if (name==='talla') { openSheet(tallaSheet()); return; }
+    if (name==='tallago') { const r = tallar(S, v); if (!r.ok) return toast(r.why,'red'); closeSheet(); save(); render(); QUEUE.unshift({type:'room', loot:r.loot, icon:'rune-stone', msg:'El Círculo de Runas ha tallado una piedra nueva.'}); showNext(); return; }
+    if (name==='encargo') { openSheet(encargoSheet()); return; }
+    if (name==='encsel') { const [k, x] = v.split(':'); ENCSEL[k] = x; openSheet(encargoSheet()); return; }
+    if (name==='encok') { const r = encargar(S, ENCSEL.slot, ENCSEL.r); if (!r.ok) return toast(r.why,'red'); save(); render(); openSheet(encargoSheet()); toast('<b>Kurz</b> «Dos días. Ni uno menos.»', 'gold'); return; }
+    if (name==='encgo') { const r = encargoClaim(S); if (!r.ok) return toast(r.why,'red'); closeSheet(); save(); render(); QUEUE.unshift({type:'room', loot:r.loot, icon:'anvil', msg:'Kurz te entrega tu encargo. «No la rompas el primer día.»'}); showNext(); return; }
+    return _a72(name, v, el); }; }
 
 function boot(){
   setInterval(tickTimers, 1000);
