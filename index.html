@@ -1443,6 +1443,18 @@ button.ptile{cursor:pointer}
 .shf-l{display:flex; flex-direction:column; gap:2px; min-width:0} .shf-l small{font-size:10.5px; color:var(--tx3); text-transform:uppercase; letter-spacing:.05em}
 .shf-row .shf-sel{margin:0; padding:7px 6px; font-size:13px; min-width:0}
 .shf-info{display:flex; justify-content:space-between; align-items:center; margin:2px 0 6px}
+/* v7.2.2 */
+.ref-strip .sl-wpn{transform:none !important; color:#c8cdd8}
+.ref-strip .sl-wpn.r-rara{color:#5cb8ff; filter:drop-shadow(0 0 7px rgba(92,184,255,.7))} .ref-strip .sl-wpn.r-epica{color:#c49bff; filter:drop-shadow(0 0 7px rgba(196,155,255,.7))}
+.ref-strip .sl-wpn.r-legendaria{color:var(--gold); filter:drop-shadow(0 0 7px rgba(244,198,82,.75))} .ref-strip .sl-wpn.r-mitica{color:#ff5f7a; filter:drop-shadow(0 0 7px rgba(255,95,122,.75))} .ref-strip .sl-wpn.r-comun{filter:drop-shadow(0 0 5px rgba(200,205,216,.4))}
+.rs-foot{display:flex; align-items:center; gap:10px; width:calc(100% + 16px); margin:10px -8px -10px; padding:9px 12px; border:0; border-top:1px solid color-mix(in srgb, var(--rc) 30%, transparent); background:color-mix(in srgb, var(--rc) 6%, transparent); color:inherit; text-align:left; cursor:pointer; font:inherit}
+.rs-foot:hover{background:color-mix(in srgb, var(--rc) 12%, transparent)}
+.rs-foot .rf-ic{font-size:20px; color:var(--rc); flex:none; display:grid} .rs-foot .rf-t{flex:1; min-width:0} .rs-foot b{display:block; font-size:13.5px; color:var(--rc)} .rs-foot small{display:block; font-size:11.5px; color:var(--tx3)}
+.rs-foot .rf-ch{font-size:22px; color:var(--rc); opacity:.7; line-height:1} .rs-foot.hot small{color:var(--rc); font-weight:600}
+/* v7.2.3: los 7 huecos de la repisa en una sola fila */
+.rs-row:not(.rs-btns){flex-wrap:nowrap; gap:4px}
+.rs-row:not(.rs-btns) > .rs-sl{flex:0 1 40px; min-width:0; height:40px}
+.rs-row:not(.rs-btns) > .rs-sl > *{max-width:100%}
 </style>
 </head>
 <body>
@@ -4926,7 +4938,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.2.1'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.2.3'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -7584,7 +7596,7 @@ function refStrip(id, L){
   if (id==='biblioteca') return `<div class="rs-row rs-btns"><button class="btn sm" data-act="diarioall">📔 El Diario</button><button class="btn sm" data-act="goto" data-v="puerta:campana">📖 Releer la Campaña</button></div>`;
   if (id==='observatorio') { const days = [0,1,2,3,4,5].slice(0, L+1);
     return `<div class="rs-pres">${days.map(k=>{ const d = addD(today(),k); const P = presagio(d); return `<span style="--pc:${P.c}">${ic(P.ic)}<b>${k?esc(dLabel(d).split(' ')[0]):'Hoy'}</b><small>${esc(P.n)}</small></span>`; }).join('')}</div>`; }
-  if (id==='mapa') { const c = campInit(S); const e = encInit(S); const lit = r => (c.frag[r]||0) > 0 || (e.rep[r]||0) > 0;
+  if (id==='mapa') { const lit = r => regRevealed(S, r);
     const last = REG_ORDER.reduce((a, r, i)=>lit(r) ? i : a, -1); const pc = last <= 0 ? 0 : last / (REG_ORDER.length-1) * 100;
     return `<div class="rs-map"><span class="rs-line"><i style="width:${pc}%"></i></span>${REG_ORDER.map((r,i)=>{ const RG = REGIONS[r];
       return `<span class="rs-node ${lit(r)?'on':''}" style="left:${i/(REG_ORDER.length-1)*100}%; --rc:${RG.c}">${ic(RG.ic)}<small>${esc(RG.n)}</small></span>`; }).join('')}</div>`; }
@@ -8415,15 +8427,17 @@ function visitHTML(id){ const v = visToday(S); if (!v || VIS_ROOM[v.npc] !== id)
   const q = VIS_Q[v.npc][hashStr(v.d+'|'+v.npc) % VIS_Q[v.npc].length];
   return `<div class="visit" style="--rc:${c}"><span class="badge">DE VISITA HOY</span><div class="vh"><span class="vav">${ic(P.ic)}</span><div class="vt"><small>Confidente · ${R?esc(R.n):'Errante'}</small><b>${esc(P.n)} ha venido a tu ${esc(roomName(id))}</b></div></div>
     <p class="vq">«${esc(q)}»</p><div class="vg"><span class="vgift">${ic('present')}<span><b>${esc(G[1])}</b>${G[2]?`<br><small>+ ${Math.round(G[2].p*100)} % de ${G[2].rune?'Piedra de Runa':'pieza '+G[2].item}</small>`:''}</span></span><button class="btn sm gold" data-act="visgo">Aceptar regalo</button></div></div>`; }
-{ const _rs = refScene; refScene = function(id, L){ return _rs(id, L) + (L ? visitHTML(id) + refExtra(id, L) : ''); }; }
+{ const _rs = refScene; refScene = function(id, L){ return _rs(id, L) + (L ? visitHTML(id) : ''); }; }
+{ const _st = refStrip; refStrip = function(id, L){ return _st(id, L) + (L ? refExtra(id, L) : ''); }; }
 { const _ti = tablonItems; tablonItems = function(){ const it = _ti(); try { const v = visToday(S); if (v) it.unshift([NPC[v.npc].ic, `${NPC[v.npc].n} te espera en tu ${roomName(VIS_ROOM[v.npc])}`, 'sombras:ref', NPC[v.npc].reg ? REGIONS[NPC[v.npc].reg].c : ERR_C]);
     if (S.encargo && today() >= S.encargo.at) it.unshift(['anvil', 'Kurz ha terminado tu encargo', 'sombras:ref', '#ff8a3d']); } catch(e) {} return it; }; }
 
 // ---- Extras de las estancias: Crónicas del cielo, Tallar runas y Encargo a Kurz ----
 function refExtra(id, L){
-  if (id === 'observatorio') { const seen = presSeen(S); return `<div class="rs-act"><button class="btn sm" data-act="preschron">${ic('telescope')}Crónicas del cielo · ${PRESAGIOS.filter(P=>seen[P.id]).length}/${PRESAGIOS.length}</button></div>`; }
-  if (id === 'runas') { const u = tallaLeft(S); return `<div class="rs-act"><button class="btn sm" data-act="talla">${ic('rune-stone')}Tallar runa · ${u} esta semana</button></div>`; }
-  if (id === 'forja') { const E = S.encargo; return `<div class="rs-act"><button class="btn sm" data-act="encargo">${ic('anvil')}${E ? (today() >= E.at ? 'Recoger el encargo de Kurz' : 'Encargo listo el '+fmtDate(E.at)) : 'Encargo a Kurz'}</button></div>`; }
+  const foot = (act, icn, t, sub, hot) => `<button class="rs-foot ${hot?'hot':''}" data-act="${act}"><span class="rf-ic">${ic(icn)}</span><span class="rf-t"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><span class="rf-ch">›</span></button>`;
+  if (id === 'observatorio') { const seen = presSeen(S); return foot('preschron', 'telescope', 'Crónicas del cielo', `${PRESAGIOS.filter(P=>seen[P.id]).length} de ${PRESAGIOS.length} presagios vistos`); }
+  if (id === 'runas') { const u = tallaLeft(S); return foot('talla', 'rune-stone', 'Tallar runa', u ? `${u} disponible${u>1?'s':''} esta semana` : 'Vuelve el lunes', u > 0); }
+  if (id === 'forja') { const E = S.encargo; const ready = E && today() >= E.at; return foot('encargo', 'anvil', 'Encargo a Kurz', E ? (ready ? '¡Tu pieza está lista!' : 'Listo el '+fmtDate(E.at)) : 'Elige hueco y rareza', ready); }
   return ''; }
 
 // Tallar runas en el Círculo de Runas
@@ -8511,6 +8525,12 @@ document.addEventListener('change', e=>{ if (e.target.dataset.chg === 'shf3') { 
     if (name==='encok') { const r = encargar(S, ENCSEL.slot, ENCSEL.r); if (!r.ok) return toast(r.why,'red'); save(); render(); openSheet(encargoSheet()); toast('<b>Kurz</b> «Dos días. Ni uno menos.»', 'gold'); return; }
     if (name==='encgo') { const r = encargoClaim(S); if (!r.ok) return toast(r.why,'red'); closeSheet(); save(); render(); QUEUE.unshift({type:'room', loot:r.loot, icon:'anvil', msg:'Kurz te entrega tu encargo. «No la rompas el primer día.»'}); showNext(); return; }
     return _a72(name, v, el); }; }
+
+// ---- Forja del Refugio: cualquier pieza (equipada o no), con el color de su rareza ----
+{ const _so = slotOptions; slotOptions = function(id){ if (id !== 'forja') return _so(id); const eq = new Set(Object.values(S.eq||{}));
+    return S.inv.filter(x=>ITEMS[x.id]).map(x=>{ const it = ITEMS[x.id]; return {v:x.uid, art:`<span class="slc-ic r-${it.r}">${ic(itemIcon(it))}</span>`, n:it.n + (x.plus?' +'+x.plus:''), sub:RAR_INFO[it.r].n + (eq.has(x.uid)?' · equipada':''), g:SLOT_N[it.slot]||'Otras'}; })
+      .sort((a,b)=>(SLOTS.indexOf((ITEMS[(S.inv.find(x=>x.uid===a.v)||{}).id]||{}).slot)) - (SLOTS.indexOf((ITEMS[(S.inv.find(x=>x.uid===b.v)||{}).id]||{}).slot))); }; }
+{ const _rss = refSlotSheet; refSlotSheet = function(id, i){ const h = _rss(id, i); return id !== 'forja' ? h : h.replace('Arma para el cuadro', 'Pieza para la Forja').replace('Aún no tienes armas en el inventario.', 'Aún no tienes piezas.'); }; }
 
 function boot(){
   setInterval(tickTimers, 1000);
