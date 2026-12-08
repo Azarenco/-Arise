@@ -1498,6 +1498,10 @@ button.ptile{cursor:pointer}
 .gcapmini .gcapbar{margin-top:6px}
 .incub{grid-template-columns:repeat(auto-fit, minmax(140px,1fr))}
 .favw.fold:not(.open).bgi{background-image:linear-gradient(180deg, rgba(var(--shd),.55), rgba(var(--shd),.88)), var(--img); background-size:100% 100%, cover; background-position:0 0, center 40%}
+/* v7.3.1 · Banner de las fichas a todo el ancho, con la X encima */
+.sheet .ban{width:calc(100% + 32px); margin:-18px -16px 8px; border-radius:0}
+.sheet .reader .ban{width:calc(100% + 40px); margin:-24px -20px 8px}
+.sheet .ban + h3, .sheet .ban ~ small{position:relative}
 </style>
 </head>
 <body>
@@ -4981,7 +4985,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.3.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.3.2'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -8585,8 +8589,7 @@ function pic(k){ try { return PIC[k] || ''; } catch(e) { return ''; } }
 // Retrato de un personaje (o su icono si no hay imagen)
 function face(id, fb){ const u = pic('npc_'+id); return u ? `<img class="face" src="${u}" alt="" draggable="false">` : ic(fb || (NPC[id]||{}).ic || 'scroll-unfurled'); }
 // Fondo ilustrado de una región
-// Ul'Morth guarda su imagen hasta que la historia la revela
-function regOk(r){ try { return !!r && !!pic('reg_'+r) && (r !== 'ulmorth' || typeof regRevealed !== 'function' || regRevealed(S, r)); } catch(e) { return false; } }
+function regOk(r){ return !!r && !!pic('reg_'+r); }
 function bgc(r){ return regOk(r) ? ' bgi' : ''; }
 function bgs(r){ return regOk(r) ? `;--img:url(${pic('reg_'+r)})` : ''; }
 function dstBg(id){ const u = pic('dst_'+id); return u ? `;--img:url(${u})` : ''; }
