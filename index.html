@@ -1502,6 +1502,12 @@ button.ptile{cursor:pointer}
 .sheet .ban{width:calc(100% + 32px); margin:-18px -16px 8px; border-radius:0}
 .sheet .reader .ban{width:calc(100% + 40px); margin:-24px -20px 8px}
 .sheet .ban + h3, .sheet .ban ~ small{position:relative}
+/* v7.3.4 · Barra de amistad en la ficha */
+.ami-bar{height:10px; margin:10px 0 6px; border-radius:6px; background:color-mix(in srgb, var(--gold) 12%, rgba(0,0,0,.35)); border:1px solid color-mix(in srgb, var(--gold) 35%, transparent); overflow:hidden}
+.ami-bar i{display:block; height:100%; border-radius:6px; background:linear-gradient(90deg, color-mix(in srgb, var(--gold) 70%, #fff0), var(--gold)); box-shadow:0 0 10px color-mix(in srgb, var(--gold) 60%, transparent); transition:width .6s ease}
+.ami-num{font-size:12px; color:var(--tx2); margin-bottom:4px}
+.ami-num b{color:var(--gold); font-size:14px}
+.ami-num > span{white-space:nowrap; display:inline-block} .ami-num b{display:inline !important; margin:0 !important}
 </style>
 </head>
 <body>
@@ -4985,7 +4991,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.3.3'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.3.4'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -8244,7 +8250,7 @@ rumoresHoy = function(s){ const t = today(); const k = rumSlot(); const list = [
 npcSheet = function(id){ const P = NPC[id], I = NPC_INFO[id], m = npcMet(S)[id] || {n:0, win:0}; const pts = amiInit(S)[id]||0; const L = amiLv(pts); const R = P.reg && REGIONS[P.reg]; const c = R ? R.c : '#cfd3dc';
   if (!m.n && !pts) return `<div style="text-align:center"><span class="npc-big pic unk" style="--rc:${c}">${face(id)}<i class="lk">${ic('padlock')}</i></span><h3>???</h3><p class="small muted">${R?'Vive en '+esc(R.n):'Recorre los caminos'}. Aún no os habéis cruzado: aparecerá en algún encuentro o en un contrato del Gremio.</p></div>`;
   const fav = R ? FAV[favRank(encInit(S).rep[P.reg]||0)][1] : null; const nx = AMI[L+1];
-  const bar = nx ? `<div class="bar" style="margin:6px 0 2px"><i style="width:${Math.round((pts-AMI[L][0])/(nx[0]-AMI[L][0])*100)}%; background:var(--gold)"></i></div><small class="tiny">${pts} puntos · ${nx[0]-pts} para ${nx[1]}</small>` : `<small class="tiny" style="color:var(--gold)">${pts} puntos · amistad máxima</small>`;
+  const bar = nx ? `<div class="ami-bar"><i style="width:${Math.max(3, Math.round((pts-AMI[L][0])/(nx[0]-AMI[L][0])*100))}%"></i></div><div class="spread ami-num"><span><b>${pts}</b> / ${nx[0]} puntos</span><span>${nx[0]-pts} para <b>${nx[1]}</b></span></div>` : `<div class="ami-bar max"><i style="width:100%"></i></div><div class="spread ami-num"><span><b>${pts}</b> puntos</span><span style="color:var(--gold)">Amistad máxima</span></div>`;
   return `<div style="text-align:center"><span class="npc-big pic" style="--rc:${c}">${face(id)}</span><h3>${esc(P.n)}</h3><p class="small" style="margin:0; color:${c}">${esc(P.r)} · ${R?esc(R.n):'Errante'}</p></div>
     <div class="npc-tags">${I.tr.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>
     <p class="small" style="margin:10px 0">${esc(I.bio)}</p>
