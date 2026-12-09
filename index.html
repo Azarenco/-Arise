@@ -4985,7 +4985,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.3.2'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.3.3'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -8512,7 +8512,7 @@ function encargoClaim(s){ const E = s.encargo; if (!E || today() < E.at) return 
   const id = pool.length ? pick(pool).id : rollPiece(s, E.r); s.encargo = null; const loot = grantLoot(s, {items:[id], runes:[]}, 'Encargo'); return {ok:true, id, loot}; }
 function encargoSheet(){ const E = S.encargo;
   if (E) return `<h3>${ic('anvil')} Encargo a Kurz</h3><p class="small">Kurz está forjando ${E.slot==='armadura'||E.slot==='botas'||E.slot==='guanteletes'?'unas':'un'} <b>${SLOT_N[E.slot].toLowerCase()}</b> de rareza <b>${RAR_N[E.r].toLowerCase()}</b>.</p>
-    ${today() >= E.at ? `<button class="btn gold wide" data-act="encgo">Recoger la pieza</button>` : `<p class="small muted">«Esto no se hace con prisas, chaval.» Estará lista el <b>${fmtDate(E.at)}</b>.</p>`}`;
+    ${today() >= E.at ? `<button class="btn gold wide" data-act="kurzgo">Recoger la pieza</button>` : `<p class="small muted">«Esto no se hace con prisas, chaval.» Estará lista el <b>${fmtDate(E.at)}</b>.</p>`}`;
   const C = ENCARGO[ENCSEL.r]; const lvF = refLv(S,'forja'); const lock = lvF < Math.max(1, C.f);
   return `<h3>${ic('anvil')} Encargo a Kurz</h3><p class="small muted" style="margin:0 0 12px">Elige el hueco y la rareza. Kurz la tiene en 2 días. Solo un encargo a la vez.</p>
     <small class="tiny">Hueco</small><div class="firmf">${SLOTS.map(sl=>`<button class="chip ${ENCSEL.slot===sl?'on':''}" data-act="encsel" data-v="slot:${sl}">${SLOT_N[sl]}</button>`).join('')}</div>
@@ -8570,7 +8570,7 @@ document.addEventListener('change', e=>{ if (e.target.dataset.chg === 'shf3') { 
     if (name==='encargo') { openSheet(encargoSheet()); return; }
     if (name==='encsel') { const [k, x] = v.split(':'); ENCSEL[k] = x; openSheet(encargoSheet()); return; }
     if (name==='encok') { const r = encargar(S, ENCSEL.slot, ENCSEL.r); if (!r.ok) return toast(r.why,'red'); save(); render(); openSheet(encargoSheet()); toast('<b>Kurz</b> «Dos días. Ni uno menos.»', 'gold'); return; }
-    if (name==='encgo') { const r = encargoClaim(S); if (!r.ok) return toast(r.why,'red'); closeSheet(); save(); render(); QUEUE.unshift({type:'room', loot:r.loot, icon:'anvil', msg:'Kurz te entrega tu encargo. «No la rompas el primer día.»'}); showNext(); return; }
+    if (name==='kurzgo') { const r = encargoClaim(S); if (!r.ok) return toast(r.why,'red'); closeSheet(); save(); render(); QUEUE.unshift({type:'room', loot:r.loot, icon:'anvil', msg:'Kurz te entrega tu encargo. «No la rompas el primer día.»'}); showNext(); return; }
     return _a72(name, v, el); }; }
 
 // ---- Forja del Refugio: cualquier pieza (equipada o no), con el color de su rareza ----
