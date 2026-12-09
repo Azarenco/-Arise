@@ -5048,7 +5048,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.4.2'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.4.3'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -8643,9 +8643,9 @@ document.addEventListener('change', e=>{ if (e.target.dataset.chg === 'shf3') { 
 { const _rss = refSlotSheet; refSlotSheet = function(id, i){ const h = _rss(id, i); return id !== 'forja' ? h : h.replace('Arma para el cuadro', 'Pieza para la Forja').replace('Aún no tienes armas en el inventario.', 'Aún no tienes piezas.'); }; }
 
 // ==== v7.3: Ilustraciones (retratos, taberna, regiones y destinos) ====
-// Las ilustraciones viven en la carpeta img/ del repositorio: img/t/ (ligeras, para listas y fondos) e img/ (alta calidad, para el Atlas)
+// Las ilustraciones viven en la carpeta img/ del repositorio: img/t_* (ligeras, para listas y fondos) e img/ (alta calidad, para el Atlas)
 const PIC_KEYS = new Set(["dst_abismo", "dst_acantilados", "dst_biblioteca", "dst_bosque", "dst_catacumbas", "dst_ciudadela", "dst_cripta", "dst_cueva", "dst_estrellas", "dst_fortaleza", "dst_grietap", "dst_mercsub", "dst_mina", "dst_nido", "dst_puerto", "dst_puesto", "dst_senda", "dst_templo", "dst_trono", "dst_tundra", "npc_aldric", "npc_bardo", "npc_brann", "npc_ciego", "npc_durga", "npc_ember", "npc_fenn", "npc_holt", "npc_hrolf", "npc_kurz", "npc_lys", "npc_maerwen", "npc_marisol", "npc_nerea", "npc_ossian", "npc_rook", "npc_samira", "npc_tobin", "npc_vesper", "npc_ysolde", "npc_zaira", "reg_brakar", "reg_kharadun", "reg_maher", "reg_sylvaren", "reg_taberna", "reg_ulmorth", "reg_velghar"]);
-function pic(k){ return PIC_KEYS.has(k) ? 'img/t/'+k+'.webp' : ''; }
+function pic(k){ return PIC_KEYS.has(k) ? 'img/t_'+k+'.webp' : ''; }
 function picHD(k){ return PIC_KEYS.has(k) ? 'img/'+k+'.webp' : ''; }
 // Retrato de un personaje (o su icono si no hay imagen)
 function face(id, fb){ const u = pic('npc_'+id); return u ? `<img class="face" src="${u}" alt="" draggable="false" loading="lazy" onerror="this.style.visibility='hidden'">` : ic(fb || (NPC[id]||{}).ic || 'scroll-unfurled'); }
