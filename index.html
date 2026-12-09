@@ -1565,6 +1565,37 @@ button.ptile{cursor:pointer}
 .flash{animation:flash73 1.3s ease}
 @keyframes flash73{0%,100%{box-shadow:none} 30%{box-shadow:0 0 0 2px var(--vio), 0 0 22px color-mix(in srgb, var(--vio) 60%, transparent)}}
 .dia-row p{text-align:left}
+/* v7.5: retratos de jefes */
+.bart.bimg .b-body{border-radius:50%}
+.b-pic{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:50%; box-shadow:0 0 0 2px color-mix(in srgb, var(--red) 75%, #fff), 0 0 14px color-mix(in srgb, var(--red) 65%, transparent)}
+.bart.bimg.big .b-pic{box-shadow:none; -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 56%, transparent 70.5%); mask-image:radial-gradient(circle at 50% 50%, #000 56%, transparent 70.5%)}
+.bart.bimg .b-hit{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.9), rgba(255,70,70,.5) 52%, transparent 70%); mix-blend-mode:screen}
+.bart.bimg.dead::after{content:""; position:absolute; left:14%; right:14%; top:49%; height:3px; background:linear-gradient(90deg, transparent, var(--red) 30%, #ffb3b3 50%, var(--red) 70%, transparent); transform:rotate(-34deg); box-shadow:0 0 10px var(--red); z-index:2}
+.bart.bimg.dead .b-body{opacity:.62}
+.shatter .bf-img{width:100%; height:100%; object-fit:cover; border-radius:50%}
+.bfig-p .bf-img{display:block; width:100%; height:100%; object-fit:cover; border-radius:50%}
+.evc-rw span img.bmini{position:absolute; left:6px; top:8px; width:20px; height:20px; border-radius:50%; object-fit:cover; box-shadow:0 0 0 1px #ff8a3d}
+.ban.bsq{display:block; aspect-ratio:1; max-height:58vh; background-position:center 30%; border:0; padding:0; cursor:zoom-in}
+.sheet .ban.bsq{width:calc(100% + 32px); margin:-18px -16px 8px}
+.ban.bsq.unk{position:relative; cursor:default; filter:blur(9px) brightness(.32) saturate(.6)}
+.ban.bsq.unk b{display:none}
+/* Bestiario estilo Atlas */
+.atl-t.bst{text-align:center}
+.atl-t.bst .ph{display:grid; place-items:center; aspect-ratio:1; color:var(--red)}
+.atl-t.bst .ph svg{width:48%; height:48%; filter:drop-shadow(0 0 6px color-mix(in srgb, var(--red) 60%, transparent))}
+.atl-t.bst.unk .ph{color:var(--tx3)} .atl-t.bst.unk .ph svg{opacity:.35; filter:none}
+.bst-w{display:block; aspect-ratio:1; overflow:hidden}
+.bst-w img{filter:blur(6px) brightness(.26) saturate(.5); transform:scale(1.12)}
+.bst-q{position:absolute; left:0; right:0; top:0; aspect-ratio:1; display:grid; place-items:center; font:700 22px var(--f-ep, inherit); color:rgba(232,214,168,.75); text-shadow:0 0 12px rgba(155,107,255,.7); pointer-events:none}
+.atl-t.bst.unk small{color:var(--tx3)}
+.bst-k{position:absolute; top:6px; right:6px; padding:1px 5px; border-radius:6px; background:rgba(5,7,14,.72); font-size:10px; color:var(--tx2)}
+.bst-k.al{color:#ff9a9a; border:1px solid rgba(255,90,90,.5)}
+.atl-t.bst.alive img{filter:saturate(.75)}
+.ptile{position:relative}
+.ptile .atl-new{z-index:2}
+.btn:has(.atl-cnt){position:relative}
+.go-boss .bport{flex:none}
+.bart.bimg:not(.big) .b-floor{display:none}
 </style>
 </head>
 <body>
@@ -3238,7 +3269,7 @@ function prepSheet(){
   const ws = wstart(today()); const b = battle(S, ws); const w = b && b.w;
   let gate = '';
   if (w && w.special!=='horda' && b.bosses.length) { const bo = BOSS[b.bosses[0].id]; const th = w.event ? EVENTS[w.event] : THEMES[w.theme];
-    gate = `<div class="win red" style="margin-top:8px"><div class="row"><div class="bport" style="width:56px; height:56px; flex:none">${bossArt(bo.ic)}</div><div style="min-width:0"><b class="rname" style="--rc:var(--tx)">${esc(bo.n)}</b>
+    gate = `<div class="win red" style="margin-top:8px"><div class="row"><div class="bport" style="width:56px; height:56px; flex:none">${bossArt(bo.ic,0,bo.id)}</div><div style="min-width:0"><b class="rname" style="--rc:var(--tx)">${esc(bo.n)}</b>
       <div class="tiny">${esc(th.n)} · débil a ${bo.weak||'nada'}${bo.resist?' · resiste '+bo.resist:''}${bo.trait?' · '+esc(TRAITS[bo.trait].n):''}</div></div></div></div>`; }
   const learned = RUNES.filter(R=>runeLevel(S,R.id)); const eq = S.runeEq||[];
   return `<h3>Preparación de la semana</h3><p class="small muted" style="margin:0">Se ha abierto una Grieta nueva. Elige las runas que te llevas: hoy los cambios son gratis; el resto de la semana tendrás 1 cambio de emergencia.</p>
@@ -3729,7 +3760,7 @@ function screenSantuario(){
     return `<button class="pod ${k>=1?'ready':''}" data-act="${k>=1?'hatch':'incinfo'}" data-v="${inc.uid}"><span class="pod-glass"></span>${eggSVG(inc.egg, k)}<span class="ring" style="--p:${k*100}%"></span><b>${esc(inc.ev?EVENTS[inc.ev].n:E.n)}</b><small>${k>=1?'¡Listo para eclosionar!':pr.cur+'/'+pr.need+' · '+esc(E.how)}</small></button>`; }).join('')}</div></section>`;
   html += ofrAltar();
   const fl = ['todo',...EGG_ORDER,'evento'];
-  html += `<section class="win"><div class="wh">${ic('locked-chest')}<h2>Redil</h2><button class="btn sm" data-act="codex">${ic('spell-book')}Codex · ${Object.keys(S.codex||{}).length}/${PETS.length}</button></div>
+  html += `<section class="win"><div class="wh">${ic('locked-chest')}<h2>Redil</h2><button class="btn sm" data-act="codex">${ic('spell-book')}Codex · ${Object.keys(S.codex||{}).filter(k=>!k.endsWith('*')).length}/${PETS.length}${newBubble(codexNew())}</button></div>
     <div class="field" style="margin:0 0 6px"><label for="sanf">Mostrar</label><select id="sanf" data-chg="sanf">${fl.map(f=>`<option value="${f}" ${SANF===f?'selected':''}>${f==='todo'?'Todos los huevos':f==='evento'?'Huevos de evento':esc(EGGS[f].n)}</option>`).join('')}</select></div>`;
   const eggs = S.eggs.filter(e=>SANF==='todo'||e.egg===SANF); const pets = S.pets.filter(p=>SANF==='todo'||PET[p.id].egg===SANF);
   html += eggs.length ? `<div class="tier-h"><h3>Huevos</h3><span class="tiny">${eggs.length}</span></div><div class="pgrid">${eggs.map(e=>`<button class="ptile" data-act="egg" data-v="${e.uid}">${eggSVG(e.egg,0)}<small>${esc(e.ev?EVENTS[e.ev].n:EGGS[e.egg].n)}</small></button>`).join('')}</div>` : '';
@@ -3906,7 +3937,7 @@ const lootTxt = L => [L.gold?ic('two-coins')+nf(L.gold):'', L.ess?ic('chemical-d
 function gateOpenHTML(ws){
   const w = S.weeks[ws]; const b = battle(S, ws); const th = w.event ? EVENTS[w.event] : w.theme ? THEMES[w.theme] : null;
   const bosses = (b ? b.bosses : []).map(x=>{ const B = BOSS[x.id]; const m = bossMods(x.id);
-    return `<div class="go-boss"><div class="bport" style="width:76px; height:76px">${bossArt(B.ic)}</div><div style="text-align:left; min-width:0"><b>${esc(B.n)}${x.fug?' · Fugado':''}${x.rez?' · Rezagado':''}</b>
+    return `<div class="go-boss"><div class="bport" style="width:76px; height:76px">${bossArt(B.ic,0,B.id)}</div><div style="text-align:left; min-width:0"><b>${esc(B.n)}${x.fug?' · Fugado':''}${x.rez?' · Rezagado':''}</b>
       <small>${x.rez?`Jefe de rango ${RANKS[B.rank]} que se te escapó · con fuerza de rango ${RANKS[w.rank]}`:`Rango ${B.rank>=0?RANKS[B.rank]:'Evento'}`} · ${nf(x.hp)} de vida</small>
       <div class="chips" style="margin-top:4px">${B.weak?`<span class="chip" style="color:var(--ok)">Débil a ${B.weak}</span>`:''}${m.res?`<span class="chip" style="color:var(--red)">Resiste ${m.res}</span>`:''}${m.tr?`<span class="chip" style="color:var(--gold)">${TRAIT_N[m.tr]}</span>`:''}</div></div></div>`; }).join('');
   const sp = w.special && SPECIALS[w.special];
@@ -5048,7 +5079,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.4.3'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.5.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -5174,7 +5205,7 @@ function bossStrip(d){
     return `<div class="bstrip" id="bstrip"><div class="bport">${bossArt('tentacles-skull')}</div><div class="binfo"><b>Grieta de Horda</b><div class="hp"><i style="width:${n/7*100}%"></i><span>${n} / 7 salas</span></div></div></div>`; }
   const hide = w.special==='laberinto' && dow(today())<4 && wstart(today())===ws;
   return `<div class="bstrip" id="bstrip" data-act="tab" data-v="puerta">${b.bosses.map(x=>{ const bo = BOSS[x.id]; const left = Math.max(0, x.hp - x.dmg);
-    return `<div class="bport">${bossArt(bo.ic, x.dead)}</div><div class="binfo"><b>${esc(bo.n)}${x.fug?' · Fugado':''}${x.rez?' · Rezagado':''}</b>
+    return `<div class="bport">${bossArt(bo.ic, x.dead, bo.id)}</div><div class="binfo"><b>${esc(bo.n)}${x.fug?' · Fugado':''}${x.rez?' · Rezagado':''}</b>
       <div class="hp seg10"><i class="lag" style="width:${hide?100:left/x.hp*100}%"></i><i style="width:${hide?100:left/x.hp*100}%"></i><span>${hide?'???':x.dead?'Derrotado':nf(left)+' / '+nf(x.hp)}</span></div></div>`; }).join('')}</div>`;
 }
 function hoyTabs(){
@@ -5327,7 +5358,7 @@ function screenPuerta(){
     const rk = bo.rank<0 ? w.rank : bo.rank;
     const portalCls = (ev ? 'goldg' : w.special==='dorada' ? 'goldg' : main.fug ? 'redg' : '') + (b.allDead ? ' dead' : '');
     html += `<section class="gate"><div class="portal ${portalCls}"><div class="ring r3"></div><div class="ring"></div><div class="ring r2"></div><div class="core"></div><div class="swirl"></div>
-      <div class="boss-stage" id="bigboss" data-act="bossinfo" data-v="${bo.id}">${bossArt(bo.ic, b.allDead)}</div>${embers(16)}</div>
+      <div class="boss-stage" id="bigboss" data-act="bossinfo" data-v="${bo.id}">${bossArt(bo.ic, b.allDead, bo.id, 1)}</div>${embers(16)}</div>
       <div class="gate-meta">
         <div class="row" style="justify-content:center"><span class="rk-pill" style="--rk:${RANK_C[rk]}"><span>${RANKS[rk]}</span></span><span class="muted small">${ev?esc(ev.n):esc(th.n)}${sp?' · '+esc(sp.n):''}${main.fug?' · Jefe Fugado':''}${main.asc?' · Ascendido '+main.asc:''}</span></div>
         <h2 class="boss-name">${esc(bo.n)}</h2>
@@ -5394,7 +5425,7 @@ function screenCronica(){
   const last = sums.slice(0,12).reverse();
   const col = x => x.result==='muerto' ? 'var(--gold)' : x.result==='escapo' ? 'var(--red)' : x.result==='horda' ? 'var(--vio)' : 'var(--sys)';
   let h = `<div class="sys-title"><h1>Crónica del Cazador</h1></div>
-  <section class="win"><div class="wh">${ic('histogram')}<h2 class="h2-2l">Evolución<br>semanal</h2><button class="btn sm" data-act="bestiary">${ic('book-cover')}Bestiario <b class="cnt">${bestCount()}</b></button></div><div class="chron-stats">
+  <section class="win"><div class="wh">${ic('histogram')}<h2 class="h2-2l">Evolución<br>semanal</h2><button class="btn sm" data-act="bestiary">${ic('book-cover')}Bestiario <b class="cnt">${bestCount()}</b>${newBubble(bestNew())}</button></div><div class="chron-stats">
     <div><b>${sums.length}</b><small>${sums.length===1?'semana':'semanas'}</small></div><div><b>${kills}</b><small>jefes derrotados</small></div>
     <div><b>${perf}</b><small>${perf===1?'semana perfecta':'semanas perfectas'}</small></div><div><b>${avg===null?'—':avg+' %'}</b><small>media cerrada</small></div></div>
     <div class="chron-chart" role="img" aria-label="Cumplimiento de las últimas semanas">${last.map(x=>`<div class="cbar"><span class="cv">${x.pct}%</span><i style="height:${Math.max(4,x.pct)}%; background:${col(x)}; box-shadow:0 0 10px ${col(x)}"></i><small>${shortWeek(x.ws)}</small></div>`).join('')}</div>
@@ -5406,7 +5437,7 @@ function screenCronica(){
     else if (!shownClosed && x.result!=='curso') { shownClosed = true; h += `<div class="sec-h" style="color:#4fd2c8">${ic('scroll-unfurled')} Grietas cerradas</div>`; } const th = w.event ? EVENTS[w.event] : THEMES[w.theme] || THEMES.gris; const bo = w.bosses[0] && BOSS[w.bosses[0].id];
     const res = x.result==='muerto' ? `<span class="chip" style="color:var(--gold)">Derrotado el ${DOWN[dparse(x.deadOn).getDay()]}</span>` : x.result==='escapo' ? `<span class="chip" style="color:var(--red)">Escapó</span>` : x.result==='horda' ? `<span class="chip" style="color:var(--vio)">Horda</span>` : `<span class="chip" style="color:var(--sys)">En curso</span>`;
     h += `<section class="win chron ${x.result}"><div class="row" style="align-items:flex-start">
-      <div class="cport">${bossArt(bo?bo.ic:'tentacles-skull', x.result==='muerto'||x.result==='escapo')}</div>
+      <div class="cport">${bossArt(bo?bo.ic:'tentacles-skull', x.result==='muerto'||x.result==='escapo', bo&&bo.id)}</div>
       <div style="flex:1; min-width:0"><div class="spread"><b class="small">${weekLabel(x.ws)}</b>${x.perfect?'<span class="chip" style="color:var(--gold)">Perfecta</span>':''}</div>
         <div class="rname" style="--rc:var(--tx); font-size:15px">${bo?esc(bo.n):'Grieta de Horda'}${w.bosses.length>1?' y otro':''}</div>
         <div class="tiny">${esc(th.n)}${w.special&&SPECIALS[w.special]?' · '+esc(SPECIALS[w.special].n):''}${w.bosses[0]&&w.bosses[0].fug?' · Jefe Fugado':''}</div>
@@ -5429,7 +5460,7 @@ function bestiarySheet(){
 }
 function bossInfoSheet(id, back){
   const b = BOSS[id]; const k = S.kills[id]; const it = ITEMS[b.item];
-  return `<div style="text-align:center"><div class="boss-fig" style="--pc:var(--red); width:150px; margin:0 auto; ${k?'':'opacity:.4'}">${ic(b.ic)}</div>
+  return `<div style="text-align:center">${bossBan(b,k)}
     <h3>${k||curRank(S)>=b.rank?esc(b.n):'???'}</h3><p class="small muted">${b.rank>=0?'Rango '+RANKS[b.rank]:'Jefe de evento'} · Débil a ${b.weak||'nada'}${b.resist?' · Resiste '+b.resist:''} · Derrotado ${k||0} ${k===1?'vez':'veces'}</p>${b.trait?`<p class="small"><b>${esc(TRAITS[b.trait].n)}:</b> <span class="muted">${esc(TRAITS[b.trait].d)}</span></p>`:''}</div>
     <div class="win"><div class="row"><div class="it r-${it.r}" style="width:56px">${ic(itemIcon(it))}</div><div><b class="rname" style="--rc:var(--c-${it.r})">${esc(it.n)}</b><div class="tiny">${RAR_INFO[it.r].n} · ${SLOT_N[it.slot]} · ${it.cls?CLASSES[it.cls].n:'Todas las clases'}</div><div class="small muted">${esc(it.d)}</div></div></div></div>
     ${back?`<button class="btn wide" data-act="bestiary">← Volver al Bestiario</button>`:''}`;
@@ -5673,9 +5704,9 @@ function showNext(){
   else if (e.type==='rank') { pushLog(S, 'Rango '+RANKS[e.rank]+'.'); cine(`<div class="emblem" style="--rk:${RANK_C[e.rank]}; width:120px; height:134px; margin:0 auto">${HEX}<b style="font-size:62px">${RANKS[e.rank]}</b></div><div class="sysmsg" style="margin-top:16px">Has ascendido a cazador de rango ${RANKS[e.rank]}. Las Grietas serán más duras… y el botín, mejor.</div>${lootCards(e.loot)}`, {color:'gold', n:120}); }
   else if (e.type==='boss') { const b = BOSS[e.w.bosses[0].id]; pushLog(S, 'Derrotaste a '+b.n+'.');
     const shards = [...Array(8)].map((_,i)=>{ const a = i/8*Math.PI*2; const poly = `polygon(50% 50%, ${50+70*Math.cos(a)}% ${50+70*Math.sin(a)}%, ${50+70*Math.cos(a+Math.PI/4)}% ${50+70*Math.sin(a+Math.PI/4)}%)`;
-      return `<div class="p" style="clip-path:${poly}; --dx:${Math.round(Math.cos(a+0.4)*160)}px; --dy:${Math.round(Math.sin(a+0.4)*160)}px; --rot:${Math.round((Math.random()-.5)*120)}deg">${ic(b.ic)}</div>`; }).join('');
+      return `<div class="p" style="clip-path:${poly}; --dx:${Math.round(Math.cos(a+0.4)*160)}px; --dy:${Math.round(Math.sin(a+0.4)*160)}px; --rot:${Math.round((Math.random()-.5)*120)}deg">${bossFace(b)}</div>`; }).join('');
     cine(`<div class="shatter">${shards}</div><div class="big-num red" style="font-size:34px; margin-top:4px">Grieta conquistada</div><div class="sysmsg" style="margin-top:16px">Has derrotado a ${esc(b.n)}${e.w.bosses.length>1?' y a su compañero':''}.</div>${lootCards(e.loot)}`, {color:'red', n:160}); }
-  else if (e.type==='fug') { const b = BOSS[e.boss]; cine(`<div class="boss-fig" style="--pc:var(--red); width:150px; margin:0 auto">${ic(b.ic)}</div><div class="big-num red" style="font-size:34px">Ruptura de Mazmorra</div><div class="sysmsg" style="margin-top:16px">${esc(b.n)} ha escapado. Esta semana aparece como Jefe Fugado: un 50 % más de vida y botín doble.</div>`, {color:'red', n:60}); }
+  else if (e.type==='fug') { const b = BOSS[e.boss]; cine(`${bossFig(b)}<div class="big-num red" style="font-size:34px">Ruptura de Mazmorra</div><div class="sysmsg" style="margin-top:16px">${esc(b.n)} ha escapado. Esta semana aparece como Jefe Fugado: un 50 % más de vida y botín doble.</div>`, {color:'red', n:60}); }
   else if (e.type==='perfect') { pushLog(S, 'Semana perfecta.'); cine(`<div class="big-num gold" style="font-size:40px">Semana perfecta</div><div class="sysmsg" style="margin-top:16px">Has cumplido el 100 % de la semana.</div>${lootCards(e.loot)}`, {color:'gold', n:120}); }
   else if (e.type==='room') { cine(`<div style="font-size:90px; color:var(--gold); filter:drop-shadow(0 0 20px var(--gold)); display:inline-block">${ic(e.icon||'open-treasure-chest')}</div><div class="sysmsg">${esc(e.msg||'Cofre de sala abierto.')}</div>${lootCards(e.loot)}`, {color:'gold', n:50}); }
   else if (e.type==='arise') { const [n,form,icn] = SHADOWS[e.hid]; pushLog(S, 'Sombra extraída: '+n+'.');
@@ -7556,7 +7587,7 @@ function eventCal(){ const n = nextEvent(); if (!n) return ''; const E = EVENTS[
   return `<div class="evcal">${C ? `<p class="tiny evnow">${ic(C.ic)} Ahora mismo: <b>${esc(C.n)}</b> · ${esc(C.d)}</p>` : ''}
     <div class="evc-h"><span class="evc-ic">${ic(E.ic)}</span><div><small>${n.days===0?'Empieza hoy':`Faltan ${n.days} ${n.days===1?'día':'días'}`} · ${esc(dLabel(n.ws))}</small><b>${esc(E.n)}</b></div></div>
     <p class="small evc-d">${esc(E.d)}</p>
-    <div class="evc-rw">${B?`<span>${ic(B.ic||'crossed-swords')}<em>Jefe</em>${esc(B.n)}</span>`:''}${P?`<span>${ic(P.ic||'paw-heart')}<em>Mascota</em>${esc(P.n)}</span>`:''}${R?`<span>${ic('rune-stone')}<em>Runa</em>${esc(R.n)}</span>`:''}<span>${ic('laurel-crown')}<em>Título</em>${esc(E.title)}</span></div></div>`; }
+    <div class="evc-rw">${B?`<span>${bossMini(B)}<em>Jefe</em>${esc(B.n)}</span>`:''}${P?`<span>${ic(P.ic||'paw-heart')}<em>Mascota</em>${esc(P.n)}</span>`:''}${R?`<span>${ic('rune-stone')}<em>Runa</em>${esc(R.n)}</span>`:''}<span>${ic('laurel-crown')}<em>Título</em>${esc(E.title)}</span></div></div>`; }
 { const _t = tablon; tablon = function(){ const h = _t(); const cal = eventCal(); return cal ? h.replace(/<\/section>\s*$/, cal + '</section>') : h; }; }
 
 // ---- Refugio que evoluciona: una ilustración por nivel (0 = ruinas) ----
@@ -8744,7 +8775,7 @@ function atlasInit(s){ if (!s.atlas) s.atlas = {hb:{}, v:{}}; s.atlas.hb = s.atl
 { const _hb = heroBn; heroBn = function(img, title, sub, pos){ try { const k = HB_KEY.get(img); if (k && S) atlasInit(S).hb[k] = 1; } catch(e) {} return _hb(img, title, sub, pos); }; }
 
 const ATLAS_CAT = [['hb','Cabeceras','scroll-unfurled'],['ref','Refugio','castle'],['npc','Personajes','shaking-hands'],['reg','Regiones','treasure-map'],['dst','Destinos','compass'],['tw','Torre','stone-tower']];
-const HB_N = {dia_m:['Día · mañana','Abre el Día entre las 8 y las 16 h'], dia_t:['Día · tarde','Abre el Día entre las 16 y las 21 h'], dia_n:['Día · noche','Abre el Día entre las 21 y las 8 h'], semana:['Semana','Visita la pestaña Semana'], semanal:['La Grieta','Visita la Grieta semanal'], roja:['Puerta Roja','Visita la Puerta Roja'], cronica:['Crónica','Visita la Crónica'], campana:['Campaña','Visita la Campaña'], cuartel:['Cuartel','Visita el Cuartel'], sombras:['Tu ejército','Visita tus Sombras'], exped:['Expediciones','Visita las Expediciones'], santuario:['Santuario','Visita el Santuario'], refugio:['Refugio del Cazador','Visita el Refugio'], favor:['Favor','Visita el Favor'], armeria:['Armería','Visita la Armería'], stats:['Estadísticas','Visita las Estadísticas'], runas:['Runas','Visita las Runas'], bazar:['Bazar','Visita el Bazar'], bolsa:['Bolsa','Visita la Bolsa']};
+const HB_N = {dia_m:['Día · mañana','Abre el Día entre las 8 y las 16 h'], dia_t:['Día · tarde','Abre el Día entre las 16 y las 21 h'], dia_n:['Día · noche','Abre el Día entre las 21 y las 8 h'], semana:['Semana','Visita la pestaña Semana'], semanal:['La Grieta','Visita la Grieta semanal'], roja:['Puerta Roja','Visita la Puerta Roja'], cronica:['Crónica','Visita la Crónica'], campana:['Campaña','Visita la Campaña'], cuartel:['Cuartel','Visita el Cuartel en Misiones'], sombras:['Tu ejército','Visita tus Sombras'], exped:['Expediciones','Visita las Expediciones'], santuario:['Santuario','Visita el Santuario'], refugio:['Refugio del Cazador','Visita el Refugio'], favor:['Favor','Visita el Favor'], armeria:['Armería','Visita la Armería'], stats:['Estadísticas','Visita las Estadísticas'], runas:['Runas','Visita las Runas'], bazar:['Bazar','Visita el Bazar'], bolsa:['Bolsa','Visita la Bolsa']};
 const ROMAN6 = ['en ruinas','nivel I','nivel II','nivel III','nivel IV','nivel V'];
 
 function atlasList(s){ const A = atlasInit(s), L = [];
@@ -8820,6 +8851,10 @@ function bestCount(){ try { const evs = Object.values(EVENTS); const kb = BOSSES
     if (name==='atlview') { openSheet(atlasView(v)); return; }
     if (name==='atlbg') { S.atlasBg = S.atlasBg === v ? null : v; save(); openSheet(atlasView(v)); toast(S.atlasBg ? '<b>Atlas</b> Nuevo fondo para tu Perfil.' : '<b>Atlas</b> Fondo del Perfil quitado.', 'vio'); return; }
     return _a74(name, v, el); }; }
+
+// v7.4.4: cabeceras que no pasan por heroBn (la Grieta semanal va de fondo; el Cuartel no tiene cabecera propia)
+{ const _sp = screenPuerta; screenPuerta = function(){ const h = _sp(); try { if (GATET==='puerta') atlasInit(S).hb.semanal = 1; } catch(e) {} return h; }; }
+{ const _sh = screenHoy; screenHoy = function(){ const h = _sh(); try { if (HOYT==='cuartel') atlasInit(S).hb.cuartel = 1; } catch(e) {} return h; }; }
 Object.assign(ICONS,{"lightning-storm":"M386.97 17.688c-.678 24.347-8.144 49.282-22.19 71.843c-37.465 60.192-112.748 86.84-181.874 69.907c5.208-2.31 10.233-4.83 15.03-7.593c39.057-22.5 57.284-55.454 54.314-91.688c-7.388 21.814-24.62 41.314-50.22 56.063c-48.047 27.68-118.01 31.687-187.468 16.936v37.375c41.04 8.176 82.086 9.6 118.563 3.47c.365.25.726.503 1.094.75l.093-.03l3.28 2.124c32.687 21.385 79.955 25.336 123.75 16.28c43.797-9.054 83.514-31.274 101.126-57.343l4-5.905l6.75 2.28c39.1 13.354 75.938 17.096 119.06 14.94c.718-.056 1.442-.098 2.158-.157v-39.125c-36.865 3.595-75.212.762-111.407-9.032c9.5-26.66 10.5-54.67 3.94-81.093zM323.75 191.28c-17.796 9.052-37.843 15.86-58.625 20.157c-31.336 6.48-64.594 7.087-94.688-.53L251.28 305l-93.06 20.375L457.874 495.97L348.53 319.936l58.064-14.968l-82.844-113.69z","raining":"M305 19.438c-46.49 0-85.118 32.184-95.844 75.374l-4.656 18.75l-11.813-15.28C179.864 81.69 160.21 70.75 137.844 70.75c-38.486 0-69.97 31.515-69.97 70.063c0 6.083 1.424 12.16 3.314 18.812l2.937 10.406l-10.688 1.44c-24.95 3.297-44.374 24.6-44.374 50.56c0 28.264 22.848 51.126 51.062 51.126c18.228 0 34.287-9.818 43.313-24.28l6.968-11.157l8.22 10.218c15.42 19.07 38.945 31.343 65.343 31.343c30.613 0 56.55-16.175 71.31-40.686l7.94-13.188l8.03 13.156c8.978 14.675 24.76 24.22 43.28 24.22c14.95 0 28.317-6.327 37.626-16.5l6.47-7.063l6.905 6.624c12.575 12.055 29.132 19.375 47.845 19.375c38.486 0 69.938-31.485 69.938-70.033c0-38.547-31.365-69.468-69.938-69.468c-2.974 0-5.754.17-8.625.53l-10.375 1.313l-.125-10.47c-.61-54.307-44.804-97.656-99.25-97.656zm42.47 258.125a69.6 69.6 0 0 1-18.345 3.75l7.594 26.625l17.874-5.375l-7.125-25zm-213.158 1.125l10.063 35.25l17.875-5.344l-4.97-17.438c-8.218-3.173-15.918-7.404-22.968-12.47zm263 1.25l14.125 49.5l17.875-5.344l-11.5-40.375c-7.104-.45-13.97-1.733-20.5-3.783zm-309.125 9.468a68 68 0 0 1-18.062 2.438c-.22 0-.436-.03-.656-.03l11.81 41.467l17.876-5.374l-10.97-38.5zm131.97 5.125a100.7 100.7 0 0 1-18.532 3.126l8.97 31.438l17.874-5.375l-8.314-29.19zm70.624 7.064l-17.905 5.375l16.313 57.217l17.906-5.375l-16.313-57.218zM366.72 345l-17.908 5.375l10.063 35.313l17.906-5.375zm-192.345 6.03l-17.906 5.376l9 31.53l17.874-5.373l-8.97-31.532zm66.22 15.126l-17.907 5.375l16.937 59.44l17.906-5.376zm200.843.375l-17.907 5.376l12.19 42.656l17.874-5.375l-12.156-42.656zm-330.157 3.814l-17.905 5.375l14.47 50.75l17.905-5.376l-14.47-50.75zm207.907 30.937l-17.875 5.345l15.875 55.688l17.875-5.375l-15.875-55.657zm69.688 21.47l-17.906 5.375l8.592 30.188l17.938-5.375l-8.625-30.188zM195.47 425l-17.907 5.375l9.03 31.688l17.907-5.375zm270.25 26.625L447.81 457l10.5 36.844h19.438l-12.03-42.22zM137.843 463.53l-17.875 5.376l7.093 24.938H146.5l-8.656-30.313zm131.78 4.5l-17.874 5.376l5.813 20.438H277l-7.375-25.813z","sun-cloud":"M383.215 71.94a96 96 0 0 0-96 96a96 96 0 0 0 8.484 39.17q3.739-.163 7.503-.17h.011c34.226.002 65.356 9.18 88.478 24.636c10.776 7.204 19.885 15.916 26.54 25.738a96 96 0 0 0 60.982-89.373a96 96 0 0 0-96-96zM154.662 179.845c-47.352.003-85.174 36.46-85.178 81.19v.007a77.7 77.7 0 0 0 3.162 21.86l2.788 9.477l-9.698 1.894c-13.05 2.55-23.76 7.818-30.85 14.125c-7.087 6.303-10.49 13.255-10.5 20.293v.003c.002 8.806 5.325 17.41 15.807 24.398s25.778 11.695 42.832 11.697c8.47-.017 16.842-1.206 24.483-3.443l4.605-1.35l3.686 3.072c17.088 14.243 49.872 24.26 85.2 24.27c14.3-.024 28.434-1.62 41.37-4.64l7.33-1.714l2.982 6.91c8.13 18.84 35.242 34.145 67.123 34.17c20.066-.003 38.075-5.86 50.593-14.742c12.492-8.862 19.286-20.168 19.317-32.172q-.018-.502-.05-1.007l-.7-10.11l10.12.495c3.337.164 6.696.252 10.06.26c23.21-.002 44.206-3.737 58.597-9.3c7.198-2.783 12.702-6.056 15.924-9c3.216-2.94 3.942-4.99 3.945-6.514c-.004-1.374-.584-3.16-3.215-5.794c-2.637-2.64-7.215-5.67-13.352-8.352c-12.275-5.363-30.592-9.408-51.623-10.412l-10.803-.516l2.47-10.53a44.5 44.5 0 0 0 1.18-9.555c-.023-18.135-10.99-35.177-30.578-48.27c-19.606-13.107-47.5-21.598-78.475-21.6c-20.483.028-40.557 3.834-57.793 10.85l-8.252 3.36l-3.443-8.216c-12.866-30.71-44.097-51.07-79.06-51.09h-.005z","sunrise":"M259.375 16.25c-132.32 0-239.78 107.46-239.78 239.78s107.46 239.783 239.78 239.783s239.78-107.462 239.78-239.782s-107.46-239.78-239.78-239.78zm33.5 20.406c26.563 4.015 51.57 12.708 74.156 25.25L308.907 209.03c-14.573-7.215-30.96-11.344-48.312-11.53zm-67.72.094l23.97 161.22c-17.2 1.56-33.28 6.986-47.313 15.436l-51-151a220.4 220.4 0 0 1 74.344-25.656zm193.25 64.5c17.683 18.164 32.28 39.32 42.94 62.688l-107.658 85.468a111.7 111.7 0 0 0-34.968-34.875l99.686-113.28zm-319.092 1.063L192.5 219.686a111.7 111.7 0 0 0-32.063 37.75L56.5 166c10.527-23.725 25.082-45.226 42.813-63.688zm378.75 115.906a224 224 0 0 1 3.218 37.81c0 11.49-.882 22.768-2.56 33.783l-107.876 16.062a111.2 111.2 0 0 0-12-47.375l119.22-40.28zM40.25 221.093l115.844 45.75a111.3 111.3 0 0 0-8.188 39l-107.844-16.03A224 224 0 0 1 37.5 256.03c0-11.89.954-23.554 2.75-34.936zm130.563 89.53h177.125L467 334.532c-31.674 83.843-112.62 143.376-207.625 143.376c-95.018 0-175.968-59.548-207.625-143.406l119.063-23.875z","heraldic-sun":"M256.6 20.4c24.7 54-45.4 65.3-41 125.6l-43.4-39.6l14.8 67.2l-65.8-23.7l39.5 56.3l-69.79 3.3l55.69 35.4c-55.37 26.2-75.96-35-126.21 10.5c54.04-24.7 65.33 45.4 125.61 41l-39.6 43.4l67.2-14.8l-23.7 65.8l56.3-39.5l3.3 69.7l35.4-55.6c26.2 55.6-35 75.6 10.5 126.6c-24.7-54 45.4-66 41-126l43.4 40l-14.8-67.6l65.8 23.7l-39.5-56.3l69.8-3.3l-55.7-35.4c55.4-26.2 76 35 126.2-10.5c-54 24.7-65.3-45.4-125.5-41l39.5-43.4l-67.2 14.8l23.7-65.8l-56.3 39.5l-3.3-69.8l-35.4 55.7c-26.2-55.4 35-76-10.5-126.2m-.6 134.1c56 0 101.5 45.5 101.5 101.5S312 357.5 256 357.5S154.5 312 154.5 256S200 154.5 256 154.5m0 20.8c-44.5 0-80.7 36.2-80.7 80.7s36.2 80.7 80.7 80.7s80.7-36.2 80.7-80.7s-36.2-80.7-80.7-80.7m-35.6 33.6c18.1-.3 35.6 12.3 35.6 29.6V295l-18.6-6.5s29.5-70.3-17.7-70.3c-18.6 0-30.8 9.5-30.8 9.5c7.9-13 19.8-18.6 31.5-18.8m-2.1 19.3c10.1-.1 19.9 4.6 22.9 17.2h-12.5c.3.7.5 1.5.5 2.3c0 4.6-5.7 8.3-12.8 8.3c-7 0-12.7-3.7-12.7-8.3c0-.8.2-1.6.5-2.3h-12.5c0-8.2 10.7-15.4 22.2-16.9zm75.4 0c13.1.1 26.6 8 26.6 17.2h-12.5c.3.7.5 1.5.5 2.3c0 4.6-5.7 8.3-12.7 8.3c-7.1 0-12.8-3.7-12.8-8.3c0-.8.2-1.6.5-2.3h-12.5c2.7-11.7 11.4-16.6 20.8-17.1zm-44.8 76.7c2.2 0 4.4.7 7.1 3c8.5-7.4 12.7 1.4 26.8 1.4c0 0-10.6 8.6-26.8 8.6s-26.8-8.6-26.8-8.6c9.7 0 14.7-4.2 19.7-4.4","quill-ink":"M496.938 14.063c-95.14 3.496-172.297 24.08-231.282 55.812l-29.47 49.28l-4.967-28.093c-10.535 7.402-20.314 15.222-29.314 23.407l-14.687 45.06l-5.032-25.155c-40.65 45.507-60.41 99.864-58.938 155.906c47.273-93.667 132.404-172.727 211.97-221.155l9.717 15.97c-75.312 45.838-156.387 121.202-202.187 208.25h12.156c19.78-12.02 39.16-26.858 58.406-43.44l-30.28 1.595l54.218-23.094c46.875-43.637 93.465-94.974 143.313-138.28l-24.47-5.19l56.5-21.03c26.853-20.485 54.8-37.844 84.344-49.843zM59.53 312.03v30.408H194V312.03zm20.376 49.095L47.25 389.813L24.97 474.78l14.53 15.876h177.22l14.56-15.875L209 389.814l-30.906-28.688H79.906z"});
 // ==== v7.4.1: Diario del Cazador (el cielo del día y una línea opcional) ====
 const CIELO = [['lightning-storm','Tormenta','#ff6b6b'],['raining','Lluvia','#6fa8ff'],['sun-cloud','Nublado','#aab3c5'],['sunrise','Claros','#7fe0ff'],['heraldic-sun','Radiante','#f5c84c']];
@@ -8870,6 +8905,72 @@ function diarioAllSheet(){ const D = diaInit(S); const ks = Object.keys(D).sort(
 // Colores de sección: Evolución semanal vuelve a su azul; el Diario, color cielo
 Object.assign(SEC_C, {'Evoluciónsemanal':'azul', 'Diario del Cazador':'#7fe0ff'});
 
+// ==== v7.5: Retratos de los 62 jefes, Bestiario estilo Atlas, burbujas de «Nuevos» ====
+for (const b of BOSSES) PIC_KEYS.add('boss_'+b.id);
+const bPic = id => pic('boss_'+id), bPicHD = id => picHD('boss_'+id);
+// Visto = derrotado alguna vez o ya te lo has encontrado en una Grieta (semana actual o pasadas)
+function bossMet(s, id){ if ((s.kills||{})[id]) return true; const cur = wstart(today());
+  for (const [ws, w] of Object.entries(s.weeks||{})) if (ws <= cur && (w.bosses||[]).some(b=>b.id===id)) return true; return false; }
+// Colecciones vistas (para la burbuja de «Nuevos»). El Codex arranca con lo que ya tenías marcado como visto.
+function colInit(s){ if (!s.colv) s.colv = {b:{}, p:Object.fromEntries(Object.keys(s.codex||{}).filter(k=>!k.endsWith('*')).map(k=>[k,1]))};
+  s.colv.b = s.colv.b || {}; s.colv.p = s.colv.p || {}; return s.colv; }
+const BOSS_ALL = () => [...BOSSES.filter(b=>b.rank>=0).sort((a,b)=>a.rank-b.rank), ...Object.values(EVENTS).map(e=>BOSS[e.boss]).filter(Boolean)];
+function bestNew(){ try { const C = colInit(S); return BOSS_ALL().filter(b=>bossMet(S,b.id) && !C.b[b.id]).length; } catch(e) { return 0; } }
+function codexNew(){ try { const C = colInit(S); return PETS.filter(p=>S.codex && S.codex[p.id] && !C.p[p.id]).length; } catch(e) { return 0; } }
+const newBubble = n => n ? `<i class="atl-cnt">${n}</i>` : '';
+function markBoss(id){ const C = colInit(S); let ch = false; if (!C.b[id]) { C.b[id] = 1; ch = true; } const A = atlasInit(S); if (!A.v['boss_'+id]) { A.v['boss_'+id] = 1; ch = true; } if (ch) save(); }
+
+// Retrato vivo: mismas animaciones que el monigote (respira, golpe, tajo, muerto en gris)
+{ const _ba = bossArt; bossArt = function(icn, dead, id, hd){ const u = id && (hd ? bPicHD(id) : bPic(id)); if (!u) return _ba(icn, dead);
+  return `<div class="bart bimg ${hd?'big':''} ${dead?'dead':''}"><div class="b-aura"></div><div class="b-floor"></div><div class="b-body"><img class="b-pic b-main" src="${u}" alt="" draggable="false" decoding="async"><i class="b-hit"></i></div><div class="b-slash"></div></div>`; }; }
+function bossFace(b){ const u = b && bPicHD(b.id); return u ? `<img class="bf-img" src="${u}" alt="" draggable="false">` : ic(b.ic); }
+function bossFig(b){ const u = b && bPicHD(b.id); return u ? `<div class="boss-fig bfig-p" style="--pc:var(--red); width:170px; margin:0 auto"><img class="bf-img" src="${u}" alt=""></div>` : `<div class="boss-fig" style="--pc:var(--red); width:150px; margin:0 auto">${ic(b.ic)}</div>`; }
+function bossMini(B){ const u = B && bPic(B.id); return u ? `<img class="ic bmini" src="${u}" alt="" loading="lazy">` : ic(B.ic||'crossed-swords'); }
+function bossBan(b, k){ const met = bossMet(S, b.id); const u = met ? bPicHD(b.id) : bPic(b.id);
+  if (!u) return `<div class="boss-fig" style="width:150px; --pc:var(--red); margin:0 auto; ${k?'':'opacity:.4'}">${ic(b.ic)}</div>`;
+  return met ? `<button class="ban bsq" style="--img:url(${u})" data-act="atlview" data-v="boss_${b.id}" aria-label="Ver la ilustración a pantalla completa"></button>` : `<div class="ban bsq unk" style="--img:url(${u})"><b>???</b></div>`; }
+{ const _bi = bossInfoSheet; bossInfoSheet = function(id, back){ try { if (bossMet(S, id)) markBoss(id); } catch(e) {} return _bi(id, back); }; }
+
+// Bestiario con el estilo del Atlas: pestañas por rango, retratos y «Nuevo»
+let BESTC = null;
+function bestiaryCats(){ const k = mobKillsBy(S); return [...[0,1,2,3,4,5].map(r=>({c:String(r), n:'Rango '+RANKS[r], list:BOSSES.filter(b=>b.rank===r)})),
+  {c:'ev', n:'Eventos', list:Object.values(EVENTS).map(e=>BOSS[e.boss]).filter(Boolean)}, {c:'mob', n:'Monstruos', mobs:k}]; }
+bestiarySheet = function(){ FIRM_CTX = 'best'; const C = colInit(S); const cats = bestiaryCats(); const all = BOSS_ALL();
+  const kill = all.filter(b=>S.kills[b.id]).length;
+  const nw = c => c.list ? c.list.filter(b=>bossMet(S,b.id) && !C.b[b.id]).length : 0;
+  if (!BESTC || !cats.some(c=>c.c===BESTC)) BESTC = (cats.find(c=>nw(c)) || cats[Math.min(5, Math.max(0, curRank(S)))]).c;
+  const cur = cats.find(c=>c.c===BESTC);
+  let grid;
+  if (cur.c === 'mob') grid = MINIONS.map((m,i)=>{ const x = cur.mobs[m[0]];
+    return `<button class="atl-t bst mob ${x?'':'unk'}" data-act="mobinfo" data-v="${i}"><span class="ph">${ic(m[1])}</span>${x?`<span class="bst-k">×${x}</span>`:''}<small>${x?esc(m[0]):'???'}</small></button>`; }).join('');
+  else grid = cur.list.map(b=>{ const k = S.kills[b.id], met = bossMet(S, b.id), u = bPic(b.id); const ev = b.rank < 0 ? Object.values(EVENTS).find(e=>e.boss===b.id) : null;
+    if (!met) return `<button class="atl-t bst unk" data-act="bossinfo" data-v="${b.id}">${u?`<span class="bst-w"><img src="${u}" alt="" loading="lazy" decoding="async"></span>`:`<span class="ph">${ic(b.ic)}</span>`}<b class="bst-q">???</b><small>${ev?esc(ev.n):'???'}</small></button>`;
+    return `<button class="atl-t bst ${k?'':'alive'}" data-act="bossinfo" data-v="${b.id}">${u?`<img src="${u}" alt="" loading="lazy" decoding="async">`:`<span class="ph">${ic(b.ic)}</span>`}${C.b[b.id]?'':'<i class="atl-new">Nuevo</i>'}${k?`<span class="bst-k">×${k}</span>`:'<span class="bst-k al">En pie</span>'}<small>${esc(b.n)}</small></button>`; }).join('');
+  const mk = cats.find(c=>c.c==='mob').mobs;
+  return `<h3>${ic('book-cover')} Bestiario</h3><p class="small muted" style="margin:0 0 8px">Todos los jefes del reino. Los que aún no te has encontrado siguen en la sombra. Salen de una bolsa sin repetición por rango.</p>
+    <div class="spread small"><span><b>${kill}</b> / ${all.length} jefes derrotados</span><span>${Math.round(kill/all.length*100)} %</span></div><div class="ami-bar"><i style="width:${Math.max(2, kill/all.length*100)}%"></i></div>
+    <div class="atl-chips">${cats.map(c=>{ const t = c.list ? c.list.length : MINIONS.length; const d = c.list ? c.list.filter(b=>S.kills[b.id]).length : MINIONS.filter(m=>mk[m[0]]).length;
+      return `<button class="chip ${BESTC===c.c?'on':''}" data-act="bestc" data-v="${c.c}">${c.n} <small>${d}/${t}</small>${nw(c)?'<i class="atl-dot"></i>':''}</button>`; }).join('')}</div>
+    <div class="atl-grid sq">${grid}</div>`; };
+
+// Atlas: nueva categoría «Jefes» (se desbloquean al encontrártelos)
+ATLAS_CAT.splice(3, 0, ['boss','Jefes','crossed-swords']);
+{ const _al = atlasList; atlasList = function(s){ const L = _al(s);
+  for (const b of BOSS_ALL()) { const ev = b.rank < 0 ? Object.values(EVENTS).find(e=>e.boss===b.id) : null;
+    L.push({k:'boss_'+b.id, cat:'boss', sq:1, n:b.n, src:bPic(b.id), hd:bPicHD(b.id), ok:bossMet(s, b.id), hint:ev ? `Jefe del evento ${ev.n}` : `Jefe de rango ${RANKS[b.rank]}`, txt:(typeof BOSS_LORE !== 'undefined' && BOSS_LORE[b.id]) || ''}); }
+  return L.filter(x=>x.src); }; }
+{ const _av = atlasView; atlasView = function(k){ try { if (k && k.startsWith('boss_') && bossMet(S, k.slice(5))) { const C = colInit(S); if (!C.b[k.slice(5)]) { C.b[k.slice(5)] = 1; save(); } } } catch(e) {} return _av(k); }; }
+
+// Codex: «Nueva» en las especies que aún no has abierto
+{ const _cs = codexSheet; codexSheet = function(){ const C = colInit(S); return _cs().replace(/(data-act="codexpet" data-v="([^"]+)" class="ptile[^"]*"[^>]*>)/g, (m0, a, id)=>C.p[id] ? a : a + '<i class="atl-new">Nueva</i>'); }; }
+{ const _cp = codexPetSheet; codexPetSheet = function(id){ try { const C = colInit(S); if (S.codex && S.codex[id] && !C.p[id]) { C.p[id] = 1; save(); } } catch(e) {} return _cp(id); }; }
+
+{ const _a76 = act; act = function(name, v, el){
+    if (name==='bestc') { BESTC = v; openSheet(bestiarySheet()); return; }
+    return _a76(name, v, el); }; }
+// Precarga del retrato grande de los jefes de la semana (para que la cinemática de conquista no salga vacía)
+setTimeout(()=>{ try { const w = S && S.weeks && S.weeks[wstart(today())]; (w && w.bosses || []).forEach(b=>{ const u = bPicHD(b.id); if (u) { const i = new Image(); i.src = u; } }); } catch(e) {} }, 2500);
+
 function boot(){
   setInterval(tickTimers, 1000);
   S = lsGet(); if (S) afterLoad();
@@ -8879,8 +8980,6 @@ function boot(){
 boot();
 
 </script>
-<script>
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
-</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </body>
 </html>
