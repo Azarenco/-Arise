@@ -1640,6 +1640,16 @@ button.ptile{cursor:pointer}
 .cine .evo ~ *{animation:evoTxt .5s 2.5s both}
 @keyframes evoTxt{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
 @media (prefers-reduced-motion: reduce){ .evo-a{display:none} .evo-b, .evo-flash, .evo-rays, .cine .evo ~ *{animation:none; opacity:1} .evo-flash, .evo-rays{display:none} }
+/* v7.7 · avance de contratos */
+.ct-pg{margin:6px 0 2px}
+.ct-bar{height:5px; border-radius:4px; background:rgba(255,255,255,.08); overflow:hidden}
+.ct-bar i{display:block; height:100%; border-radius:4px; background:linear-gradient(90deg, #a98bff, #f4c652); transition:width .4s}
+.ct-pp{display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:4px; font-size:11.5px; color:var(--muted, #aab)}
+.ct-pp b{color:#e8e4ff; font-variant-numeric:tabular-nums}
+.ct-pp .ok b, .ct-pp .ok{color:var(--ok, #6fe0a0)}
+/* v7.7 · retratos en el Jardín */
+.rs-row .sl-pet .pet.pimg{width:32px !important; height:32px !important}
+.rs-row .rs-sl.full:has(.pimg){overflow:visible}
 </style>
 </head>
 <body>
@@ -5123,7 +5133,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.6.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.7.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -6640,7 +6650,7 @@ function refScene(id, L){ const c = campInit(S);
   if (id==='trofeos') { const tro = S.trophy || []; return `<div class="scene sc-tro">${Array.from({length:PED_N(L)}, (_,i)=>{ const b = tro[i] && BOSS[tro[i]];
       return `<button class="ped" data-act="pedgo" data-v="${i}">${b?`<span class="tro-f">${ic(b.item && ITEMS[b.item] ? itemIcon(ITEMS[b.item]) : (b.ic||'crossed-swords'))}</span><small>${esc(b.n)}</small>`:'<span class="tro-e">+</span><small>Vacío</small>'}<i class="col"></i></button>`; }).join('')}</div>`; }
   if (id==='forja') return `<div class="scene sc-forja"><span class="furn"><i></i><i></i><i></i></span><span class="anv">${ic('anvil')}</span><span class="ham">🔨</span><span class="spark"></span></div>`;
-  if (id==='jardin') { const pets = (S.pets||[]).slice(0, 3); return `<div class="scene sc-jard"><span class="tree t1">🌳</span><span class="tree t2">🌲</span><span class="flw f1">🌸</span><span class="flw f2">🌼</span><span class="flw f3">🌷</span>${pets.map((pi,i)=>`<span class="walk w${i}">${petArt(pi,'sm noimg')}</span>`).join('') || '<small class="sc-msg">Tus mascotas pasearán por aquí</small>'}</div>`; }
+  if (id==='jardin') { const pets = (S.pets||[]).slice(0, 3); return `<div class="scene sc-jard"><span class="tree t1">🌳</span><span class="tree t2">🌲</span><span class="flw f1">🌸</span><span class="flw f2">🌼</span><span class="flw f3">🌷</span>${pets.map((pi,i)=>`<span class="walk w${i}">${petArt(pi,'sm')}</span>`).join('') || '<small class="sc-msg">Tus mascotas pasearán por aquí</small>'}</div>`; }
   if (id==='biblioteca') return `<div class="scene sc-bib"><span class="shelf"></span><span class="shelf s2"></span><span class="candle">🕯️</span></div><div class="row" style="gap:8px; margin:0 0 8px"><button class="btn sm" data-act="diarioall">📔 El Diario</button><button class="btn sm" data-act="goto" data-v="puerta:campana">📖 Releer la Campaña</button></div>`;
   if (id==='cuartel') { const sh = HABITS.filter(h=>S.shadows[h.id] && S.shadows[h.id].ext).slice(0, 6); return `<div class="scene sc-cuar">${sh.length ? sh.map((h,i)=>`<span class="shd" style="animation-delay:${i*0.4}s">${ic(SHADOWS[h.id][2])}</span>`).join('') : '<small class="sc-msg">Aquí formarán tus sombras cuando las extraigas</small>'}</div>`; }
   if (id==='observatorio') return `<div class="scene sc-obs">${Array.from({length:22}, (_,i)=>`<i class="st" style="left:${(hashStr('st'+i)%97)}%; top:${(hashStr('sy'+i)%80)}%; animation-delay:${(i%7)*0.4}s"></i>`).join('')}<i class="shoot"></i><i class="shoot s2"></i>${ic('night-sky')}</div>`;
@@ -6695,7 +6705,7 @@ refScene = function(id, L){ const c = campInit(S); const R = REFUGIO.find(x=>x.i
   if (id==='jardin') { const pets = (S.pets||[]).slice(0, 3); const lanes = [8, 40, 70];
     body = `<span class="sc-ico sc-bg t1">${I('pine-tree')}</span><span class="sc-ico sc-bg t2">${I('oak')}</span><span class="sc-ico sc-bg t3">${I('pine-tree')}</span><span class="sc-ground"></span>
       <span class="sc-ico sc-fg g1">${I('grass')}</span><span class="sc-ico sc-fg g2">${I('daisy')}</span><span class="sc-ico sc-fg g3">${I('mushrooms')}</span><span class="sc-ico sc-fg g4">${I('flower-emblem')}</span><span class="sc-ico sc-fly">${I('butterfly')}</span>
-      ${pets.map((pi,i)=>`<span class="sc-pet" style="left:${lanes[i]}%; animation-duration:${7+i*3}s; animation-delay:-${i*2}s">${petArt(pi,'sm noimg')}</span>`).join('') || '<small class="sc-msg">Tus mascotas pasearán por aquí</small>'}`; }
+      ${pets.map((pi,i)=>`<span class="sc-pet" style="left:${lanes[i]}%; animation-duration:${7+i*3}s; animation-delay:-${i*2}s">${petArt(pi,'sm')}</span>`).join('') || '<small class="sc-msg">Tus mascotas pasearán por aquí</small>'}`; }
   if (id==='biblioteca') body = `<span class="sc-ico sc-shelf s1">${I('bookshelf')}</span><span class="sc-ico sc-shelf s2">${I('bookshelf')}</span><span class="sc-ico sc-shelf s3">${I('bookshelf')}</span><span class="sc-ico sc-book">${I('open-book')}</span><span class="sc-ico sc-candle">${I('candle-light')}</span>`;
   if (id==='cuartel') { const sh = HABITS.filter(h=>S.shadows[h.id] && S.shadows[h.id].ext).slice(0, 5);
     body = `<span class="sc-ico sc-torch l">${I('torch')}</span><span class="sc-ico sc-torch r">${I('torch')}</span><span class="sc-ico sc-wall w1">${I('crossed-swords')}</span><span class="sc-ico sc-wall w2">${I('swords-emblem')}</span><span class="sc-ico sc-wall w3">${I('crossed-swords')}</span>
@@ -6863,7 +6873,7 @@ Object.assign(ICONS, {"wooden-chair": "M256 27.12c-44.3 0-88.4 3.36-119 9.99v63.
         <span class="sc-ico sc-bg t1">${I('pine-tree')}</span><span class="sc-ico sc-bg t3">${I('oak')}</span><span class="sc-ground"></span>
         <svg class="sc-river" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0,12 C15,4 25,18 40,10 S65,4 80,12 S95,16 100,10 L100,16 C90,20 78,14 64,18 S40,14 26,18 S8,14 0,18 Z" fill="#2c7bb6"/><path class="sh" d="M0,13 C15,6 25,17 40,11 S65,6 80,13 S95,15 100,11" fill="none" stroke="#9fd8ff" stroke-width=".6"/></svg>
         <span class="sc-ico sc-fg g1">${I('grass')}</span><span class="sc-ico sc-fg g2">${I('daisy')}</span><span class="sc-ico sc-fg g3">${I('mushrooms')}</span><span class="sc-ico sc-fg g4">${I('flower-emblem')}</span><span class="sc-ico sc-fly">${I('butterfly')}</span>
-        ${pets.map((pi,i)=>`<span class="sc-pet" style="left:${lanes[i]}%; animation-duration:${7+i*3}s; animation-delay:-${i*2}s">${petArt(pi,'sm noimg')}</span>`).join('') || '<small class="sc-msg">Tus mascotas pasearán por aquí</small>'}`; }
+        ${pets.map((pi,i)=>`<span class="sc-pet" style="left:${lanes[i]}%; animation-duration:${7+i*3}s; animation-delay:-${i*2}s">${petArt(pi,'sm')}</span>`).join('') || '<small class="sc-msg">Tus mascotas pasearán por aquí</small>'}`; }
     if (id==='biblioteca') { pre = `<div class="sc-btns"><button class="btn sm" data-act="diarioall">📔 El Diario</button><button class="btn sm" data-act="goto" data-v="puerta:campana">📖 Releer la Campaña</button></div>`;
       body = `<div class="sc-hall"><i class="wl"></i><i class="wr"></i><i class="fl"></i><i class="vp"></i></div><span class="sc-ico sc-cdl c1">${I('candle-light')}</span><span class="sc-ico sc-cdl c2">${I('candle-light')}</span><span class="sc-ico sc-book">${I('open-book')}</span>`; }
     if (id==='cuartel') { const sh = HABITS.filter(h=>S.shadows[h.id] && S.shadows[h.id].ext).slice(0, 4); const spots = [12, 36, 60, 80];
@@ -6921,7 +6931,7 @@ function refSel(id){ S.refSel = S.refSel || {}; S.refSel[id] = S.refSel[id] || [
 function slotView(id, v){
   if (id==='forja') { const iv = S.inv.find(x=>x.uid===v); return iv && ITEMS[iv.id] ? `<span class="sl-wpn r-${ITEMS[iv.id].r}">${ic(itemIcon(ITEMS[iv.id]))}</span>` : null; }
   if (id==='cuartel') { const sh = S.shadows[v]; return sh && sh.ext && SHADOWS[v] ? `<span class="sl-shd">${ic(SHADOWS[v][2])}<small>${'★'.repeat(sh.rank+1)}</small></span>` : null; }
-  if (id==='jardin') { const pi = (S.pets||[]).find(p=>p.uid===v); return pi ? `<span class="sl-pet">${petArt(pi,'sm noimg')}</span>` : null; }
+  if (id==='jardin') { const pi = (S.pets||[]).find(p=>p.uid===v); return pi ? `<span class="sl-pet">${petArt(pi,'sm')}</span>` : null; }
   return null; }
 function slotRow(id, L){ const sel = refSel(id); const n = PED_N(L);
   return `<div class="sl-row sl-${id}">${Array.from({length:n}, (_,i)=>{ const v = sel[i]; const view = v ? slotView(id, v) : null;
@@ -9018,7 +9028,7 @@ setTimeout(()=>{ try { const w = S && S.weeks && S.weeks[wstart(today())]; (w &&
 
 // ==== v7.6: ilustraciones de las mascotas (3 fases + brillantes), Horda y Puerta Roja ====
 // Archivos: img/<mascota>_<cria|joven|adulta>[_shiny].webp (+ miniatura img/t_...). Si falta, se ve el icono de siempre.
-const PET_PICS = ["armadillo_adulta", "armadillo_adulta_shiny", "armadillo_cria", "armadillo_cria_shiny", "armadillo_joven", "armadillo_joven_shiny", "calamar_adulta", "calamar_adulta_shiny", "calamar_cria", "calamar_cria_shiny", "calamar_joven", "calamar_joven_shiny", "ciervo_adulta", "ciervo_adulta_shiny", "ciervo_cria", "ciervo_cria_shiny", "ciervo_joven", "ciervo_joven_shiny", "colibri_adulta", "colibri_adulta_shiny", "colibri_cria", "colibri_cria_shiny", "colibri_joven", "colibri_joven_shiny", "dragoforja_adulta", "dragoforja_adulta_shiny", "dragoforja_cria", "dragoforja_cria_shiny", "dragoforja_joven", "dragoforja_joven_shiny", "dragonjade_adulta", "dragonjade_adulta_shiny", "dragonjade_cria", "dragonjade_cria_shiny", "dragonjade_joven", "dragonjade_joven_shiny", "ent_adulta", "ent_adulta_shiny", "ent_cria", "ent_cria_shiny", "ent_joven", "ent_joven_shiny", "erizo_adulta", "erizo_adulta_shiny", "erizo_cria", "erizo_cria_shiny", "erizo_joven", "erizo_joven_shiny", "gato_adulta", "gato_adulta_shiny", "gato_cria", "gato_cria_shiny", "gato_joven", "gato_joven_shiny", "golem_adulta", "golem_adulta_shiny", "golem_cria", "golem_cria_shiny", "golem_joven", "golem_joven_shiny", "grifo_adulta", "grifo_adulta_shiny", "grifo_cria", "grifo_cria_shiny", "grifo_joven", "grifo_joven_shiny", "grulla_adulta", "grulla_adulta_shiny", "grulla_cria", "grulla_cria_shiny", "grulla_joven", "grulla_joven_shiny", "hada_adulta", "hada_adulta_shiny", "hada_cria", "hada_cria_shiny", "hada_joven", "hada_joven_shiny", "halcon_adulta", "halcon_adulta_shiny", "halcon_cria", "halcon_cria_shiny", "halcon_joven", "halcon_joven_shiny", "ibice_adulta", "ibice_adulta_shiny", "ibice_cria", "ibice_cria_shiny", "ibice_joven", "ibice_joven_shiny", "jabali_adulta", "jabali_adulta_shiny", "jabali_cria", "jabali_cria_shiny", "jabali_joven", "jabali_joven_shiny", "kitsune_adulta", "kitsune_adulta_shiny", "kitsune_cria", "kitsune_cria_shiny", "kitsune_joven", "kitsune_joven_shiny", "koi_adulta", "koi_adulta_shiny", "koi_cria", "koi_cria_shiny", "koi_joven", "koi_joven_shiny", "kraken_adulta", "kraken_adulta_shiny", "kraken_cria", "kraken_cria_shiny", "kraken_joven", "kraken_joven_shiny", "lagarto_adulta", "lagarto_adulta_shiny", "lagarto_cria", "lagarto_cria_shiny", "lagarto_joven", "lagarto_joven_shiny", "liebre_adulta", "liebre_adulta_shiny", "liebre_cria", "liebre_cria_shiny", "liebre_joven", "liebre_joven_shiny", "lince_adulta", "lince_adulta_shiny", "lince_cria", "lince_cria_shiny", "lince_joven", "lince_joven_shiny", "lobezno_adulta", "lobezno_adulta_shiny", "lobezno_cria", "lobezno_cria_shiny", "lobezno_joven", "lobezno_joven_shiny", "luciernaga_adulta", "luciernaga_adulta_shiny", "luciernaga_cria", "luciernaga_cria_shiny", "luciernaga_joven", "luciernaga_joven_shiny", "mamut_adulta", "mamut_adulta_shiny", "mamut_cria", "mamut_cria_shiny", "mamut_joven", "mamut_joven_shiny", "nutria_adulta", "nutria_adulta_shiny", "nutria_cria", "nutria_cria_shiny", "nutria_joven", "nutria_joven_shiny", "pegaso_adulta", "pegaso_adulta_shiny", "pegaso_cria", "pegaso_cria_shiny", "pegaso_joven", "pegaso_joven_shiny", "polilla_adulta", "polilla_adulta_shiny", "polilla_cria", "polilla_cria_shiny", "polilla_joven", "polilla_joven_shiny", "raiju_adulta", "raiju_adulta_shiny", "raiju_cria", "raiju_cria_shiny", "raiju_joven", "raiju_joven_shiny", "tanuki_adulta", "tanuki_adulta_shiny", "tanuki_cria", "tanuki_cria_shiny", "tanuki_joven", "tanuki_joven_shiny", "topo_adulta", "topo_adulta_shiny", "topo_cria", "topo_cria_shiny", "topo_joven", "topo_joven_shiny", "tortuga_adulta", "tortuga_adulta_shiny", "tortuga_cria", "tortuga_cria_shiny", "tortuga_joven", "tortuga_joven_shiny", "unicornio_adulta", "unicornio_adulta_shiny", "unicornio_cria", "unicornio_cria_shiny", "unicornio_joven", "unicornio_joven_shiny"];
+const PET_PICS = ["armadillo_adulta", "armadillo_adulta_shiny", "armadillo_cria", "armadillo_cria_shiny", "armadillo_joven", "armadillo_joven_shiny", "caballerito_adulta", "caballerito_cria", "caballerito_joven", "calamar_adulta", "calamar_adulta_shiny", "calamar_cria", "calamar_cria_shiny", "calamar_joven", "calamar_joven_shiny", "ciervo_adulta", "ciervo_adulta_shiny", "ciervo_cria", "ciervo_cria_shiny", "ciervo_joven", "ciervo_joven_shiny", "colibri_adulta", "colibri_adulta_shiny", "colibri_cria", "colibri_cria_shiny", "colibri_joven", "colibri_joven_shiny", "dragoforja_adulta", "dragoforja_adulta_shiny", "dragoforja_cria", "dragoforja_cria_shiny", "dragoforja_joven", "dragoforja_joven_shiny", "dragonjade_adulta", "dragonjade_adulta_shiny", "dragonjade_cria", "dragonjade_cria_shiny", "dragonjade_joven", "dragonjade_joven_shiny", "ent_adulta", "ent_adulta_shiny", "ent_cria", "ent_cria_shiny", "ent_joven", "ent_joven_shiny", "erizo_adulta", "erizo_adulta_shiny", "erizo_cria", "erizo_cria_shiny", "erizo_joven", "erizo_joven_shiny", "espantapajaros_adulta", "espantapajaros_cria", "espantapajaros_joven", "estrella_adulta", "estrella_cria", "estrella_joven", "fortuna_adulta", "fortuna_cria", "fortuna_joven", "gato_adulta", "gato_adulta_shiny", "gato_cria", "gato_cria_shiny", "gato_joven", "gato_joven_shiny", "golem_adulta", "golem_adulta_shiny", "golem_cria", "golem_cria_shiny", "golem_joven", "golem_joven_shiny", "grifo_adulta", "grifo_adulta_shiny", "grifo_cria", "grifo_cria_shiny", "grifo_joven", "grifo_joven_shiny", "grulla_adulta", "grulla_adulta_shiny", "grulla_cria", "grulla_cria_shiny", "grulla_joven", "grulla_joven_shiny", "hada_adulta", "hada_adulta_shiny", "hada_cria", "hada_cria_shiny", "hada_joven", "hada_joven_shiny", "halcon_adulta", "halcon_adulta_shiny", "halcon_cria", "halcon_cria_shiny", "halcon_joven", "halcon_joven_shiny", "ibice_adulta", "ibice_adulta_shiny", "ibice_cria", "ibice_cria_shiny", "ibice_joven", "ibice_joven_shiny", "jabali_adulta", "jabali_adulta_shiny", "jabali_cria", "jabali_cria_shiny", "jabali_joven", "jabali_joven_shiny", "kitsune_adulta", "kitsune_adulta_shiny", "kitsune_cria", "kitsune_cria_shiny", "kitsune_joven", "kitsune_joven_shiny", "koi_adulta", "koi_adulta_shiny", "koi_cria", "koi_cria_shiny", "koi_joven", "koi_joven_shiny", "kraken_adulta", "kraken_adulta_shiny", "kraken_cria", "kraken_cria_shiny", "kraken_joven", "kraken_joven_shiny", "lagarto_adulta", "lagarto_adulta_shiny", "lagarto_cria", "lagarto_cria_shiny", "lagarto_joven", "lagarto_joven_shiny", "leonsolar_adulta", "leonsolar_cria", "leonsolar_joven", "liebre_adulta", "liebre_adulta_shiny", "liebre_cria", "liebre_cria_shiny", "liebre_joven", "liebre_joven_shiny", "lince_adulta", "lince_adulta_shiny", "lince_cria", "lince_cria_shiny", "lince_joven", "lince_joven_shiny", "lobezno_adulta", "lobezno_adulta_shiny", "lobezno_cria", "lobezno_cria_shiny", "lobezno_joven", "lobezno_joven_shiny", "luciernaga_adulta", "luciernaga_adulta_shiny", "luciernaga_cria", "luciernaga_cria_shiny", "luciernaga_joven", "luciernaga_joven_shiny", "mamut_adulta", "mamut_adulta_shiny", "mamut_cria", "mamut_cria_shiny", "mamut_joven", "mamut_joven_shiny", "murcielago_adulta", "murcielago_cria", "murcielago_joven", "nutria_adulta", "nutria_adulta_shiny", "nutria_cria", "nutria_cria_shiny", "nutria_joven", "nutria_joven_shiny", "pegaso_adulta", "pegaso_adulta_shiny", "pegaso_cria", "pegaso_cria_shiny", "pegaso_joven", "pegaso_joven_shiny", "polilla_adulta", "polilla_adulta_shiny", "polilla_cria", "polilla_cria_shiny", "polilla_joven", "polilla_joven_shiny", "polluelo_adulta", "polluelo_cria", "polluelo_joven", "polvora_adulta", "polvora_cria", "polvora_joven", "raiju_adulta", "raiju_adulta_shiny", "raiju_cria", "raiju_cria_shiny", "raiju_joven", "raiju_joven_shiny", "reno_adulta", "reno_cria", "reno_joven", "tanuki_adulta", "tanuki_adulta_shiny", "tanuki_cria", "tanuki_cria_shiny", "tanuki_joven", "tanuki_joven_shiny", "topo_adulta", "topo_adulta_shiny", "topo_cria", "topo_cria_shiny", "topo_joven", "topo_joven_shiny", "tortuga_adulta", "tortuga_adulta_shiny", "tortuga_cria", "tortuga_cria_shiny", "tortuga_joven", "tortuga_joven_shiny", "unicornio_adulta", "unicornio_adulta_shiny", "unicornio_cria", "unicornio_cria_shiny", "unicornio_joven", "unicornio_joven_shiny", "urraca_adulta", "urraca_cria", "urraca_joven"];
 for (const k of PET_PICS) PIC_KEYS.add(k);
 PIC_KEYS.add('boss_horda'); PIC_KEYS.add('boss_roja');
 const PET_FASE = ['cria','joven','adulta'];
@@ -9083,6 +9093,72 @@ ATLAS_CAT.splice(4, 0, ['pet','Mascotas','paw-heart']);
 // ---- Horda y Puerta Roja con ilustración ----
 function hordaFig(){ return PIC_KEYS.has('boss_horda') ? `<div class="boss-stage">${bossArt('tentacles-skull', 0, 'horda', 1)}</div>` : `<div class="boss-fig">${ic('tentacles-skull')||ic('kraken-tentacle')}</div>`; }
 function hordaGo(){ return PIC_KEYS.has('boss_horda') ? `<div class="go-boss"><div class="bport" style="width:76px; height:76px">${bossArt('tentacles-skull', 0, 'horda')}</div><div style="text-align:left; min-width:0"><b>La Horda</b><small>Esta semana no hay jefe: la horda espera en las salas.</small></div></div>` : '<p class="small">Esta semana no hay jefe: la horda espera en las salas.</p>'; }
+
+// ===================== v7.7 · Tablón que baja a su sitio y avance de los contratos =====================
+// ---- Tablón: los avisos del Cuartel bajan a su sección sin volver arriba ----
+{ const _ti = tablonItems; tablonItems = function(){ return _ti().map(x => {
+    if (x[2] !== 'hoy:cuartel') return x;
+    if (/te esperan? en el Cuartel/.test(x[1])) return [x[0], x[1], 'hoy:cuartel#.encw', x[3]];
+    if (/contratos? listos? para cobrar/.test(x[1])) return [x[0], x[1], 'hoy:cuartel#.ctw', x[3]];
+    return x; }); }; }
+
+function scrollToSel(sel){ const t = document.querySelector(sel); if (!t) return false;
+  const y = t.getBoundingClientRect().top + scrollY - 140; window.scrollTo({top:Math.max(0,y), behavior:'smooth'});
+  t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'), 1400); return true; }
+{ const _a78 = act; act = function(name, v, el){
+    if (name==='goto' && v && v.includes('#')) { const [g, sel] = v.split('#'); const [t, sub] = g.split(':');
+      const same = TAB===t && (t!=='hoy' || (HOYT===sub && VIEWDAY===today())) && (t!=='sombras' || SHT===sub) && (t!=='equipo' || EQT===sub) && (t!=='tienda' || SHOPT===sub);
+      if (same && scrollToSel(sel)) return; }
+    return _a78(name, v, el); }; }
+
+// ---- Contratos: avance tipo 0/x de cada objetivo ----
+const CT_BLK_N = {manana:'Mañana', mov:'Movimiento', nutri:'Nutrición', noche:'Noche'};
+const CT_A_N = {col:'expedición recogida', exp:'expedición enviada', deal:'Oferta del día', inc:'imprevisto resuelto', fed:'Bayas dadas', buy:'compras en el Bazar', twbuy:'compra en la Torre', enc:'encuentro resuelto', merch:'compra al Mercader', forge:'pieza forjada', melt:'piezas fundidas', rune:'runa usada', frag:'Fragmentos usados', hatch:'huevo eclosionado', mission:'misión urgente', fuse:'Yunque', firma:'pieza firma', eng:'Núcleo engarzado', ref:'mejora del Refugio', twalt:'bendición mejorada'};
+const CT_RES_N = {gold:'de oro', ess:'de Esencia', cores:'Núcleos', bayas:'Bayas'};
+const ctOne = (s, id, h) => ctBefore(s, [id], h);
+const ctSplit = src => { const out = []; let d = 0, cur = '';
+  for (let i = 0; i < src.length; i++) { const ch = src[i];
+    if ('([{'.includes(ch)) d++; else if (')]}'.includes(ch)) d--;
+    if (d === 0 && src.startsWith('&&', i)) { out.push(cur.trim()); cur = ''; i++; continue; }
+    cur += ch; }
+  out.push(cur.trim()); return out.filter(Boolean); };
+const ctIds = str => (str.match(/'([^']+)'/g)||[]).map(x=>x.slice(1,-1));
+function ctTerm(s, t){ let m;
+  if ((m = t.match(/^ctH\(s,(.+)\)$/))) { const ids = ctIds(m[1]); return [ids.filter(id=>fullDone(s,today(),id)).length, ids.length, ids.length===1 ? 'hábito' : 'hábitos']; }
+  if ((m = t.match(/^ctBefore\(s,\s*\[([^\]]*)\],\s*(\d+)\)$/))) { const ids = ctIds(m[1]); return [ids.filter(id=>ctOne(s,id,+m[2])).length, ids.length, `antes de las ${m[2]}:00`]; }
+  if ((m = t.match(/^\(?ctA\(s,'(\w+)'\)(?:\|\|0\))?\s*(>=|>)\s*(\d+)$/))) { const need = m[2]==='>' ? +m[3]+1 : +m[3];
+    if (m[1]==='expLv') return [ctA(s,'expLv')>=need ? 1 : 0, 1, `expedición de nivel ${need}+`];
+    return [Math.min(ctA(s,m[1]), need), need, CT_A_N[m[1]]||'']; }
+  if ((m = t.match(/^(XP_TODAY|CRIT_TODAY|BLOCKS_TODAY|ctWk)\(s\)\s*(>=|>)\s*(\d+)$/))) { const need = m[2]==='>' ? +m[3]+1 : +m[3];
+    const f = {XP_TODAY, CRIT_TODAY, BLOCKS_TODAY, ctWk}[m[1]]; return [Math.min(f(s), need), need, {XP_TODAY:'XP', CRIT_TODAY:'críticos', BLOCKS_TODAY:'bloques', ctWk:'cupo semanal'}[m[1]]]; }
+  if ((m = t.match(/^ctBefore\(s,\s*DAILY_NS[\s\S]*,\s*(\d+)\)$/))) { const ids = DAILY_NS.filter(h=>!(h.id==='grasa' && +CTd(s).libre>0)).map(h=>h.id); return [ids.filter(id=>ctOne(s,id,+m[1])).length, ids.length, `diarios antes de las ${m[1]}:00`]; }
+  if ((m = t.match(/^ctCount\(s,\s*(\d+)\)\s*>=\s*(\d+)$/))) return [Math.min(ctCount(s,+m[1]), +m[2]), +m[2], `hábitos antes de las ${m[1]}:00`];
+  if ((m = t.match(/^ctBlk\(s,'(\w+)'\)$/))) { const ids = BLOCK_H(m[1]).filter(h=>h!=='sueno'); return [ids.filter(h=>fullDone(s,today(),h)).length, ids.length, 'bloque '+CT_BLK_N[m[1]]]; }
+  if ((m = t.match(/^ctBlkBefore\(s,'(\w+)',(\d+)\)$/))) { const ids = BLOCK_H(m[1]).filter(h=>h!=='sueno'); return [ids.filter(h=>fullDone(s,today(),h) && (ctOne(s,h,+m[2]) || (h==='grasa' && +CTd(s).libre>0))).length, ids.length, `bloque ${CT_BLK_N[m[1]]} antes de las ${m[2]}:00`]; }
+  if ((m = t.match(/^MANANA_BEFORE\(s,(\d+)\)$/))) { const ids = BLOCK_H('manana'); return [ids.filter(h=>fullDone(s,today(),h) && ctOne(s,h,+m[1])).length, ids.length, `bloque Mañana antes de las ${m[1]}:00`]; }
+  if (/^DAILY_NS\.every\(h=>fullDone\(s,today\(\),h\.id\)\)$/.test(t)) return [DAILY_NS.filter(h=>fullDone(s,today(),h.id)).length, DAILY_NS.length, 'diarios'];
+  if ((m = t.match(/^\[([^\]]+)\]\.every\(b=>ctBlkBefore\(s,b,(\d+)\)\)$/))) { const bs = ctIds(m[1]); return [bs.filter(b=>ctBlkBefore(s,b,+m[2])).length, bs.length, `bloques antes de las ${m[2]}:00`]; }
+  if (t === 'salaHoy(s)') { const d = today(); return [DAILY_NS.filter(h=>done(s,d,h.id) || isProtected(s,d,h.id)).length, DAILY_NS.length, 'sala limpia']; }
+  let lab = '';
+  if (/roomFull_ns/.test(t)) lab = 'sin escudos ni congelador';
+  else if (/CTd\(s\)\.c\.grasa/.test(t)) lab = 'grasa controlada sin comida libre';
+  else if (/CT_ALL\.m22/.test(t)) lab = 'bloque Noche antes de las 23:30';
+  else if ((m = t.match(/dn\(s,'\w+'\)/g))) lab = m.map(x=>{ const id = x.match(/'(\w+)'/)[1]; const H = HABITS.find(h=>h.id===id); return H ? H.n : id; }).join(' o ');
+  try { return [new Function('s', 'return !!('+t+')')(s) ? 1 : 0, 1, lab]; } catch(e) { return null; } }
+function ctProg(s, c){ try {
+    if (c.give) return Object.entries(c.give).map(([k,v])=>[Math.min(k==='bayas'?(s.bayas||0):(s[k]||0), v), v, CT_RES_N[k]||k]);
+    if (!c.ok) return [];
+    const src = c.ok.toString().replace(/^\s*s\s*=>\s*/, '');
+    if (src.startsWith('{')) return [[c.ok(s) ? 1 : 0, 1, c.id==='m22' ? 'bloque Noche antes de las 23:30' : '']];
+    const parts = ctSplit(src).map(t=>ctTerm(s, t));
+    if (parts.some(p=>!p)) return [[c.ok(s) ? 1 : 0, 1, '']];
+    if (c.ok(s)) parts.forEach(p=>{ p[0] = p[1]; });
+    return parts; } catch(e) { return []; } }
+function ctProgHTML(s, c){ const P = ctProg(s, c); if (!P.length) return '';
+  const f = P.reduce((a,[x,n])=>a+Math.min(1, x/Math.max(1,n)), 0) / P.length;
+  return `<div class="ct-pg"><div class="ct-bar"><i style="width:${Math.round(f*100)}%"></i></div><div class="ct-pp">${P.map(([x,n,l])=>`<span class="${x>=n?'ok':''}"><b>${nf(x)}/${nf(n)}</b>${l?' '+esc(l):''}</span>`).join('')}</div></div>`; }
+{ const _cp = contratosPanel; contratosPanel = function(){ const h = _cp(); try { const C = contratos(S); const seg = h.split('<p class="ct-how">'); if (seg.length !== C.list.length + 1) return h;
+    return seg[0] + seg.slice(1).map((x, i)=>{ const id = C.list[i]; if (C.done[id]) return '<p class="ct-how">' + x; const k = x.indexOf('</p>') + 4; return '<p class="ct-how">' + x.slice(0, k) + ctProgHTML(S, CT_ALL[id]) + x.slice(k); }).join(''); } catch(e) { return h; } }; }
 
 function boot(){
   setInterval(tickTimers, 1000);
