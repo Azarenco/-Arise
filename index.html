@@ -1650,6 +1650,18 @@ button.ptile{cursor:pointer}
 /* v7.7 · retratos en el Jardín */
 .rs-row .sl-pet .pet.pimg{width:32px !important; height:32px !important}
 .rs-row .rs-sl.full:has(.pimg){overflow:visible}
+/* v7.8 · retratos de los monstruos de sala */
+img.mob-img{display:block; object-fit:cover; border-radius:50%; background:#0b0818}
+.mhead .mic{width:34px; height:34px; filter:none}
+.mhead .mic img.mob-img{width:34px; height:34px; box-shadow:0 0 0 1.5px var(--gold), 0 0 8px color-mix(in srgb, var(--gold) 45%, transparent)}
+.mhead.dead .mic img.mob-img{filter:grayscale(1) brightness(.7)}
+.mini:has(img.mob-img){filter:none}
+.mini img.mob-img{width:28px; height:28px; box-shadow:0 0 0 1.5px var(--gold)}
+.mini.dead img.mob-img{filter:grayscale(1) brightness(.55)}
+.best img.mob-img{width:58px; height:58px; margin:0 auto 6px; box-shadow:0 0 0 2px color-mix(in srgb, var(--red) 70%, #fff), 0 0 10px color-mix(in srgb, var(--red) 45%, transparent)}
+.best.unk img.mob-img{filter:blur(3px) brightness(.25) saturate(.4); box-shadow:0 0 0 1px var(--line)}
+.mob-big{width:190px; height:190px; margin:0 auto 10px; border-radius:20px; overflow:hidden; box-shadow:0 0 0 2px var(--red), 0 0 26px color-mix(in srgb, var(--red) 40%, transparent)}
+.mob-big img.mob-img{width:100%; height:100%; border-radius:0}
 </style>
 </head>
 <body>
@@ -5133,7 +5145,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.7.1'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.8.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -5301,10 +5313,10 @@ function roomStrip(d){
   if (inEstasis(S,d)) return '';
   const ms = minionsOf(S,d); const dead = ms.filter(m=>m.dead).length; const n = dow(d);
   return `<div class="room" aria-label="Sala ${n} de 7: ${dead} de ${ms.length} monstruos derrotados"><span class="room-l">Sala ${n}/7</span>
-    ${ms.map(m=>`<span class="mini ${m.dead?'dead':''}" title="${esc(m.n)}">${ic(m.ic)}</span>`).join('')}<span class="room-r">${dead===ms.length?'Sala limpia':dead+'/'+ms.length+' derrotados'}</span></div>`;
+    ${ms.map(m=>`<span class="mini ${m.dead?'dead':''}" title="${esc(m.n)}">${mobFace(m.n, m.ic)}</span>`).join('')}<span class="room-r">${dead===ms.length?'Sala limpia':dead+'/'+ms.length+' derrotados'}</span></div>`;
 }
 function minionHead(m){
-  return `<div class="mhead ${m.dead?'dead':''}"><span class="mic">${ic(m.ic)}</span><span class="mname ${m.n.length>18?'long':''}">${esc(m.n)}</span>
+  return `<div class="mhead ${m.dead?'dead':''}"><span class="mic">${mobFace(m.n, m.ic)}</span><span class="mname ${m.n.length>18?'long':''}">${esc(m.n)}</span>
     <span class="mhp"><i style="width:${Math.max(0,(m.hp-m.dmg)/m.hp*100)}%"></i></span><span class="mnum">${m.dead?'Derrotado':nf(m.hp-m.dmg)}</span></div>`;
 }
 function screenHoy(){
@@ -8565,10 +8577,10 @@ function mobKillsBy(s){ const k = {}; const t = today(); for (const d in s.days)
     for (const m of minionsOf(s, d)) if (m.dead && m.hs.some(h=>done(s,d,h))) k[m.n] = (k[m.n]||0) + 1; } return k; }
 { const _bs = bestiarySheet; bestiarySheet = function(){ const k = mobKillsBy(S); const n = MINIONS.filter(m=>k[m[0]]).length;
     return _bs() + `<div class="tier-h"><h3>Monstruos de sala</h3><span class="tiny">${n}/${MINIONS.length}</span></div><div class="best-grid">${MINIONS.map((m,i)=>{ const x = k[m[0]];
-      return `<button class="best mob ${x?'':'unk'}" data-act="mobinfo" data-v="${i}">${ic(m[1])}<small>${x?esc(m[0]):'???'}</small>${x?`<span class="mobk">×${x}</span>`:''}</button>`; }).join('')}</div>`; }; }
+      return `<button class="best mob ${x?'':'unk'}" data-act="mobinfo" data-v="${i}">${mobFace(m[0], m[1])}<small>${x?esc(m[0]):'???'}</small>${x?`<span class="mobk">×${x}</span>`:''}</button>`; }).join('')}</div>`; }; }
 function mobSheet(i){ const m = MINIONS[i]; const x = mobKillsBy(S)[m[0]]||0;
   if (!x) return `<div style="text-align:center"><span class="npc-big" style="--rc:#8a93a8">${ic('padlock')}</span><h3>???</h3><p class="small muted">Todavía no lo has derrotado. Limpia salas para encontrarlo.</p></div><button class="btn wide" data-act="bestiary">← Volver al Bestiario</button>`;
-  return `<div style="text-align:center"><span class="npc-big" style="--rc:var(--red)">${ic(m[1])}</span><h3>${esc(m[0])}</h3><p class="small" style="margin:0; color:var(--tx3)">Monstruo de sala · derrotado ${x} ${x===1?'vez':'veces'}</p></div>
+  return `<div style="text-align:center">${mobBig(m)}<h3>${esc(m[0])}</h3><p class="small" style="margin:0; color:var(--tx3)">Monstruo de sala · derrotado ${x} ${x===1?'vez':'veces'}</p></div>
     <div class="lore-b" style="--gc:var(--red)"><small>Crónica</small><p>${esc(MOB_LORE[i]||'')}</p></div><button class="btn wide" data-act="bestiary">← Volver al Bestiario</button>`; }
 
 // ---- Visitas de los Confidentes en el Refugio (máximo 3 por semana) ----
@@ -8996,7 +9008,7 @@ bestiarySheet = function(){ FIRM_CTX = 'best'; const C = colInit(S); const cats 
   const cur = cats.find(c=>c.c===BESTC);
   let grid;
   if (cur.c === 'mob') grid = MINIONS.map((m,i)=>{ const x = cur.mobs[m[0]];
-    return `<button class="atl-t bst mob ${x?'':'unk'}" data-act="mobinfo" data-v="${i}"><span class="ph">${ic(m[1])}</span>${x?`<span class="bst-k">×${x}</span>`:''}<small>${x?esc(m[0]):'???'}</small></button>`; }).join('');
+    return `<button class="atl-t bst mob ${x?'':'unk'}" data-act="mobinfo" data-v="${i}">${mobTile(m, x)}${x?`<span class="bst-k">×${x}</span>`:''}<small>${x?esc(m[0]):'???'}</small></button>`; }).join('');
   else grid = cur.list.map(b=>{ const k = S.kills[b.id], met = bossMet(S, b.id), u = bPic(b.id); const ev = b.rank < 0 ? Object.values(EVENTS).find(e=>e.boss===b.id) : null;
     if (!met) return `<button class="atl-t bst unk" data-act="bossinfo" data-v="${b.id}">${u?`<span class="bst-w"><img src="${u}" alt="" loading="lazy" decoding="async"></span>`:`<span class="ph">${ic(b.ic)}</span>`}<b class="bst-q">???</b><small>${ev?esc(ev.n):'???'}</small></button>`;
     return `<button class="atl-t bst ${k?'':'alive'}" data-act="bossinfo" data-v="${b.id}">${u?`<img src="${u}" alt="" loading="lazy" decoding="async">`:`<span class="ph">${ic(b.ic)}</span>`}${C.b[b.id]?'':'<i class="atl-new">Nuevo</i>'}${k?`<span class="bst-k">×${k}</span>`:'<span class="bst-k al">En pie</span>'}<small>${esc(b.n)}</small></button>`; }).join('');
@@ -9161,6 +9173,18 @@ function ctProgHTML(s, c){ const P = ctProg(s, c); if (!P.length) return '';
     return seg[0] + seg.slice(1).map((x, i)=>{ const id = C.list[i]; if (C.done[id]) return '<p class="ct-how">' + x; const k = x.indexOf('</p>') + 4; return '<p class="ct-how">' + x.slice(0, k) + ctProgHTML(S, CT_ALL[id]) + x.slice(k); }).join(''); } catch(e) { return h; } }; }
 // ---- Próximo evento: retrato de la mascota (como el del jefe) ----
 function petMini(P){ const k = petKey(P.id, 2, false); return PIC_KEYS.has(k) ? `<img class="ic bmini" src="${pic(k)}" alt="" loading="lazy" onerror="this.remove()">` : ic(P.ic||'paw-heart'); }
+
+// ===================== v7.8 · Retratos de los monstruos de sala =====================
+{ for (const k of ["mob_abeja_asesina", "mob_avispa_espectral", "mob_cangrejo_de_roca", "mob_caracol_acido", "mob_ciclope_menor", "mob_ciempies_venenoso", "mob_cobra_real", "mob_cofre_mimico", "mob_cuervo_carronero", "mob_demonio_de_lodo", "mob_diablillo_burlon", "mob_escarabajo_acorazado", "mob_escarabajo_pelotero", "mob_escorpion_de_arena", "mob_esqueleto_errante", "mob_gnomo_saqueador", "mob_golem_de_barro", "mob_gusano_de_las_profundidades", "mob_hada_traviesa", "mob_hombre_lagarto", "mob_hormiga_soldado", "mob_jabali_rabioso", "mob_libelula_afilada", "mob_licantropo_joven", "mob_limo_acido", "mob_mano_reptante", "mob_medusa_errante", "mob_momia_menor", "mob_murcielago_de_cueva", "mob_murcielago_vampiro", "mob_oso_cavernario", "mob_pirana_voraz", "mob_planta_carnivora", "mob_pulpo_de_cloaca", "mob_rana_venenosa", "mob_rata_de_alcantarilla", "mob_sapo_colmilludo", "mob_seta_andante", "mob_zombi_tambaleante", "mob_zorro_astuto"]) PIC_KEYS.add(k); }
+const mobKey = n => 'mob_' + String(n).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+const MOB_FB = {};
+function mobFb(el, k){ const s = document.createElement('span'); s.innerHTML = MOB_FB[k] || ''; el.replaceWith(...s.childNodes); }
+function mobFace(n, icn, cls, hd){ const k = mobKey(n); if (!PIC_KEYS.has(k)) return ic(icn); MOB_FB[k] = ic(icn);
+  return `<img class="mob-img ${cls||''}" src="${hd ? picHD(k) : pic(k)}" alt="" loading="lazy" decoding="async" draggable="false" onerror="mobFb(this,'${k}')">`; }
+function mobTile(m, x){ const k = mobKey(m[0]); if (!PIC_KEYS.has(k)) return `<span class="ph">${ic(m[1])}</span>`; MOB_FB[k] = `<span class="ph">${ic(m[1])}</span>`;
+  const img = `<img src="${pic(k)}" alt="" loading="lazy" decoding="async" onerror="mobFb(this,'${k}')">`; return x ? img : `<span class="bst-w">${img}</span>`; }
+function mobBig(m){ const k = mobKey(m[0]); const fb = '<span class="npc-big" style="--rc:var(--red)">' + ic(m[1]) + '</span>'; if (!PIC_KEYS.has(k)) return fb;
+  MOB_FB[k] = fb; return `<div class="mob-big">${mobFace(m[0], m[1], '', 1)}</div>`; }
 
 function boot(){
   setInterval(tickTimers, 1000);
