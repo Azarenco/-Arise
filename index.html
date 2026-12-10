@@ -5133,7 +5133,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.7.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.7.1'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -7641,7 +7641,7 @@ function eventCal(){ const n = nextEvent(); if (!n) return ''; const E = EVENTS[
   return `<div class="evcal">${C ? `<p class="tiny evnow">${ic(C.ic)} Ahora mismo: <b>${esc(C.n)}</b> · ${esc(C.d)}</p>` : ''}
     <div class="evc-h"><span class="evc-ic">${ic(E.ic)}</span><div><small>${n.days===0?'Empieza hoy':`Faltan ${n.days} ${n.days===1?'día':'días'}`} · ${esc(dLabel(n.ws))}</small><b>${esc(E.n)}</b></div></div>
     <p class="small evc-d">${esc(E.d)}</p>
-    <div class="evc-rw">${B?`<span>${bossMini(B)}<em>Jefe</em>${esc(B.n)}</span>`:''}${P?`<span>${ic(P.ic||'paw-heart')}<em>Mascota</em>${esc(P.n)}</span>`:''}${R?`<span>${ic('rune-stone')}<em>Runa</em>${esc(R.n)}</span>`:''}<span>${ic('laurel-crown')}<em>Título</em>${esc(E.title)}</span></div></div>`; }
+    <div class="evc-rw">${B?`<span>${bossMini(B)}<em>Jefe</em>${esc(B.n)}</span>`:''}${P?`<span>${petMini(P)}<em>Mascota</em>${esc(P.n)}</span>`:''}${R?`<span>${ic('rune-stone')}<em>Runa</em>${esc(R.n)}</span>`:''}<span>${ic('laurel-crown')}<em>Título</em>${esc(E.title)}</span></div></div>`; }
 { const _t = tablon; tablon = function(){ const h = _t(); const cal = eventCal(); return cal ? h.replace(/<\/section>\s*$/, cal + '</section>') : h; }; }
 
 // ---- Refugio que evoluciona: una ilustración por nivel (0 = ruinas) ----
@@ -9159,6 +9159,8 @@ function ctProgHTML(s, c){ const P = ctProg(s, c); if (!P.length) return '';
   return `<div class="ct-pg"><div class="ct-bar"><i style="width:${Math.round(f*100)}%"></i></div><div class="ct-pp">${P.map(([x,n,l])=>`<span class="${x>=n?'ok':''}"><b>${nf(x)}/${nf(n)}</b>${l?' '+esc(l):''}</span>`).join('')}</div></div>`; }
 { const _cp = contratosPanel; contratosPanel = function(){ const h = _cp(); try { const C = contratos(S); const seg = h.split('<p class="ct-how">'); if (seg.length !== C.list.length + 1) return h;
     return seg[0] + seg.slice(1).map((x, i)=>{ const id = C.list[i]; if (C.done[id]) return '<p class="ct-how">' + x; const k = x.indexOf('</p>') + 4; return '<p class="ct-how">' + x.slice(0, k) + ctProgHTML(S, CT_ALL[id]) + x.slice(k); }).join(''); } catch(e) { return h; } }; }
+// ---- Próximo evento: retrato de la mascota (como el del jefe) ----
+function petMini(P){ const k = petKey(P.id, 2, false); return PIC_KEYS.has(k) ? `<img class="ic bmini" src="${pic(k)}" alt="" loading="lazy" onerror="this.remove()">` : ic(P.ic||'paw-heart'); }
 
 function boot(){
   setInterval(tickTimers, 1000);
