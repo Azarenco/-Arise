@@ -1596,6 +1596,50 @@ button.ptile{cursor:pointer}
 .btn:has(.atl-cnt){position:relative}
 .go-boss .bport{flex:none}
 .bart.bimg:not(.big) .b-floor{display:none}
+/* ==== v7.6: retratos de las mascotas ==== */
+.pet.pimg .pet-img{display:block; width:100%; height:100%; object-fit:cover; border-radius:50%; background:#0b0818; box-shadow:0 0 0 2px color-mix(in srgb, var(--c2) 60%, #fff), 0 3px 10px rgba(0,0,0,.55)}
+.pet.pimg.st1 .pet-img{box-shadow:0 0 0 2px color-mix(in srgb, var(--c2) 70%, #fff), 0 0 10px color-mix(in srgb, var(--c2) 70%, transparent), 0 3px 10px rgba(0,0,0,.55)}
+.pet.pimg.st2 .pet-img{box-shadow:0 0 0 2.5px color-mix(in srgb, var(--c2) 75%, #fff), 0 0 16px color-mix(in srgb, var(--c2) 80%, transparent), 0 3px 12px rgba(0,0,0,.6)}
+.pet.pimg.shiny .pet-img{box-shadow:0 0 0 2.5px #ffd76a, 0 0 16px rgba(255,215,106,.75), 0 3px 12px rgba(0,0,0,.6)}
+.pet.pimg.shiny .pet-ic{filter:none !important}
+.pet.pimg .drift{z-index:3}
+.pet.pimg.plg{width:110px; height:110px}
+.hatch .pet.pimg.xl, .petsheet-art .pet.pimg.xl{width:210px; height:210px}
+.pet.pimg.xl .pet-img, .pet.pimg.plg .pet-img{border-radius:24%}
+.hatch .pet.pimg .pet-img{animation:petRev 1.1s ease-out both}
+@keyframes petRev{0%{filter:brightness(4) saturate(0); transform:scale(.6)} 60%{filter:brightness(1.4)} 100%{filter:none; transform:none}}
+/* Codex: galería de fases */
+.cx-main{position:relative; width:min(100%, 320px); aspect-ratio:1; margin:4px auto 10px; border-radius:20px; overflow:hidden; box-shadow:0 0 0 2px color-mix(in srgb, var(--vio) 60%, #fff), 0 0 24px color-mix(in srgb, var(--vio) 45%, transparent)}
+.cx-main.sh{box-shadow:0 0 0 2px #ffd76a, 0 0 26px rgba(255,215,106,.6)}
+.cx-main img{display:block; width:100%; height:100%; object-fit:cover}
+.cx-stb, .cx-shb{position:absolute; bottom:8px; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(5,3,12,.72); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px)}
+.cx-stb{left:8px; color:#fff} .cx-shb{right:8px; color:#ffd76a}
+.cx-phs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 auto 8px; max-width:320px}
+.cx-ph{position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 4px; border-radius:12px; border:1px solid var(--line); background:var(--panel); color:var(--tx); overflow:hidden}
+.cx-ph img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:9px}
+.cx-ph small{font-size:11.5px; color:var(--tx2)}
+.cx-ph.on{border-color:var(--vio); box-shadow:0 0 0 1px var(--vio), 0 0 12px color-mix(in srgb, var(--vio) 45%, transparent)} .cx-ph.on small{color:var(--tx)}
+.cx-ph.unk img{filter:blur(7px) brightness(.35) saturate(.2)}
+.cx-ph.unk b{position:absolute; top:34%; left:0; right:0; text-align:center; font-family:var(--f-ep); font-size:18px; color:var(--tx2)}
+.cx-tog{justify-content:center; margin:0 0 8px} .cx-tog .chip.on{border-color:var(--vio); color:var(--vio)} .cx-tog .chip:last-child.on{border-color:#ffd76a; color:#ffd76a}
+.cx-hint{text-align:center; margin:0 0 8px}
+/* Cinemática de evolución */
+.evo{position:relative; width:220px; height:220px; margin:6px auto 4px}
+.evo-a, .evo-b{position:absolute; inset:0; border-radius:24%; overflow:hidden}
+.evo img{display:block; width:100%; height:100%; object-fit:cover}
+.evo-a{animation:evoA 2.3s ease-in both}
+.evo-b{opacity:0; animation:evoB 1s 2.05s cubic-bezier(.2,1.3,.4,1) both; box-shadow:0 0 0 2.5px color-mix(in srgb, var(--vio) 70%, #fff), 0 0 26px color-mix(in srgb, var(--vio) 70%, transparent)}
+.evo.sh .evo-b{box-shadow:0 0 0 2.5px #ffd76a, 0 0 26px rgba(255,215,106,.75)}
+.evo-flash{position:absolute; inset:-40%; border-radius:50%; background:radial-gradient(circle, #fff 0%, rgba(255,255,255,.85) 28%, rgba(196,155,255,.45) 50%, transparent 70%); opacity:0; pointer-events:none; animation:evoF .9s 1.75s ease-out both}
+.evo-rays{position:absolute; inset:-30%; border-radius:50%; background:conic-gradient(from 0deg, transparent 0 8%, rgba(196,155,255,.35) 10%, transparent 12% 22%, rgba(255,255,255,.3) 24%, transparent 26% 38%, rgba(196,155,255,.35) 40%, transparent 42% 55%, rgba(255,255,255,.3) 57%, transparent 59% 72%, rgba(196,155,255,.35) 74%, transparent 76% 88%, rgba(255,255,255,.3) 90%, transparent 92%); opacity:0; animation:evoR 3.6s 1.9s linear both}
+@keyframes evoA{0%{filter:none; transform:scale(1)} 20%{filter:brightness(1.8)} 30%{filter:brightness(1)} 45%{filter:brightness(2.6) saturate(.6)} 55%{filter:brightness(1.2)} 68%{filter:brightness(3.5) saturate(.3); transform:scale(1.03)} 76%{filter:brightness(1.6)} 86%{filter:brightness(8) saturate(0); transform:scale(1.06); opacity:1} 100%{filter:brightness(10) saturate(0); transform:scale(.9); opacity:0}}
+@keyframes evoB{0%{opacity:0; filter:brightness(6) saturate(0); transform:scale(1.25)} 35%{opacity:1} 100%{opacity:1; filter:none; transform:scale(1)}}
+@keyframes evoF{0%{opacity:0; transform:scale(.4)} 30%{opacity:1} 100%{opacity:0; transform:scale(1.15)}}
+@keyframes evoR{0%{opacity:0; transform:rotate(0)} 15%{opacity:1} 100%{opacity:.5; transform:rotate(120deg)}}
+.evo-step{font-size:13px; color:var(--tx2); margin:6px 0 2px} .evo-step b{color:var(--vio)}
+.cine .evo ~ *{animation:evoTxt .5s 2.5s both}
+@keyframes evoTxt{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){ .evo-a{display:none} .evo-b, .evo-flash, .evo-rays, .cine .evo ~ *{animation:none; opacity:1} .evo-flash, .evo-rays{display:none} }
 </style>
 </head>
 <body>
@@ -3797,7 +3841,7 @@ function codexSheet(){
   const groups = [...EGG_ORDER.map(g=>[g, EGGS[g].n]), ['evento','Eventos']];
   return `<h3>Codex del Santuario</h3><p class="small muted">${Object.keys(S.codex||{}).filter(k=>!k.endsWith('*')).length} de ${PETS.length} especies · ${Object.keys(S.codex||{}).filter(k=>k.endsWith('*')).length} shiny.</p>` +
     groups.map(([g,n])=>`<div class="tier-h"><h3>${esc(n)}</h3></div><div class="pgrid">${PETS.filter(p=>p.egg===g).map(p=>{ const has = S.codex && S.codex[p.id]; const sh = S.codex && S.codex[p.id+'*'];
-      return `<${has?'button data-act="codexpet" data-v="'+p.id+'"':'div'} class="ptile ${has?'':'unk'}" style="--rc:${RAR_P[p.rar].col}">${has?petArt({id:p.id, stage:2, shiny:!!sh},'md'):`<span class="pet-sil">${ic(p.ic)}</span>`}<small>${has?esc(p.n):'???'}</small><span class="tiny" style="color:${RAR_P[p.rar].col}">${RAR_P[p.rar].n}${sh?' · ✨':''}</span></${has?'button':'div'}>`; }).join('')}</div>`).join('');
+      return `<${has?'button data-act="codexpet" data-v="'+p.id+'"':'div'} class="ptile ${has?'':'unk'}" style="--rc:${RAR_P[p.rar].col}">${has?petArt({id:p.id, stage:codexSt(p.id), shiny:false},'md'):`<span class="pet-sil">${ic(p.ic)}</span>`}<small>${has?esc(p.n):'???'}</small><span class="tiny" style="color:${RAR_P[p.rar].col}">${RAR_P[p.rar].n}${sh?' · ✨':''}</span></${has?'button':'div'}>`; }).join('')}</div>`).join('');
 }
 function hatchCine(r){ const P = PET[r.pi.id];
   return `<div class="hatch">${petArt(r.pi,'xl')}</div><div class="big-num" style="font-size:30px; color:${RAR_P[P.rar].col}">${r.pi.shiny?'✨ ¡Shiny! ✨':'¡Ha nacido!'}</div><h2 style="margin:4px 0">${esc(P.n)}</h2>
@@ -3944,7 +3988,7 @@ function gateOpenHTML(ws){
   return `<div class="gate-ov open" id="gateov"><div class="go-portal"></div><div class="go-in">
     <div class="go-k">Semana del ${esc(weekLabelShort(ws))}</div><h2 class="go-t">Se ha abierto una nueva Grieta</h2>
     ${th?`<div class="go-th">${ic(th.ic)} <b>${esc(th.n)}</b><small>${esc(th.d)}</small></div>`:''}${sp?`<div class="go-th">${ic(sp.ic||'crossed-swords')} <b>${esc(sp.n)}</b><small>${esc(sp.d||'')}</small></div>`:''}
-    ${bosses || '<p class="small">Esta semana no hay jefe: la horda espera en las salas.</p>'}
+    ${bosses || hordaGo()}
     <p class="go-msg">Prepárate, cazador: revisa tus runas y tu equipo antes de entrar.</p>
     <button class="btn wide" data-act="exportfile" style="margin-bottom:8px">💾 Guardar copia de la semana</button>
     <button class="btn primary wide" data-act="gateok">Entrar en la Grieta</button></div></div>`;
@@ -4807,7 +4851,7 @@ for (const R of RUNES) if (R.r==='evento' && R.ev && EVENTS[R.ev]) R.st = EVENTS
 for (const k in REGIONS) REGIONS[k].lore = REGIONS[k].lore.replace(/Antes de las Puertas/g,'Antes de las Grietas').replace(/la primera Puerta/g,'la primera Grieta');
 // Ficha de una especie desde el Codex
 function codexPetSheet(id){ const P = PET[id]; const sh = S.codex && S.codex[id+'*']; const own = (S.pets||[]).filter(p=>p.id===id); const best = own.reduce((a,p)=>Math.max(a,p.stars||0),0);
-  return `<div style="text-align:center"><div class="petsheet-art">${petArt({id, stage:2, shiny:!!sh},'xl')}</div><h3>${esc(P.n)}</h3>
+  return `<div style="text-align:center">${codexGallery(id)}<h3>${esc(P.n)}</h3>
     <div class="chips" style="justify-content:center; margin:8px 0"><span class="chip" style="color:${RAR_P[P.rar].col}">${RAR_P[P.rar].n}</span><span class="chip">${esc(EGGS[P.egg]?EGGS[P.egg].n:'Huevo de evento')}</span>${sh?'<span class="chip" style="color:var(--gold)">✨ Brillante descubierta</span>':''}</div></div>
     <div class="win"><b>Bonus</b><p class="small" style="margin:4px 0">Cría / Joven / Adulta: ${P.v.join(' / ')}${esc(P.txt)}</p><p class="tiny" style="margin:0">Cada estrella suma un 20 %; la versión brillante, un 10 % más.</p></div>
     <p class="small" style="text-align:center">${own.length?`Tienes ${own.length} ${own.length===1?'ejemplar':'ejemplares'}${best?` · la mejor con ${'⭐'.repeat(best)}`:''}.`:'Ya no tienes ningún ejemplar, pero sigue en tu Codex.'}</p>
@@ -5079,7 +5123,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.5.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.6.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -5351,7 +5395,7 @@ function screenPuerta(){
   if (w.special==='horda') {
     const n = [...Array(7)].filter((_,i)=>dayR(S,addD(ws,i)) && dayR(S,addD(ws,i)).chest).length;
     html += `<section class="gate"><div class="portal goldg"><div class="ring r3"></div><div class="ring"></div><div class="ring r2"></div><div class="core"></div><div class="swirl"></div>
-      <div class="boss-fig">${ic('tentacles-skull')||ic('kraken-tentacle')}</div></div>
+      ${hordaFig()}</div>
       <div class="gate-meta"><h2 class="boss-name">Grieta de Horda</h2><p class="muted">No hay jefe esta semana: cada sala limpia suelta un cofre con oro doble y un 20 % de pieza. ${n} de 7 salas limpias.</p></div></section>`;
   } else {
     const main = b.bosses.find(x=>!x.dead) || b.bosses[b.bosses.length-1]; const bo = BOSS[main.id]; const left = Math.max(0, main.hp-main.dmg);
@@ -5401,13 +5445,13 @@ function screenRoja(){
     <p class="muted small">Necesitas una Llave Roja. Cae con un 5 % de probabilidad cada vez que derrotas a un jefe semanal.</p>
     <p class="small">Dentro te espera un reto de 14 días sin escudos ni congeladores. Si lo superas: 200 de oro, una pieza legendaria garantizada, un 15 % de la mítica de tu clase, 3 Fragmentos de Sombra y un título único.</p></section>`;
   if (!r) return `<section class="gate"><div class="portal redg"><div class="ring r3"></div><div class="ring"></div><div class="ring r2"></div><div class="core"></div><div class="swirl"></div>
-      <div class="boss-stage">${bossArt('horned-skull')}</div>${embers(18)}</div>
+      <div class="boss-stage">${bossArt('horned-skull',0,'roja',1)}</div>${embers(18)}</div>
       <div class="gate-meta"><h2 class="boss-name">Guardián de la Puerta Roja</h2><p class="muted small">Tienes ${S.keys} ${S.keys===1?'Llave Roja':'Llaves Rojas'}. Al abrirla, el Sistema elige uno de estos retos:</p></div></section>
     <section class="win red">${RED_CHALLENGES.map(c=>`<div class="hit"><span>${esc(c.n)}</span></div>`).join('')}
       <p class="tiny" style="margin:10px 0">Dura 14 días y corre en paralelo a la Grieta semanal. Si fallas, solo pierdes la llave.</p><button class="btn primary red wide" data-act="redopen">Usar una Llave Roja</button></section>`;
   const cur = r.cnt[r.ch.k], left = Math.max(0, diffD(today(), r.end)+1);
   return `<section class="gate"><div class="portal redg"><div class="ring r3"></div><div class="ring"></div><div class="ring r2"></div><div class="core"></div><div class="swirl"></div>
-      <div class="boss-stage">${bossArt('horned-skull', r.ok)}</div>${embers(18)}</div>
+      <div class="boss-stage">${bossArt('horned-skull', r.ok, 'roja', 1)}</div>${embers(18)}</div>
       <div class="gate-meta"><h2 class="boss-name">${esc(r.ch.n)}</h2><p class="muted small">${r.ok?'Reto superado.':r.over?'El tiempo se ha agotado.':left+(left===1?' día restante':' días restantes')+' · hasta el '+dLabel(r.end)}</p>
       <div class="hp hpbig"><i style="width:${Math.min(100,cur/r.ch.t*100)}%; background:linear-gradient(90deg,#7a0d1c,var(--red))"></i><span>${cur} / ${r.ch.t}</span></div></div></section>
     <section class="win red"><p class="small" style="margin:0">Sin escudos ni congeladores. Recompensa: 200 de oro, pieza legendaria garantizada, un 15 % de la mítica de tu clase, 3 Fragmentos de Sombra y el título «${esc(TITLES.roja)}».</p>
@@ -5898,7 +5942,7 @@ function act(name, v, el){
     case 'egrel': releaseEgg(S, v); save(); closeSheet(); render(); toast('<b>Santuario</b> Huevo liberado: +5 Bayas Lunares.', 'vio'); break;
     case 'hatch': { const r = hatch(S, v); if (!r.ok) return toast(r.why,'red'); save(); render(); cine(hatchCine(r), {color: r.pi.shiny?'gold':'vio', n: r.pi.shiny?220:140}); break; }
     case 'feed': case 'feedall': { const pi = S.pets.find(p=>p.uid===v); const r = feedPet(S, v, name==='feedall' ? 999 : 1); if (!r.ok) return toast(r.why,'red'); save(); render(); if ($('#sheet')) openSheet(petSheet(v));
-      if (r.evolved) { closeSheet(); cine(`<div class="hatch">${petArt(pi,'xl')}</div><div class="big-num" style="font-size:30px">¡Evolución!</div><h2>${esc(PET[pi.id].n)} ya es ${PET_STAGE[pi.stage].toLowerCase()}</h2><p class="small">+${fmtV(petVal(S,pi))}${esc(PET[pi.id].txt)}</p>`, {color:'vio', n:160}); } break; }
+      if (r.evolved) { closeSheet(); cine(`${evoArt(pi)}<div class="big-num" style="font-size:30px">¡Evolución!</div><h2>${esc(PET[pi.id].n)} ya es ${PET_STAGE[pi.stage].toLowerCase()}</h2><p class="small">+${fmtV(petVal(S,pi))}${esc(PET[pi.id].txt)}</p>`, {color:'vio', n:160}); } break; }
     case 'petact': setActive(S, v); save(); render(); openSheet(petSheet(v)); break;
     case 'fuse': { const r = fusePet(S, v); if (!r.ok) return toast(r.why,'red'); save(); render(); openSheet(petSheet(v)); particles({color:'gold', n:90}); toast('<b>Santuario</b> ¡Fusión! Ahora tiene '+'⭐'.repeat(r.stars)+'.', 'vio'); break; }
     case 'shinyfuse': { const r = shinyFuse(S, v); if (!r.ok) return toast(r.why,'red'); save(); render(); openSheet(petSheet(v)); toast('<b>Santuario</b> Fusión brillante hecha.', 'vio'); break; }
@@ -6596,7 +6640,7 @@ function refScene(id, L){ const c = campInit(S);
   if (id==='trofeos') { const tro = S.trophy || []; return `<div class="scene sc-tro">${Array.from({length:PED_N(L)}, (_,i)=>{ const b = tro[i] && BOSS[tro[i]];
       return `<button class="ped" data-act="pedgo" data-v="${i}">${b?`<span class="tro-f">${ic(b.item && ITEMS[b.item] ? itemIcon(ITEMS[b.item]) : (b.ic||'crossed-swords'))}</span><small>${esc(b.n)}</small>`:'<span class="tro-e">+</span><small>Vacío</small>'}<i class="col"></i></button>`; }).join('')}</div>`; }
   if (id==='forja') return `<div class="scene sc-forja"><span class="furn"><i></i><i></i><i></i></span><span class="anv">${ic('anvil')}</span><span class="ham">🔨</span><span class="spark"></span></div>`;
-  if (id==='jardin') { const pets = (S.pets||[]).slice(0, 3); return `<div class="scene sc-jard"><span class="tree t1">🌳</span><span class="tree t2">🌲</span><span class="flw f1">🌸</span><span class="flw f2">🌼</span><span class="flw f3">🌷</span>${pets.map((pi,i)=>`<span class="walk w${i}">${petArt(pi,'sm')}</span>`).join('') || '<small class="sc-msg">Tus mascotas pasearán por aquí</small>'}</div>`; }
+  if (id==='jardin') { const pets = (S.pets||[]).slice(0, 3); return `<div class="scene sc-jard"><span class="tree t1">🌳</span><span class="tree t2">🌲</span><span class="flw f1">🌸</span><span class="flw f2">🌼</span><span class="flw f3">🌷</span>${pets.map((pi,i)=>`<span class="walk w${i}">${petArt(pi,'sm noimg')}</span>`).join('') || '<small class="sc-msg">Tus mascotas pasearán por aquí</small>'}</div>`; }
   if (id==='biblioteca') return `<div class="scene sc-bib"><span class="shelf"></span><span class="shelf s2"></span><span class="candle">🕯️</span></div><div class="row" style="gap:8px; margin:0 0 8px"><button class="btn sm" data-act="diarioall">📔 El Diario</button><button class="btn sm" data-act="goto" data-v="puerta:campana">📖 Releer la Campaña</button></div>`;
   if (id==='cuartel') { const sh = HABITS.filter(h=>S.shadows[h.id] && S.shadows[h.id].ext).slice(0, 6); return `<div class="scene sc-cuar">${sh.length ? sh.map((h,i)=>`<span class="shd" style="animation-delay:${i*0.4}s">${ic(SHADOWS[h.id][2])}</span>`).join('') : '<small class="sc-msg">Aquí formarán tus sombras cuando las extraigas</small>'}</div>`; }
   if (id==='observatorio') return `<div class="scene sc-obs">${Array.from({length:22}, (_,i)=>`<i class="st" style="left:${(hashStr('st'+i)%97)}%; top:${(hashStr('sy'+i)%80)}%; animation-delay:${(i%7)*0.4}s"></i>`).join('')}<i class="shoot"></i><i class="shoot s2"></i>${ic('night-sky')}</div>`;
@@ -6651,7 +6695,7 @@ refScene = function(id, L){ const c = campInit(S); const R = REFUGIO.find(x=>x.i
   if (id==='jardin') { const pets = (S.pets||[]).slice(0, 3); const lanes = [8, 40, 70];
     body = `<span class="sc-ico sc-bg t1">${I('pine-tree')}</span><span class="sc-ico sc-bg t2">${I('oak')}</span><span class="sc-ico sc-bg t3">${I('pine-tree')}</span><span class="sc-ground"></span>
       <span class="sc-ico sc-fg g1">${I('grass')}</span><span class="sc-ico sc-fg g2">${I('daisy')}</span><span class="sc-ico sc-fg g3">${I('mushrooms')}</span><span class="sc-ico sc-fg g4">${I('flower-emblem')}</span><span class="sc-ico sc-fly">${I('butterfly')}</span>
-      ${pets.map((pi,i)=>`<span class="sc-pet" style="left:${lanes[i]}%; animation-duration:${7+i*3}s; animation-delay:-${i*2}s">${petArt(pi,'sm')}</span>`).join('') || '<small class="sc-msg">Tus mascotas pasearán por aquí</small>'}`; }
+      ${pets.map((pi,i)=>`<span class="sc-pet" style="left:${lanes[i]}%; animation-duration:${7+i*3}s; animation-delay:-${i*2}s">${petArt(pi,'sm noimg')}</span>`).join('') || '<small class="sc-msg">Tus mascotas pasearán por aquí</small>'}`; }
   if (id==='biblioteca') body = `<span class="sc-ico sc-shelf s1">${I('bookshelf')}</span><span class="sc-ico sc-shelf s2">${I('bookshelf')}</span><span class="sc-ico sc-shelf s3">${I('bookshelf')}</span><span class="sc-ico sc-book">${I('open-book')}</span><span class="sc-ico sc-candle">${I('candle-light')}</span>`;
   if (id==='cuartel') { const sh = HABITS.filter(h=>S.shadows[h.id] && S.shadows[h.id].ext).slice(0, 5);
     body = `<span class="sc-ico sc-torch l">${I('torch')}</span><span class="sc-ico sc-torch r">${I('torch')}</span><span class="sc-ico sc-wall w1">${I('crossed-swords')}</span><span class="sc-ico sc-wall w2">${I('swords-emblem')}</span><span class="sc-ico sc-wall w3">${I('crossed-swords')}</span>
@@ -6819,7 +6863,7 @@ Object.assign(ICONS, {"wooden-chair": "M256 27.12c-44.3 0-88.4 3.36-119 9.99v63.
         <span class="sc-ico sc-bg t1">${I('pine-tree')}</span><span class="sc-ico sc-bg t3">${I('oak')}</span><span class="sc-ground"></span>
         <svg class="sc-river" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0,12 C15,4 25,18 40,10 S65,4 80,12 S95,16 100,10 L100,16 C90,20 78,14 64,18 S40,14 26,18 S8,14 0,18 Z" fill="#2c7bb6"/><path class="sh" d="M0,13 C15,6 25,17 40,11 S65,6 80,13 S95,15 100,11" fill="none" stroke="#9fd8ff" stroke-width=".6"/></svg>
         <span class="sc-ico sc-fg g1">${I('grass')}</span><span class="sc-ico sc-fg g2">${I('daisy')}</span><span class="sc-ico sc-fg g3">${I('mushrooms')}</span><span class="sc-ico sc-fg g4">${I('flower-emblem')}</span><span class="sc-ico sc-fly">${I('butterfly')}</span>
-        ${pets.map((pi,i)=>`<span class="sc-pet" style="left:${lanes[i]}%; animation-duration:${7+i*3}s; animation-delay:-${i*2}s">${petArt(pi,'sm')}</span>`).join('') || '<small class="sc-msg">Tus mascotas pasearán por aquí</small>'}`; }
+        ${pets.map((pi,i)=>`<span class="sc-pet" style="left:${lanes[i]}%; animation-duration:${7+i*3}s; animation-delay:-${i*2}s">${petArt(pi,'sm noimg')}</span>`).join('') || '<small class="sc-msg">Tus mascotas pasearán por aquí</small>'}`; }
     if (id==='biblioteca') { pre = `<div class="sc-btns"><button class="btn sm" data-act="diarioall">📔 El Diario</button><button class="btn sm" data-act="goto" data-v="puerta:campana">📖 Releer la Campaña</button></div>`;
       body = `<div class="sc-hall"><i class="wl"></i><i class="wr"></i><i class="fl"></i><i class="vp"></i></div><span class="sc-ico sc-cdl c1">${I('candle-light')}</span><span class="sc-ico sc-cdl c2">${I('candle-light')}</span><span class="sc-ico sc-book">${I('open-book')}</span>`; }
     if (id==='cuartel') { const sh = HABITS.filter(h=>S.shadows[h.id] && S.shadows[h.id].ext).slice(0, 4); const spots = [12, 36, 60, 80];
@@ -6877,7 +6921,7 @@ function refSel(id){ S.refSel = S.refSel || {}; S.refSel[id] = S.refSel[id] || [
 function slotView(id, v){
   if (id==='forja') { const iv = S.inv.find(x=>x.uid===v); return iv && ITEMS[iv.id] ? `<span class="sl-wpn r-${ITEMS[iv.id].r}">${ic(itemIcon(ITEMS[iv.id]))}</span>` : null; }
   if (id==='cuartel') { const sh = S.shadows[v]; return sh && sh.ext && SHADOWS[v] ? `<span class="sl-shd">${ic(SHADOWS[v][2])}<small>${'★'.repeat(sh.rank+1)}</small></span>` : null; }
-  if (id==='jardin') { const pi = (S.pets||[]).find(p=>p.uid===v); return pi ? `<span class="sl-pet">${petArt(pi,'sm')}</span>` : null; }
+  if (id==='jardin') { const pi = (S.pets||[]).find(p=>p.uid===v); return pi ? `<span class="sl-pet">${petArt(pi,'sm noimg')}</span>` : null; }
   return null; }
 function slotRow(id, L){ const sel = refSel(id); const n = PED_N(L);
   return `<div class="sl-row sl-${id}">${Array.from({length:n}, (_,i)=>{ const v = sel[i]; const view = v ? slotView(id, v) : null;
@@ -8903,7 +8947,7 @@ function diarioAllSheet(){ const D = diaInit(S); const ks = Object.keys(D).sort(
     return _a75(name, v, el); }; }
 
 // Colores de sección: Evolución semanal vuelve a su azul; el Diario, color cielo
-Object.assign(SEC_C, {'Evoluciónsemanal':'azul', 'Diario del Cazador':'#7fe0ff'});
+Object.assign(SEC_C, {'Evoluciónsemanal':'#5cb8ff', 'Diario del Cazador':'#7fe0ff'});
 
 // ==== v7.5: Retratos de los 62 jefes, Bestiario estilo Atlas, burbujas de «Nuevos» ====
 for (const b of BOSSES) PIC_KEYS.add('boss_'+b.id);
@@ -8971,6 +9015,75 @@ ATLAS_CAT.splice(3, 0, ['boss','Jefes','crossed-swords']);
 // Precarga del retrato grande de los jefes de la semana (para que la cinemática de conquista no salga vacía)
 setTimeout(()=>{ try { const w = S && S.weeks && S.weeks[wstart(today())]; (w && w.bosses || []).forEach(b=>{ const u = bPicHD(b.id); if (u) { const i = new Image(); i.src = u; } }); } catch(e) {} }, 2500);
 
+
+// ==== v7.6: ilustraciones de las mascotas (3 fases + brillantes), Horda y Puerta Roja ====
+// Archivos: img/<mascota>_<cria|joven|adulta>[_shiny].webp (+ miniatura img/t_...). Si falta, se ve el icono de siempre.
+const PET_PICS = ["armadillo_adulta", "armadillo_adulta_shiny", "armadillo_cria", "armadillo_cria_shiny", "armadillo_joven", "armadillo_joven_shiny", "calamar_adulta", "calamar_adulta_shiny", "calamar_cria", "calamar_cria_shiny", "calamar_joven", "calamar_joven_shiny", "ciervo_adulta", "ciervo_adulta_shiny", "ciervo_cria", "ciervo_cria_shiny", "ciervo_joven", "ciervo_joven_shiny", "colibri_adulta", "colibri_adulta_shiny", "colibri_cria", "colibri_cria_shiny", "colibri_joven", "colibri_joven_shiny", "dragoforja_adulta", "dragoforja_adulta_shiny", "dragoforja_cria", "dragoforja_cria_shiny", "dragoforja_joven", "dragoforja_joven_shiny", "dragonjade_adulta", "dragonjade_adulta_shiny", "dragonjade_cria", "dragonjade_cria_shiny", "dragonjade_joven", "dragonjade_joven_shiny", "ent_adulta", "ent_adulta_shiny", "ent_cria", "ent_cria_shiny", "ent_joven", "ent_joven_shiny", "erizo_adulta", "erizo_adulta_shiny", "erizo_cria", "erizo_cria_shiny", "erizo_joven", "erizo_joven_shiny", "gato_adulta", "gato_adulta_shiny", "gato_cria", "gato_cria_shiny", "gato_joven", "gato_joven_shiny", "golem_adulta", "golem_adulta_shiny", "golem_cria", "golem_cria_shiny", "golem_joven", "golem_joven_shiny", "grifo_adulta", "grifo_adulta_shiny", "grifo_cria", "grifo_cria_shiny", "grifo_joven", "grifo_joven_shiny", "grulla_adulta", "grulla_adulta_shiny", "grulla_cria", "grulla_cria_shiny", "grulla_joven", "grulla_joven_shiny", "hada_adulta", "hada_adulta_shiny", "hada_cria", "hada_cria_shiny", "hada_joven", "hada_joven_shiny", "halcon_adulta", "halcon_adulta_shiny", "halcon_cria", "halcon_cria_shiny", "halcon_joven", "halcon_joven_shiny", "ibice_adulta", "ibice_adulta_shiny", "ibice_cria", "ibice_cria_shiny", "ibice_joven", "ibice_joven_shiny", "jabali_adulta", "jabali_adulta_shiny", "jabali_cria", "jabali_cria_shiny", "jabali_joven", "jabali_joven_shiny", "kitsune_adulta", "kitsune_adulta_shiny", "kitsune_cria", "kitsune_cria_shiny", "kitsune_joven", "kitsune_joven_shiny", "koi_adulta", "koi_adulta_shiny", "koi_cria", "koi_cria_shiny", "koi_joven", "koi_joven_shiny", "kraken_adulta", "kraken_adulta_shiny", "kraken_cria", "kraken_cria_shiny", "kraken_joven", "kraken_joven_shiny", "lagarto_adulta", "lagarto_adulta_shiny", "lagarto_cria", "lagarto_cria_shiny", "lagarto_joven", "lagarto_joven_shiny", "liebre_adulta", "liebre_adulta_shiny", "liebre_cria", "liebre_cria_shiny", "liebre_joven", "liebre_joven_shiny", "lince_adulta", "lince_adulta_shiny", "lince_cria", "lince_cria_shiny", "lince_joven", "lince_joven_shiny", "lobezno_adulta", "lobezno_adulta_shiny", "lobezno_cria", "lobezno_cria_shiny", "lobezno_joven", "lobezno_joven_shiny", "luciernaga_adulta", "luciernaga_adulta_shiny", "luciernaga_cria", "luciernaga_cria_shiny", "luciernaga_joven", "luciernaga_joven_shiny", "mamut_adulta", "mamut_adulta_shiny", "mamut_cria", "mamut_cria_shiny", "mamut_joven", "mamut_joven_shiny", "nutria_adulta", "nutria_adulta_shiny", "nutria_cria", "nutria_cria_shiny", "nutria_joven", "nutria_joven_shiny", "pegaso_adulta", "pegaso_adulta_shiny", "pegaso_cria", "pegaso_cria_shiny", "pegaso_joven", "pegaso_joven_shiny", "polilla_adulta", "polilla_adulta_shiny", "polilla_cria", "polilla_cria_shiny", "polilla_joven", "polilla_joven_shiny", "raiju_adulta", "raiju_adulta_shiny", "raiju_cria", "raiju_cria_shiny", "raiju_joven", "raiju_joven_shiny", "tanuki_adulta", "tanuki_adulta_shiny", "tanuki_cria", "tanuki_cria_shiny", "tanuki_joven", "tanuki_joven_shiny", "topo_adulta", "topo_adulta_shiny", "topo_cria", "topo_cria_shiny", "topo_joven", "topo_joven_shiny", "tortuga_adulta", "tortuga_adulta_shiny", "tortuga_cria", "tortuga_cria_shiny", "tortuga_joven", "tortuga_joven_shiny", "unicornio_adulta", "unicornio_adulta_shiny", "unicornio_cria", "unicornio_cria_shiny", "unicornio_joven", "unicornio_joven_shiny"];
+for (const k of PET_PICS) PIC_KEYS.add(k);
+PIC_KEYS.add('boss_horda'); PIC_KEYS.add('boss_roja');
+const PET_FASE = ['cria','joven','adulta'];
+const petKey = (id, st, sh) => `${id}_${PET_FASE[st||0]}${sh?'_shiny':''}`;
+const petHas = (id, st, sh) => PIC_KEYS.has(petKey(id, st, sh));
+const PET_FB = {};
+function petFb(img, k){ try { const el = img.closest('.pet'); if (el && PET_FB[k]) el.outerHTML = PET_FB[k]; } catch(e) {} }
+
+// El retrato sustituye al icono (salvo en las escenas del Refugio, donde las mascotas pasean como figuritas)
+{ const _pa = petArt; petArt = function(pi, cls){ cls = cls || ''; const st = pi.stage||0; const k = petKey(pi.id, st, pi.shiny);
+    const fb = _pa(pi, cls.replace(/\bnoimg\b/,''));
+    if (/\bnoimg\b/.test(cls) || !PIC_KEYS.has(k)) return fb;
+    const big = /\b(xl|plg)\b/.test(cls); const u = big ? picHD(k) : pic(k); const fk = k+'|'+cls; PET_FB[fk] = fb;
+    const sty = (fb.match(/style="([^"]*)"/) || [,''])[1];
+    const drift = st===2 ? '<span class="drift"><i></i><i></i><i></i><i></i><i></i></span>' : '';
+    return `<span class="pet pimg st${st} ${pi.shiny?'shiny':''} ${cls}" style="${sty}">${drift}<span class="pet-ic"><img class="pet-img" src="${u}" alt="" draggable="false" decoding="async"${big?'':' loading="lazy"'} onerror="petFb(this,'${fk}')"></span></span>`; }; }
+
+// ---- Fases vistas (para el Codex): la mejor fase que ha alcanzado cada especie, normal y brillante ----
+function petSeen(s){ s.petSeen = s.petSeen || {};
+  for (const k of Object.keys(s.codex||{})) if (!(k in s.petSeen)) s.petSeen[k] = 0;
+  for (const p of (s.pets||[])) { const k = p.id + (p.shiny?'*':''); s.petSeen[k] = Math.max(s.petSeen[k]||0, p.stage||0); }
+  return s.petSeen; }
+{ const _sv = save; save = function(){ try { if (S) petSeen(S); } catch(e) {} return _sv.apply(this, arguments); }; }
+const codexSt = id => { try { return petSeen(S)[id]||0; } catch(e) { return 2; } };
+
+// ---- Codex: galería con las 3 fases y la versión brillante ----
+let CXSEL = null;
+function codexGallery(id){
+  const P = PET[id]; const v = petSeen(S); const shOk = !!(S.codex && S.codex[id+'*']);
+  if (!PET_FASE.some((f,i)=>petHas(id,i,false))) return `<div class="petsheet-art">${petArt({id, stage:codexSt(id), shiny:shOk},'xl')}</div>`;
+  let sel = CXSEL && CXSEL.id===id ? CXSEL : null;
+  const sh = sel ? sel.sh && shOk : false; const best = v[id+(sh?'*':'')]||0; const st = sel ? Math.min(sel.st, best) : best;
+  const k = petKey(id, st, sh); const u = picHD(k);
+  const main = u ? `<div class="cx-main${sh?' sh':''}"><img src="${u}" alt="" draggable="false" decoding="async">${sh?'<span class="cx-shb">✨ Brillante</span>':''}<span class="cx-stb">${PET_STAGE[st]}</span></div>` : `<div class="petsheet-art">${petArt({id, stage:st, shiny:sh},'xl')}</div>`;
+  const phases = PET_FASE.map((f,i)=>{ const ok = i <= best; const t = pic(petKey(id, i, sh)) || pic(petKey(id, i, false));
+    if (!ok) return `<div class="cx-ph unk">${t?`<img src="${t}" alt="" loading="lazy">`:''}<b>???</b><small>${PET_STAGE[i]}</small></div>`;
+    return `<button class="cx-ph${i===st?' on':''}" data-act="cxph" data-v="${id}:${i}:${sh?1:0}">${t?`<img src="${t}" alt="" loading="lazy">`:petArt({id, stage:i, shiny:sh},'md noimg')}<small>${PET_STAGE[i]}</small></button>`; }).join('');
+  const tog = shOk && petHas(id, 0, true) ? `<div class="chips cx-tog"><button class="chip ${sh?'':'on'}" data-act="cxph" data-v="${id}:${st}:0">Normal</button><button class="chip ${sh?'on':''}" data-act="cxph" data-v="${id}:${Math.min(st, v[id+'*']||0)}:1">✨ Brillante</button></div>`
+    : `<p class="tiny cx-hint">${shOk ? '' : 'La versión brillante sigue oculta: sale en 1 de cada 20 huevos.'}</p>`;
+  return main + `<div class="cx-phs">${phases}</div>` + tog;
+}
+{ const _a77 = act; act = function(name, v, el){
+    if (name==='cxph') { const [id, st, sh] = v.split(':'); CXSEL = {id, st:+st, sh:sh==='1'}; openSheet(codexPetSheet(id)); return; }
+    if (name==='codexpet') CXSEL = null;
+    return _a77(name, v, el); }; }
+
+// ---- Cinemática de evolución: la fase anterior brilla, destello y aparece la nueva ----
+function evoArt(pi){ const st = pi.stage||0; const a = petKey(pi.id, st-1, pi.shiny), b = petKey(pi.id, st, pi.shiny);
+  if (st < 1 || !PIC_KEYS.has(a) || !PIC_KEYS.has(b)) return `<div class="hatch">${petArt(pi,'xl')}</div>`;
+  return `<div class="evo${pi.shiny?' sh':''}"><span class="evo-rays"></span><div class="evo-a"><img src="${picHD(a)}" alt=""></div><div class="evo-b"><img src="${picHD(b)}" alt=""></div><span class="evo-flash"></span></div><div class="evo-step">${PET_STAGE[st-1]} → <b>${PET_STAGE[st]}</b></div>`; }
+// La ficha precarga la siguiente fase para que la cinemática no salga vacía
+{ const _ps = petSheet; petSheet = function(uid){ try { const pi = S.pets.find(p=>p.uid===uid); if (pi && pi.stage < 2) { const k = petKey(pi.id, pi.stage+1, pi.shiny); if (PIC_KEYS.has(k)) { const i = new Image(); i.src = picHD(k); } const k0 = petKey(pi.id, pi.stage, pi.shiny); if (PIC_KEYS.has(k0)) { const j = new Image(); j.src = picHD(k0); } } } catch(e) {} return _ps(uid); }; }
+
+// ---- Atlas: nueva categoría «Mascotas» (cada fase y cada brillante, cuando las consigues) ----
+ATLAS_CAT.splice(4, 0, ['pet','Mascotas','paw-heart']);
+{ const _al = atlasList; atlasList = function(s){ const L = _al(s); const v = petSeen(s);
+  for (const P of PETS) for (const sh of [false, true]) for (let i=0; i<3; i++) { const k = petKey(P.id, i, sh); if (!PIC_KEYS.has(k)) continue;
+    L.push({k, cat:'pet', sq:1, n:`${P.n} · ${PET_STAGE[i]}${sh?' ✨':''}`, src:pic(k), hd:picHD(k), ok:(P.id+(sh?'*':'')) in v && v[P.id+(sh?'*':'')] >= i, hint:sh ? 'Versión brillante' : (P.ev ? 'Mascota de evento' : (EGGS[P.egg] ? EGGS[P.egg].n : '')), txt:(typeof PET_LORE !== 'undefined' && i===2 && !sh && PET_LORE[P.id]) || ''}); }
+  try { const A = atlasInit(s); if (!A.pet0) { for (const x of L) if (x.cat==='pet' && x.ok) A.v[x.k] = 1; A.pet0 = 1; } } catch(e) {}
+  return L; }; }
+
+// ---- Horda y Puerta Roja con ilustración ----
+function hordaFig(){ return PIC_KEYS.has('boss_horda') ? `<div class="boss-stage">${bossArt('tentacles-skull', 0, 'horda', 1)}</div>` : `<div class="boss-fig">${ic('tentacles-skull')||ic('kraken-tentacle')}</div>`; }
+function hordaGo(){ return PIC_KEYS.has('boss_horda') ? `<div class="go-boss"><div class="bport" style="width:76px; height:76px">${bossArt('tentacles-skull', 0, 'horda')}</div><div style="text-align:left; min-width:0"><b>La Horda</b><small>Esta semana no hay jefe: la horda espera en las salas.</small></div></div>` : '<p class="small">Esta semana no hay jefe: la horda espera en las salas.</p>'; }
+
 function boot(){
   setInterval(tickTimers, 1000);
   S = lsGet(); if (S) afterLoad();
@@ -8980,6 +9093,5 @@ function boot(){
 boot();
 
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
-</body>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script></body>
 </html>
