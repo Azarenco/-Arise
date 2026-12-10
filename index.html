@@ -1662,6 +1662,8 @@ img.mob-img{display:block; object-fit:cover; border-radius:50%; background:#0b08
 .best.unk img.mob-img{filter:blur(3px) brightness(.25) saturate(.4); box-shadow:0 0 0 1px var(--line)}
 .mob-big{width:190px; height:190px; margin:0 auto 10px; border-radius:20px; overflow:hidden; box-shadow:0 0 0 2px var(--red), 0 0 26px color-mix(in srgb, var(--red) 40%, transparent)}
 .mob-big img.mob-img{width:100%; height:100%; border-radius:0}
+/* v7.9 · ilustraciones de la Armería */
+img.ic.item-img{object-fit:cover; border-radius:18%; background:#0b0818; fill:none; box-shadow:0 0 0 1px rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
@@ -4133,7 +4135,7 @@ function anvilSheet(rar){
   const F = FUSE[rar]; const c = fuseCands(S, rar); FUSESEL = FUSESEL.filter(u=>c.some(x=>x.uid===u));
   const ok = FUSESEL.length===3 && S.gold>=F.g && S.ess>=F.e && S.cores>=F.c;
   return `<h3>Yunque · ${RAR_INFO[rar].n} → ${RAR_INFO[F.to].n}</h3><p class="small muted">Elige 3 piezas. Se pierden al fundirlas (con su forja). Coste: ${nf(F.g)} de oro · ${F.e} de Esencia${F.c?` · ${F.c} Núcleos`:''}.</p>
-    <div class="anv-list">${c.map(x=>{ const it = ITEMS[x.id]; const on = FUSESEL.includes(x.uid); return `<button class="anv-p ${on?'on':''}" data-act="anvsel" data-v="${x.uid}" data-r="${rar}">${ic(itemIcon(it))}<span><b>${esc(it.n)}${x.plus?` +${x.plus}`:''}</b><small>${esc(SLOT_N[it.slot])}${it.cls&&CLASSES[it.cls]?' · '+esc(CLASSES[it.cls].n):''}</small></span><i>${on?'✓':''}</i></button>`; }).join('')}</div>
+    <div class="anv-list">${c.map(x=>{ const it = ITEMS[x.id]; const on = FUSESEL.includes(x.uid); return `<button class="anv-p ${on?'on':''}" data-act="anvsel" data-v="${x.uid}" data-r="${rar}">${itemArt(it)}<span><b>${esc(it.n)}${x.plus?` +${x.plus}`:''}</b><small>${esc(SLOT_N[it.slot])}${it.cls&&CLASSES[it.cls]?' · '+esc(CLASSES[it.cls].n):''}</small></span><i>${on?'✓':''}</i></button>`; }).join('')}</div>
     <button class="btn primary wide" data-act="anvgo" data-v="${rar}" ${ok?'':'disabled'} style="margin-top:12px">Fundir ${FUSESEL.length}/3</button>` + wallet(['gold','ess','cores']);
 }
 // ---- Interfaz: Huevo dirigido y Cebo ----
@@ -4593,7 +4595,7 @@ function firmasPanel(){ const e = ecoInit(S); const ids = Object.keys(S.kills||{
   const own = k => S.inv.some(iv=>iv.id===BOSS[k].item); ids.sort((a,b)=>own(a)-own(b) || BOSS[a].rank-BOSS[b].rank);
   return `<div class="tier-h"><h3>⚒️ Forja de firmas</h3><span class="chip">${ic('anvil')} ${e} ${e===1?'Eco':'Ecos'}</span></div><p class="tiny" style="margin:-4px 0 8px">Los Ecos son una moneda única: los consigues al volver a derrotar a un jefe que ya conocías y en los guardianes de la Torre. Con 3 Ecos forjas la pieza firma que quieras de cualquier jefe que hayas derrotado.</p>
     ${ids.length ? ids.map(k=>{ const B = BOSS[k]; const C = FIRMA_COST(B.rank); const ok = e>=3 && S.gold>=C.g && S.ess>=C.e && S.cores>=C.c;
-      return `<div class="shop-item"><div class="sic">${ic(itemIcon(ITEMS[B.item]))}</div><div class="info"><b>${esc(ITEMS[B.item].n)}</b><small>${esc(B.n)}${own(k)?' · ya la tienes':''} · 3 Ecos · ${nf(C.g)} de oro · ${C.e} de Esencia · ${C.c} Núcleos</small></div><button class="btn sm gold" data-act="firma" data-v="${k}" ${ok?'':'disabled'}>Forjar</button></div>`; }).join('') : '<p class="tiny">Derrota algún jefe con pieza firma para poder forjarla.</p>'}`; }
+      return `<div class="shop-item"><div class="sic">${itemArt(ITEMS[B.item])}</div><div class="info"><b>${esc(ITEMS[B.item].n)}</b><small>${esc(B.n)}${own(k)?' · ya la tienes':''} · 3 Ecos · ${nf(C.g)} de oro · ${C.e} de Esencia · ${C.c} Núcleos</small></div><button class="btn sm gold" data-act="firma" data-v="${k}" ${ok?'':'disabled'}>Forjar</button></div>`; }).join('') : '<p class="tiny">Derrota algún jefe con pieza firma para poder forjarla.</p>'}`; }
 if (typeof bestiarySheet === 'function') { const _b = bestiarySheet; bestiarySheet = function(){ return _b(); }; }
 
 // ---- Resonancia: copias que refuerzan el efecto de la pieza ----
@@ -5145,7 +5147,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.8.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.9.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -5454,7 +5456,7 @@ function screenPuerta(){
   if (w.special!=='horda') {
     const bo = BOSS[b.bosses[0].id]; const it = ITEMS[bo.item]; const killed = S.kills[bo.id];
     html += `<section class="win"><div class="wh">${ic('open-treasure-chest')}<h2>Botín</h2></div>
-      <div class="row" style="align-items:flex-start"><div class="it r-${it.r}" style="width:64px">${ic(itemIcon(it))}</div>
+      <div class="row" style="align-items:flex-start"><div class="it r-${it.r}" style="width:64px">${itemArt(it)}</div>
       <div><b class="rname" style="--rc:var(--c-${it.r})">${esc(it.n)}</b><div class="tiny">${killed?'Ya la tienes: ahora cae con un 15 %':'Pieza firma garantizada la primera vez'}</div><div class="small muted">${esc(it.d)}</div></div></div>
       <p class="small muted" style="margin:10px 0 0">Además: ~${nf(30*(w.rank+1)*(b.bosses[0].fug?2:1))} de oro, 1-3 Núcleos y una pieza al azar.</p></section>`;
   }
@@ -5511,7 +5513,7 @@ function screenCronica(){
       ${x.cur ? dayStrip(x) : ''}
       <div class="chron-grid"><div><b>${x.pct} %</b><small>${x.doneN}/${x.total} tareas</small></div><div><b>${x.rooms}/${x.act}</b><small>salas limpias</small></div><div><b>${x.qDone}/${x.qExp}</b><small>cupos</small></div><div><b>${nf(x.xp)}</b><small>XP</small></div></div>
       <div class="hp" style="margin-top:8px"><i style="width:${x.b?Math.min(100,x.b.dealt/x.b.total*100):0}%"></i><span>${x.b?nf(x.b.dealt)+' / '+nf(x.b.total)+' de daño':''}</span></div>
-      ${w.lootItems&&w.lootItems.length?`<div class="chips" style="margin-top:8px">${w.lootItems.map(id=>{ const it = ITEMS[id]; return `<span class="chip" style="color:var(--c-${it.r})">${ic(itemIcon(it))}${esc(it.n)}</span>`; }).join('')}</div>`:''}
+      ${w.lootItems&&w.lootItems.length?`<div class="chips" style="margin-top:8px">${w.lootItems.map(id=>{ const it = ITEMS[id]; return `<span class="chip" style="color:var(--c-${it.r})">${itemArt(it)}${esc(it.n)}</span>`; }).join('')}</div>`:''}
     </section>`; }
   return h;
 }
@@ -5528,7 +5530,7 @@ function bossInfoSheet(id, back){
   const b = BOSS[id]; const k = S.kills[id]; const it = ITEMS[b.item];
   return `<div style="text-align:center">${bossBan(b,k)}
     <h3>${k||curRank(S)>=b.rank?esc(b.n):'???'}</h3><p class="small muted">${b.rank>=0?'Rango '+RANKS[b.rank]:'Jefe de evento'} · Débil a ${b.weak||'nada'}${b.resist?' · Resiste '+b.resist:''} · Derrotado ${k||0} ${k===1?'vez':'veces'}</p>${b.trait?`<p class="small"><b>${esc(TRAITS[b.trait].n)}:</b> <span class="muted">${esc(TRAITS[b.trait].d)}</span></p>`:''}</div>
-    <div class="win"><div class="row"><div class="it r-${it.r}" style="width:56px">${ic(itemIcon(it))}</div><div><b class="rname" style="--rc:var(--c-${it.r})">${esc(it.n)}</b><div class="tiny">${RAR_INFO[it.r].n} · ${SLOT_N[it.slot]} · ${it.cls?CLASSES[it.cls].n:'Todas las clases'}</div><div class="small muted">${esc(it.d)}</div></div></div></div>
+    <div class="win"><div class="row"><div class="it r-${it.r}" style="width:56px">${itemArt(it)}</div><div><b class="rname" style="--rc:var(--c-${it.r})">${esc(it.n)}</b><div class="tiny">${RAR_INFO[it.r].n} · ${SLOT_N[it.slot]} · ${it.cls?CLASSES[it.cls].n:'Todas las clases'}</div><div class="small muted">${esc(it.d)}</div></div></div></div>
     ${back?`<button class="btn wide" data-act="bestiary">← Volver al Bestiario</button>`:''}`;
 }
 
@@ -5580,7 +5582,7 @@ function shadowSheet(hid){
 // ---------- EQUIPO ----------
 function slotTile(sl){
   const u = S.eq[sl]; const iv = u && invGet(S,u); const it = iv && ITEMS[iv.id];
-  return `<button class="slot ${it?'r-'+it.r:''}" data-act="slot" data-v="${sl}" aria-label="${SLOT_N[sl]}${it?': '+esc(it.n):''}">${it?ic(itemIcon(it)):''}${iv&&iv.plus?`<span class="plus">+${iv.plus}</span>`:''}${engDots(iv)}<small>${SLOT_N[sl]}</small></button>`;
+  return `<button class="slot ${it?'r-'+it.r:''}" data-act="slot" data-v="${sl}" aria-label="${SLOT_N[sl]}${it?': '+esc(it.n):''}">${it?itemArt(it):''}${iv&&iv.plus?`<span class="plus">+${iv.plus}</span>`:''}${engDots(iv)}<small>${SLOT_N[sl]}</small></button>`;
 }
 function screenEquipo(){
   const st = statsAll(S); const max = Math.max(1, ...STATS.map(x=>st[x]+(PEND[x]||0)));
@@ -5607,7 +5609,7 @@ function screenEquipo(){
   const eqd = new Set(Object.values(S.eq));
   if (EQT==='arm') html += `<section class="win"><div class="wh">${ic('locked-chest')}<h2>Inventario</h2><button class="btn sm" data-act="armory">${ic('swords-emblem')}Armería · ${Object.keys(S.seen||{}).length}/${Object.keys(ITEMS).length}</button></div>
     <div class="field" style="margin:0 0 8px"><label for="invf">Mostrar</label><select id="invf" data-chg="invf">${filt.map(f=>{ const n = f==='todo' ? S.inv.length : S.inv.filter(x=>ITEMS[x.id].slot===f).length; return `<option value="${f}" ${INVF===f?'selected':''}>${f==='todo'?'Todas las piezas':SLOT_N[f]} (${n})</option>`; }).join('')}</select></div>
-    <div class="inv">${items.map(x=>{ const it = ITEMS[x.id]; return `<button class="it r-${it.r} ${eqd.has(x.uid)?'eqd':''}" data-act="item" data-v="${x.uid}" aria-label="${esc(it.n)}">${ic(itemIcon(it))}${x.plus?`<span class="plus">+${x.plus}</span>`:''}${engDots(x)}${x.res?`<span class="resd">${'◆'.repeat(x.res)}</span>`:''}</button>`; }).join('')}</div></section>`;
+    <div class="inv">${items.map(x=>{ const it = ITEMS[x.id]; return `<button class="it r-${it.r} ${eqd.has(x.uid)?'eqd':''}" data-act="item" data-v="${x.uid}" aria-label="${esc(it.n)}">${itemArt(it)}${x.plus?`<span class="plus">+${x.plus}</span>`:''}${engDots(x)}${x.res?`<span class="resd">${'◆'.repeat(x.res)}</span>`:''}</button>`; }).join('')}</div></section>`;
   return html;
 }
 function questPanel(){
@@ -5626,7 +5628,7 @@ function itemSheet(uid){
   const iv = invGet(S,uid); const it = effItem(iv); const k = itemK(S,it); const st = ivStats(iv, it, k);
   const eq = S.eq[it.slot]===uid; const ce = canEquip(S,uid); const si = it.set && SET_INFO[it.set];
   const fc = iv.plus<5 ? forgeCost(S, iv.plus) : null;
-  return `<div class="row" style="align-items:flex-start"><div class="it r-${it.r}" style="width:84px">${ic(itemIcon(it))}${iv.plus?`<span class="plus">+${iv.plus}</span>`:''}${engDots(iv)}</div>
+  return `<div class="row" style="align-items:flex-start"><div class="it r-${it.r}" style="width:84px">${itemArt(it)}${iv.plus?`<span class="plus">+${iv.plus}</span>`:''}${engDots(iv)}</div>
     <div style="flex:1"><h3 class="rname" style="--rc:var(--c-${it.r})">${esc(it.n)}${iv.plus?' +'+iv.plus:''}</h3><div class="tiny">${RAR_INFO[it.r].n} · ${SLOT_N[it.slot]} · ${it.cls?CLASSES[it.cls].n:'Todas las clases'} · Rango ${RANKS[it.rank]}</div>
     <div class="chips" style="margin-top:8px">${Object.entries(st).map(([s,v])=>`<span class="chip" style="color:${STAT_INFO[s].c}">+${v} ${s}</span>`).join('')}</div></div></div>
     ${it.d?`<p class="small" style="margin:12px 0 0">${esc(it.d)}${k>1?' <span class="tiny">(+25 % por ser de tu clase)</span>':''}</p>`:''}
@@ -5649,12 +5651,12 @@ function itemSheet(uid){
 }
 function slotSheet(sl){
   const list = S.inv.filter(x=>ITEMS[x.id].slot===sl).sort((a,b)=>RAR.indexOf(ITEMS[b.id].r)-RAR.indexOf(ITEMS[a.id].r));
-  return `<h3>${SLOT_N[sl]}</h3><div class="inv" style="margin-top:10px">${list.map(x=>{ const it = ITEMS[x.id]; return `<button class="it r-${it.r} ${S.eq[sl]===x.uid?'eqd':''}" data-act="item" data-v="${x.uid}" aria-label="${esc(it.n)}">${ic(itemIcon(it))}${x.plus?`<span class="plus">+${x.plus}</span>`:''}${engDots(x)}</button>`; }).join('')}</div>`;
+  return `<h3>${SLOT_N[sl]}</h3><div class="inv" style="margin-top:10px">${list.map(x=>{ const it = ITEMS[x.id]; return `<button class="it r-${it.r} ${S.eq[sl]===x.uid?'eqd':''}" data-act="item" data-v="${x.uid}" aria-label="${esc(it.n)}">${itemArt(it)}${x.plus?`<span class="plus">+${x.plus}</span>`:''}${engDots(x)}</button>`; }).join('')}</div>`;
 }
 
 function armorySheet(){
   const seen = S.seen||{}; const tot = Object.keys(ITEMS).length; const n = Object.keys(seen).length;
-  const tile = it => { const k = seen[it.id]; return `<button class="it ${k?'r-'+it.r:'unk'}" ${k?`data-act="armitem" data-v="${it.id}"`:''} aria-label="${k?esc(it.n):'Pieza sin descubrir'}">${ic(itemIcon(it))}</button>`; };
+  const tile = it => { const k = seen[it.id]; return `<button class="it ${k?'r-'+it.r:'unk'}" ${k?`data-act="armitem" data-v="${it.id}"`:''} aria-label="${k?esc(it.n):'Pieza sin descubrir'}">${itemArt(it)}</button>`; };
   let h = `<h3>Armería</h3><p class="small muted" style="margin:0 0 6px">${n} de ${tot} piezas descubiertas. Las que aún no has conseguido salen en sombra.</p>`;
   for (const cls in SETS) { h += `<div class="tier-h"><h3>${ic(CLASSES[cls].ic)} ${CLASSES[cls].n}</h3></div>`;
     for (const set of SETS[cls]) { const ids = SLOTS.map(sl=>set.id+'_'+sl); const got = ids.filter(id=>seen[id]).length;
@@ -5672,7 +5674,7 @@ function armorySheet(){
 }
 function armItemSheet(id){
   const it = ITEMS[id]; const st = itemStats(it, 0, 1); const si = it.set && SET_INFO[it.set];
-  return `<div class="row" style="align-items:flex-start"><div class="it r-${it.r}" style="width:84px">${ic(itemIcon(it))}</div><div style="flex:1"><h3 class="rname" style="--rc:var(--c-${it.r})">${esc(it.n)}</h3>
+  return `<div class="row" style="align-items:flex-start"><div class="it r-${it.r}" style="width:84px">${itemArt(it)}</div><div style="flex:1"><h3 class="rname" style="--rc:var(--c-${it.r})">${esc(it.n)}</h3>
     <div class="tiny">${RAR_INFO[it.r].n} · ${SLOT_N[it.slot]} · ${it.cls?CLASSES[it.cls].n:'Todas las clases'} · Rango ${RANKS[it.rank]}</div>
     <div class="chips" style="margin-top:8px">${Object.entries(st).map(([s,v])=>`<span class="chip" style="color:${STAT_INFO[s].c}">+${v} ${s}</span>`).join('')}</div></div></div>
     ${it.d?`<p class="small" style="margin:12px 0 0">${esc(it.d)}</p>`:''}${si?`<p class="tiny">${esc(si.n)} · 4: ${esc(si.b4.d)} · 6: ${esc(si.b6.d)}</p>`:''}${it.boss?`<p class="tiny">Pieza firma de ${esc(BOSS[it.boss].n)}.</p>`:''}
@@ -6507,7 +6509,7 @@ function screenFavor(){ const e = encInit(S);
   return h; }
 function chestSheet(r, t){ const pool = (REG_LEG[r]||[]).filter(id=>!legOwned(S,id)); const R = REGIONS[r];
   return `<div style="text-align:center"><span class="expic big" style="color:${R.c}">${ic('locked-chest')}</span><h3>Cofre Legendario de ${esc(R.n)}</h3><p class="small muted">Elige una pieza. Las demás seguirán esperándote.</p></div>
-    ${pool.map(id=>{ const it = ITEMS[id]; return `<button class="choice" data-act="favgo" data-v="${r}:${t}:${id}"><b>${ic(itemIcon(it))} ${esc(it.n)}</b><small>${esc(it.d)}</small></button>`; }).join('')}`; }
+    ${pool.map(id=>{ const it = ITEMS[id]; return `<button class="choice" data-act="favgo" data-v="${r}:${t}:${id}"><b>${itemArt(it)} ${esc(it.n)}</b><small>${esc(it.d)}</small></button>`; }).join('')}`; }
 // ---- Diario entero ----
 function diarioAll(){ const c = campInit(S); return `<h3>📔 El Diario entero</h3>` + REG_ORDER.map(r=>{ const R = REGIONS[r]; const n = c.frag[r]||0;
   return `<div class="regl" style="--rc:${R.c}"><div class="spread"><b>${ic(R.ic)} ${esc(R.n)}</b><span class="tiny">${n}/10</span></div>${DIARIO[r].map((t,i)=>`<div class="frag ${i<n?'':'unk'}"><b>${i+1}</b><p>${i<n?esc(t):'???'}</p></div>`).join('')}</div>`; }).join(''); }
@@ -6941,7 +6943,7 @@ const REF_BG = {"trofeos": "", "forja": "", "observatorio": "", "cuartel": "", "
 const SLOT_KIND = {forja:'arma', cuartel:'sombra', jardin:'mascota'};
 function refSel(id){ S.refSel = S.refSel || {}; S.refSel[id] = S.refSel[id] || []; return S.refSel[id]; }
 function slotView(id, v){
-  if (id==='forja') { const iv = S.inv.find(x=>x.uid===v); return iv && ITEMS[iv.id] ? `<span class="sl-wpn r-${ITEMS[iv.id].r}">${ic(itemIcon(ITEMS[iv.id]))}</span>` : null; }
+  if (id==='forja') { const iv = S.inv.find(x=>x.uid===v); return iv && ITEMS[iv.id] ? `<span class="sl-wpn r-${ITEMS[iv.id].r}">${itemArt(ITEMS[iv.id])}</span>` : null; }
   if (id==='cuartel') { const sh = S.shadows[v]; return sh && sh.ext && SHADOWS[v] ? `<span class="sl-shd">${ic(SHADOWS[v][2])}<small>${'★'.repeat(sh.rank+1)}</small></span>` : null; }
   if (id==='jardin') { const pi = (S.pets||[]).find(p=>p.uid===v); return pi ? `<span class="sl-pet">${petArt(pi,'sm')}</span>` : null; }
   return null; }
@@ -6992,7 +6994,7 @@ const RUNE_SLOTS = L => L >= 5 ? 7 : L >= 3 ? 5 : 3;
 /* cuartel ya actualizado en REF_BG */
 let REFSHEET = {id:null, i:0, f:'todo'};
 function slotOptions(id){
-  if (id==='forja') return S.inv.filter(x=>ITEMS[x.id] && ITEMS[x.id].slot==='arma').map(x=>{ const it = ITEMS[x.id]; return {v:x.uid, art:`<span class="slc-ic r-${it.r}">${ic(itemIcon(it))}</span>`, n:it.n + (x.plus?' +'+x.plus:''), sub:RAR_INFO[it.r].n, g:RAR_INFO[it.r].n}; });
+  if (id==='forja') return S.inv.filter(x=>ITEMS[x.id] && ITEMS[x.id].slot==='arma').map(x=>{ const it = ITEMS[x.id]; return {v:x.uid, art:`<span class="slc-ic r-${it.r}">${itemArt(it)}</span>`, n:it.n + (x.plus?' +'+x.plus:''), sub:RAR_INFO[it.r].n, g:RAR_INFO[it.r].n}; });
   if (id==='runas') return RUNES.filter(R=>runeLevel(S,R.id)).map(R=>({v:R.id, art:`<span class="slc-rune" style="--gc:${R.gc}">${runeStage(R.id,'rs-xs')}</span>`, n:R.n, sub:'Runa '+R.gl+' · nivel '+['I','II','III'][runeLevel(S,R.id)-1], g:RUNE_RAR_N[R.r]}));
   if (id==='jardin') return (S.pets||[]).map(p=>{ const P = PET[p.id]; const egg = EGGS[P.egg] ? EGGS[P.egg].n.replace(/^Huevo (de |del )?/,'') : 'Evento'; return {v:p.uid, art:`<span class="slc-pet">${petArt(p,'sm')}</span>`, n:P.n + (p.shiny?' ✨':''), sub:PET_STAGE[p.stage]+' · '+RAR_P[P.rar].n, g:egg}; });
   if (id==='cuartel') return HABITS.filter(h=>S.shadows[h.id] && S.shadows[h.id].ext).map(h=>{ const sh = S.shadows[h.id]; return {v:h.id, art:`<span class="slc-shd">${ic(SHADOWS[h.id][2])}</span>`, n:SHADOWS[h.id][0].split(',')[0], sub:h.n+' · '+'★'.repeat(sh.rank+1), g:SH_RANKS[sh.rank]}; });
@@ -7785,7 +7787,7 @@ firmasPanel = function(){ const e = ecoInit(S); const ids = Object.keys(S.kills|
     return `<button class="chip ${FIRMF===r?'on':''}" data-act="firmf" data-v="${r}" aria-pressed="${FIRMF===r}">${r==='todo'?'Todos':r==='ev'?'Evento':'Rango '+r} · ${c}</button>`; }).join('')}</div>` : '';
   return `<div class="tier-h"><h3>⚒️ Forja de firmas</h3><span class="chip ecoc">${ic('anvil')} ${e} ${e===1?'Eco':'Ecos'}</span></div><p class="tiny" style="margin:-4px 0 8px">Los Ecos son una moneda única: caen al volver a derrotar a un jefe que ya conocías, en los guardianes de la Torre y en el Intendente. Con 3 Ecos forjas la pieza firma que quieras de cualquier jefe que hayas derrotado.</p>${chips}
     ${list.length ? list.map(k=>{ const B = BOSS[k]; const C = FIRMA_COST(B.rank); const ok = e>=3 && S.gold>=C.g && S.ess>=C.e && S.cores>=C.c;
-      return `<div class="shop-item"><div class="sic">${ic(itemIcon(ITEMS[B.item]))}</div><div class="info"><b>${esc(ITEMS[B.item].n)}</b><small>${esc(B.n)} · ${B.rank<0?'Evento':'Rango '+RANKS[B.rank]}${own(k)?' · ya la tienes':''} · 3 Ecos · ${nf(C.g)} de oro · ${C.e} de Esencia · ${C.c} Núcleos</small></div><button class="btn sm gold" data-act="firma" data-v="${k}" ${ok?'':'disabled'}>Forjar</button></div>`; }).join('') : '<p class="tiny">Derrota algún jefe con pieza firma para poder forjarla.</p>'}`; };
+      return `<div class="shop-item"><div class="sic">${itemArt(ITEMS[B.item])}</div><div class="info"><b>${esc(ITEMS[B.item].n)}</b><small>${esc(B.n)} · ${B.rank<0?'Evento':'Rango '+RANKS[B.rank]}${own(k)?' · ya la tienes':''} · 3 Ecos · ${nf(C.g)} de oro · ${C.e} de Esencia · ${C.c} Núcleos</small></div><button class="btn sm gold" data-act="firma" data-v="${k}" ${ok?'':'disabled'}>Forjar</button></div>`; }).join('') : '<p class="tiny">Derrota algún jefe con pieza firma para poder forjarla.</p>'}`; };
 function firmasSheet(){ return `<h3>⚒️ Forja de firmas</h3>` + firmasPanel().replace(/<div class="tier-h"><h3>⚒️ Forja de firmas<\/h3>(<span class="chip ecoc">[\s\S]*?<\/span>)<\/div>/, '<div class="firm-bal"><span class="small muted">Tienes</span>$1</div>') + wallet(['gold','ess','cores']); }
 { const _bs = bestiarySheet; bestiarySheet = function(...a){ FIRM_CTX = 'best'; return _bs(...a); }; }
 { const _act4 = act; act = function(name, v, el){
@@ -8735,7 +8737,7 @@ document.addEventListener('change', e=>{ if (e.target.dataset.chg === 'shf3') { 
 
 // ---- Forja del Refugio: cualquier pieza (equipada o no), con el color de su rareza ----
 { const _so = slotOptions; slotOptions = function(id){ if (id !== 'forja') return _so(id); const eq = new Set(Object.values(S.eq||{}));
-    return S.inv.filter(x=>ITEMS[x.id]).map(x=>{ const it = ITEMS[x.id]; return {v:x.uid, art:`<span class="slc-ic r-${it.r}">${ic(itemIcon(it))}</span>`, n:it.n + (x.plus?' +'+x.plus:''), sub:RAR_INFO[it.r].n + (eq.has(x.uid)?' · equipada':''), g:SLOT_N[it.slot]||'Otras'}; })
+    return S.inv.filter(x=>ITEMS[x.id]).map(x=>{ const it = ITEMS[x.id]; return {v:x.uid, art:`<span class="slc-ic r-${it.r}">${itemArt(it)}</span>`, n:it.n + (x.plus?' +'+x.plus:''), sub:RAR_INFO[it.r].n + (eq.has(x.uid)?' · equipada':''), g:SLOT_N[it.slot]||'Otras'}; })
       .sort((a,b)=>(SLOTS.indexOf((ITEMS[(S.inv.find(x=>x.uid===a.v)||{}).id]||{}).slot)) - (SLOTS.indexOf((ITEMS[(S.inv.find(x=>x.uid===b.v)||{}).id]||{}).slot))); }; }
 { const _rss = refSlotSheet; refSlotSheet = function(id, i){ const h = _rss(id, i); return id !== 'forja' ? h : h.replace('Arma para el cuadro', 'Pieza para la Forja').replace('Aún no tienes armas en el inventario.', 'Aún no tienes piezas.'); }; }
 
@@ -9185,6 +9187,13 @@ function mobTile(m, x){ const k = mobKey(m[0]); if (!PIC_KEYS.has(k)) return `<s
   const img = `<img src="${pic(k)}" alt="" loading="lazy" decoding="async" onerror="mobFb(this,'${k}')">`; return x ? img : `<span class="bst-w">${img}</span>`; }
 function mobBig(m){ const k = mobKey(m[0]); const fb = '<span class="npc-big" style="--rc:var(--red)">' + ic(m[1]) + '</span>'; if (!PIC_KEYS.has(k)) return fb;
   MOB_FB[k] = fb; return `<div class="mob-big">${mobFace(m[0], m[1], '', 1)}</div>`; }
+
+// ===================== v7.9 · Ilustraciones de la Armería =====================
+{ for (const k of ["item_archivista_arma", "item_bastion_arma", "item_c_antorcha", "item_c_espada_escarcha", "item_c_martillo_kurzhal", "item_c_tridente", "item_coloso_arma", "item_duelista_arma", "item_escriba_arma", "item_eterno_arma", "item_f_arconte", "item_f_asesino", "item_f_behemot", "item_f_bestias", "item_f_ceniza", "item_f_demonio", "item_f_elfo", "item_f_espectro", "item_f_estrellas", "item_f_ev_cosecha", "item_f_ev_foc", "item_f_herrero", "item_f_mares", "item_f_minotauro", "item_f_orco", "item_f_rosa", "item_f_secta", "item_halcon_arma", "item_hierro_arma", "item_k_arma", "item_luna_arma", "item_m_erudito", "item_m_explorador", "item_m_guardian", "item_m_guerrero", "item_m_noble", "item_manantial_arma", "item_milcar_arma", "item_rastreador_arma", "item_solar_arma"]) PIC_KEYS.add(k); }
+const ITEM_FB = {};
+function itemFb(el, id){ const it = ITEMS[id]; const s = document.createElement('span'); s.innerHTML = it ? ic(itemIcon( it )) : ''; el.replaceWith(...s.childNodes); }
+function itemArt(it, hd){ if (!it) return ''; const k = 'item_' + it.id; if (!PIC_KEYS.has(k)) return ic(itemIcon( it ));
+  return `<img class="ic item-img" src="${hd ? picHD(k) : pic(k)}" alt="" loading="lazy" decoding="async" draggable="false" onerror="itemFb(this,'${it.id}')">`; }
 
 function boot(){
   setInterval(tickTimers, 1000);
