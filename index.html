@@ -1700,6 +1700,17 @@ img.mob-img{display:block; object-fit:cover; border-radius:50%; background:#0b08
 @keyframes rimgPulse{50%{filter:brightness(1.25) drop-shadow(0 0 10px var(--gc))}}
 .rstage.st-cd .rune-img{filter:grayscale(.85) brightness(.45)}
 .rstage.rburst .rune-pic{animation:rshake .5s ease-out}
+
+/* v7.12 · emblemas de clase ilustrados */
+.cls-emb{display:inline-block; position:relative; flex:none; vertical-align:middle}
+.cls-emb img{display:block; width:100%; height:100%; object-fit:cover; transform:scale(1.25);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 48%, rgba(0,0,0,.5) 62%, transparent 72%); mask-image:radial-gradient(circle at 50% 50%, #000 48%, rgba(0,0,0,.5) 62%, transparent 72%)}
+.doll .hero .cls-emb.hero-emb{width:100%; aspect-ratio:1; filter:drop-shadow(0 0 18px var(--glow))}
+.btn .cls-emb.btn-emb{width:28px; height:28px; margin-right:4px}
+.rise .cls-emb.cine-emb{width:100%; height:100%; display:block; margin:0}
+.tier-h h3 .cls-emb.h-emb{width:30px; height:30px; margin:-6px 2px -6px -4px}
+/* v7.12.1 · «?» de la tarjeta del próximo evento, en su sitio */
+.evc-rw span .ic.q-mini{position:absolute; left:6px; top:8px; width:20px !important; height:20px !important; min-width:0; padding:0; margin:0; flex:none; font-size:12px; line-height:1; color:#e8d6a8; background:rgba(255,138,61,.12); box-shadow:0 0 0 1px #ff8a3d}
 </style>
 </head>
 <body>
@@ -5183,7 +5194,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.11.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.12.1'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -5626,7 +5637,7 @@ function screenEquipo(){
   let html = eqTabs() + `<div class="sys-title"><h1>${{stats:'Estadísticas', arm:'Armería', runas:'Runas'}[EQT]}</h1>${EQT==='arm'?`<span class="sub">${S.inv.length} objetos</span>`:''}</div>`;
   if (EQT==='arm') html += `<section class="win"><div class="wh">${ic('swords-emblem')}<h2>Equipo activo</h2></div><div class="doll">
     <div class="col">${slotTile('arma')}${slotTile('guanteletes')}${slotTile('botas')}</div>
-    <div class="hero">${ic(cls?cls.ic:'cloak-dagger')}<div class="cls">${cls?(S.adv?cls.adv:cls.n):'Sin clase'}</div></div>
+    <div class="hero">${clsEmb(S.cls, S.adv, 'hero-emb', 1)}<div class="cls">${cls?(S.adv?cls.adv:cls.n):'Sin clase'}</div></div>
     <div class="col">${slotTile('yelmo')}${slotTile('armadura')}${slotTile('accesorio')}</div></div></section>`;
   if (EQT==='stats') html += questPanel();
   if (EQT==='runas') html += runesSection() + runesHelp();
@@ -5654,7 +5665,7 @@ function questPanel(){
     const bars = q.days.map(d=>`<i class="${roomFull(S,d)?'ok':(d<today()?'ko':'')}"></i>`).join('');
     if (q.ok) { const top = topStats(S); const opts = S.quest.type==='adv' ? [S.cls] : top.map(s=>CLASS_BY_STAT[s]);
       return `<section class="win gold quest"><div class="wh" style="color:var(--gold)">${ic('laurel-crown')}<h2>Misión superada</h2></div><p class="small">${S.quest.type==='adv'?'Desbloqueas tu clase avanzada.':'Elige tu clase entre tus dos stats más altas.'}</p>
-        <div class="row" style="flex-wrap:wrap">${opts.map(c=>`<button class="btn gold" data-act="pickclass" data-v="${c}">${ic(CLASSES[c].ic)}${S.quest.type==='adv'?CLASSES[c].adv:CLASSES[c].n}</button>`).join('')}</div></section>`; }
+        <div class="row" style="flex-wrap:wrap">${opts.map(c=>`<button class="btn gold" data-act="pickclass" data-v="${c}">${clsEmb(c, S.quest.type==='adv', 'btn-emb')}${S.quest.type==='adv'?CLASSES[c].adv:CLASSES[c].n}</button>`).join('')}</div></section>`; }
     if (q.fail) return `<section class="win red"><div class="wh">${ic('laurel-crown')}<h2>Misión fallida</h2></div><p class="small muted">Un día no llegó al 100 %. Puedes volver a intentarlo cuando quieras.</p><div class="qdays">${bars}</div><button class="btn red" data-act="questretry">Reintentar desde hoy</button></section>`;
     return `<section class="win gold quest"><div class="wh" style="color:var(--gold)">${ic('laurel-crown')}<h2>Misión de cambio de ${S.quest.type==='adv'?'clase avanzada':'clase'}</h2></div><p class="small muted" style="margin:0">7 días al 100 %, sin escudos ni congeladores, y todos los cupos semanales dentro de esos 7 días. Termina el ${dLabel(q.end)}.</p><div class="qdays">${bars}</div></section>`; }
   if (qa) return `<section class="win gold quest"><div class="wh" style="color:var(--gold)">${ic('laurel-crown')}<h2>${qa==='adv'?'Segundo cambio de clase':'Cambio de clase'}</h2></div><p class="small">Has llegado al nivel ${qa==='adv'?40:10}. Supera 7 días al 100 % para ${qa==='adv'?'desbloquear tu clase avanzada (+25 % de XP en tu stat)':'elegir clase (+15 % de XP en su stat y +25 % en sus piezas)'}.</p><button class="btn gold" data-act="questgo">Aceptar la misión</button></section>`;
@@ -5694,7 +5705,7 @@ function armorySheet(){
   const seen = S.seen||{}; const tot = Object.keys(ITEMS).length; const n = Object.keys(seen).length;
   const tile = it => { const k = seen[it.id]; return `<button class="it ${k?'r-'+it.r:'unk'}" ${k?`data-act="armitem" data-v="${it.id}"`:''} aria-label="${k?esc(it.n):'Pieza sin descubrir'}">${itemArt(it)}</button>`; };
   let h = `<h3>Armería</h3><p class="small muted" style="margin:0 0 6px">${n} de ${tot} piezas descubiertas. Las que aún no has conseguido salen en sombra.</p>`;
-  for (const cls in SETS) { h += `<div class="tier-h"><h3>${ic(CLASSES[cls].ic)} ${CLASSES[cls].n}</h3></div>`;
+  for (const cls in SETS) { h += `<div class="tier-h"><h3>${clsEmb(cls, false, 'h-emb')} ${CLASSES[cls].n}</h3></div>`;
     for (const set of SETS[cls]) { const ids = SLOTS.map(sl=>set.id+'_'+sl); const got = ids.filter(id=>seen[id]).length;
       h += `<div class="spread small" style="margin:8px 2px 4px"><b class="rname" style="--rc:var(--c-${set.r})">${esc(set.n)}</b><span class="tiny">${got}/6 · rango ${RANKS[set.rank]}+</span></div><div class="armrow">${ids.map(id=>tile(ITEMS[id])).join('')}</div>`; } }
   const firma = BOSSES.map(b=>ITEMS[b.item]); const fg = firma.filter(it=>seen[it.id]).length;
@@ -5832,7 +5843,7 @@ function showNext(){
       <div class="xr-team">${team}</div>
       <div class="xr-msg"><span>${ok ? 'Tus sombras vuelven con todo el botín.' : 'Tus sombras vuelven heridas y casi con las manos vacías: <b>solo el 25 % del botín</b>.'}</span>${R0.e.ch!=null?`<small>Probabilidad de éxito: ${R0.e.ch} %</small>`:''}</div>
       <div class="xr-loot">${lootCards(R0.loot)}</div>${extras?`<div class="xr-extras">${extras}</div>`:''}</div>`, {color: ok?'vio':'red', n: ok?140:24, smoke: ok}); }
-  else if (e.type==='class') { cine(`<div class="rise" style="filter:drop-shadow(0 0 16px var(--gold))">${ic(CLASSES[e.cls].ic)}</div><div class="big-num gold" style="font-size:38px">${esc(e.adv?CLASSES[e.cls].adv:CLASSES[e.cls].n)}</div><div class="sysmsg" style="margin-top:14px">Cambio de clase completado.</div>`, {color:'gold', n:160}); }
+  else if (e.type==='class') { cine(`<div class="rise" style="filter:drop-shadow(0 0 16px var(--gold))">${clsEmb(e.cls, e.adv, 'cine-emb', 1)}</div><div class="big-num gold" style="font-size:38px">${esc(e.adv?CLASSES[e.cls].adv:CLASSES[e.cls].n)}</div><div class="sysmsg" style="margin-top:14px">Cambio de clase completado.</div>`, {color:'gold', n:160}); }
   else { SHOWING = false; showNext(); }
 }
 
@@ -9244,6 +9255,15 @@ const runeSVGBase = (id)=>window.__rsBase(id, true);
     if (!known || !PIC_KEYS.has(k)) return _rs(id, known);
     return `<span class="rune-pic rfloat"><img class="rune-img" src="${pic(k)}" alt="" loading="lazy" decoding="async" draggable="false" onerror="runeFb(this,'${id}')"></span>`; }; }
 function runeFb(el, id){ const w = el.closest('.rune-pic'); if (!w) return; const s = document.createElement('span'); s.innerHTML = runeSVGBase(id); w.replaceWith(...s.childNodes); }
+// ===================== v7.12 · Emblemas de clase =====================
+{ for (const k of ["cls_erudito", "cls_erudito_adv", "cls_explorador", "cls_explorador_adv", "cls_guardian", "cls_guardian_adv", "cls_guerrero", "cls_guerrero_adv", "cls_noble", "cls_noble_adv", "cls_none"]) PIC_KEYS.add(k); }
+function clsKey(c, adv){ return c ? 'cls_' + c + (adv ? '_adv' : '') : 'cls_none'; }
+function clsEmb(c, adv, cls, hd){ const k = clsKey(c, adv); const icn = c ? CLASSES[c].ic : 'cloak-dagger';
+  if (!PIC_KEYS.has(k)) return ic(icn);
+  const src = hd ? pic(k).replace('/t_', '/') : pic(k);
+  return `<span class="cls-emb ${cls||''}"><img src="${src}" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.parentElement.outerHTML=ic('${icn}')"></span>`; }
+// El jefe del próximo evento tampoco enseña su retrato hasta que te lo hayas encontrado
+{ const _bm = bossMini; bossMini = function(B){ try { if (B && !bossMet(S, B.id)) return '<span class="ic bmini q-mini">?</span>'; } catch(e) {} return _bm(B); }; }
 
 function boot(){
   setInterval(tickTimers, 1000);
