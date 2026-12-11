@@ -1731,6 +1731,11 @@ body.nofit .ic.item-pic:has(img.fit){-webkit-mask-image:radial-gradient(ellipse 
 .pod{justify-content:flex-start}
 .pod .egg{margin:20px 0 20px}
 .pgrid .ptile > small:first-of-type{margin-top:auto; padding-top:4px}
+/* v7.16 · piezas sobre niebla: sin zoom, enteras, solo el borde exterior se funde con el panel */
+.ic.item-pic.pv2, .ic.item-pic.pv2:has(img){border-radius:10%;
+  -webkit-mask-image:linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent); -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent); mask-composite:intersect}
+.item-pic.pv2 img.item-img.v2, .item-pic.s-arma.pv2 img.item-img.v2{transform:none}
 </style>
 </head>
 <body>
@@ -5214,7 +5219,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.15.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.16.1'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -9325,6 +9330,14 @@ ATLAS_CAT.splice(5, 0, ['mob','Monstruos','spiked-dragon-head'], ['item','Armer�
     for (const id of Object.keys(EGGS)) { const key = 'egg_'+id; if (!PIC_KEYS.has(key)) continue;
       L.push({k:key, cat:'egg', sq:1, n:EGGS[id].n, src:pic(key), hd:picHD(key), ok:!!A.eg[id], hint:'Consigue uno', txt:EGGS[id].d || ''}); } } catch(e) {}
   return L; }; }
+// ===================== v7.16 · Piezas sobre niebla (versión 2 de las ilustraciones) =====================
+// Las piezas rehechas sobre niebla no llevan zoom ni recorte: se ven enteras y el borde se funde con el panel.
+// ?v=2 hace que el móvil descargue la imagen nueva aunque tenga guardada la antigua con el mismo nombre.
+const ITEM_V2 = new Set(["item_archivista_arma", "item_bastion_arma", "item_c_antorcha", "item_c_espada_escarcha", "item_c_martillo_kurzhal", "item_c_tridente", "item_coloso_arma", "item_duelista_arma", "item_escriba_arma", "item_eterno_arma", "item_f_arconte", "item_f_asesino", "item_f_behemot", "item_f_bestias", "item_f_ceniza", "item_f_demonio", "item_f_elfo", "item_f_espectro", "item_f_estrellas", "item_f_ev_cosecha", "item_f_ev_foc", "item_f_herrero", "item_f_mares", "item_f_minotauro", "item_f_orco", "item_f_rosa", "item_f_secta", "item_halcon_arma", "item_hierro_arma", "item_k_arma", "item_luna_arma", "item_m_erudito", "item_m_explorador", "item_m_guardian", "item_m_guerrero", "item_m_noble", "item_manantial_arma", "item_milcar_arma", "item_rastreador_arma", "item_solar_arma"]);
+{ const _ia = itemArt; itemArt = function(it, hd){ const h = _ia(it, hd); if (!it || !ITEM_V2.has('item_' + it.id)) return h;
+    return h.replace(/<img class="item-img[^"]*"( style="[^"]*")?/, '<img class="item-img v2"').replace(/(src="[^"]+\.webp)"/, '$1?v=2"').replace('class="ic item-pic', 'class="ic item-pic pv2'); }; }
+{ const _ph = picHD; picHD = function(k){ const u = _ph(k); return u && ITEM_V2.has(k) ? u + '?v=2' : u; }; }
+{ const _p = pic; pic = function(k){ const u = _p(k); return u && ITEM_V2.has(k) ? u + '?v=2' : u; }; }
 
 function boot(){
   setInterval(tickTimers, 1000);
