@@ -1663,7 +1663,18 @@ img.mob-img{display:block; object-fit:cover; border-radius:50%; background:#0b08
 .mob-big{width:190px; height:190px; margin:0 auto 10px; border-radius:20px; overflow:hidden; box-shadow:0 0 0 2px var(--red), 0 0 26px color-mix(in srgb, var(--red) 40%, transparent)}
 .mob-big img.mob-img{width:100%; height:100%; border-radius:0}
 /* v7.9 · ilustraciones de la Armería */
-img.ic.item-img{object-fit:cover; border-radius:18%; background:#0b0818; fill:none; box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+
+
+/* v7.9.1 · piezas más grandes y con zoom sobre el objeto */
+.ic.item-pic{display:block; position:relative; overflow:hidden; border-radius:16%; background:transparent; fill:none; filter:none !important}
+.item-pic img.item-img{display:block; width:100%; height:100%; object-fit:cover; transform:scale(1.42); transform-origin:50% 44%;
+  -webkit-mask-image:radial-gradient(ellipse 68% 68% at 50% 46%, #000 52%, rgba(0,0,0,.55) 72%, transparent 92%); mask-image:radial-gradient(ellipse 68% 68% at 50% 46%, #000 52%, rgba(0,0,0,.55) 72%, transparent 92%)}
+.item-pic.s-arma img.item-img{transform:scale(1.3); transform-origin:50% 46%}
+.slot .ic.item-pic{width:84%; height:84%; margin-bottom:12%}
+.it .ic.item-pic{width:96%; height:96%}
+.it[style*="width"] .ic.item-pic{width:100%; height:100%}
+.sic .ic.item-pic, .anv-p .ic.item-pic, .slc-ic .ic.item-pic, .sl-wpn .ic.item-pic{width:100%; height:100%}
+.slot small{z-index:2; text-shadow:0 1px 3px #000, 0 0 6px #000}
 </style>
 </head>
 <body>
@@ -5147,7 +5158,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.9.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.9.2'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -9189,11 +9200,11 @@ function mobBig(m){ const k = mobKey(m[0]); const fb = '<span class="npc-big" st
   MOB_FB[k] = fb; return `<div class="mob-big">${mobFace(m[0], m[1], '', 1)}</div>`; }
 
 // ===================== v7.9 · Ilustraciones de la Armería =====================
-{ for (const k of ["item_archivista_arma", "item_archivista_armadura", "item_archivista_yelmo", "item_bastion_arma", "item_bastion_armadura", "item_bastion_yelmo", "item_c_antorcha", "item_c_corona", "item_c_corona_eclipse", "item_c_espada_escarcha", "item_c_lente", "item_c_manto_deshielo", "item_c_martillo_kurzhal", "item_c_tridente", "item_coloso_arma", "item_coloso_yelmo", "item_duelista_arma", "item_duelista_yelmo", "item_escriba_arma", "item_escriba_yelmo", "item_eterno_arma", "item_eterno_yelmo", "item_f_arconte", "item_f_asesino", "item_f_banshee", "item_f_behemot", "item_f_bestias", "item_f_ceniza", "item_f_demonio", "item_f_eclipse", "item_f_elfo", "item_f_espectral", "item_f_espectro", "item_f_estrellas", "item_f_ev_cosecha", "item_f_ev_foc", "item_f_herrero", "item_f_hielo", "item_f_hueco", "item_f_mares", "item_f_minotauro", "item_f_monarca", "item_f_orco", "item_f_rosa", "item_f_secta", "item_f_tormenta", "item_f_velo", "item_halcon_arma", "item_halcon_yelmo", "item_hierro_arma", "item_hierro_yelmo", "item_k_arma", "item_k_yelmo", "item_luna_arma", "item_luna_yelmo", "item_m_erudito", "item_m_explorador", "item_m_guardian", "item_m_guerrero", "item_m_noble", "item_manantial_arma", "item_manantial_yelmo", "item_milcar_arma", "item_milcar_yelmo", "item_rastreador_arma", "item_rastreador_yelmo", "item_solar_arma", "item_solar_yelmo", "item_titan_arma", "item_titan_yelmo", "item_u_e_arma", "item_u_e_yelmo", "item_u_l_arma", "item_u_l_yelmo", "item_u_m_arma", "item_u_m_yelmo", "item_u_r_arma", "item_u_r_yelmo", "item_viento_arma", "item_viento_yelmo"]) PIC_KEYS.add(k); }
+{ for (const k of ["item_archivista_arma", "item_archivista_armadura", "item_archivista_guanteletes", "item_archivista_yelmo", "item_bastion_arma", "item_bastion_armadura", "item_bastion_guanteletes", "item_bastion_yelmo", "item_c_antorcha", "item_c_corona", "item_c_corona_eclipse", "item_c_espada_escarcha", "item_c_guantes_puertas", "item_c_lente", "item_c_manto_deshielo", "item_c_martillo_kurzhal", "item_c_tridente", "item_c_velo", "item_coloso_arma", "item_coloso_armadura", "item_coloso_guanteletes", "item_coloso_yelmo", "item_duelista_arma", "item_duelista_armadura", "item_duelista_guanteletes", "item_duelista_yelmo", "item_escriba_arma", "item_escriba_armadura", "item_escriba_guanteletes", "item_escriba_yelmo", "item_eterno_arma", "item_eterno_armadura", "item_eterno_guanteletes", "item_eterno_yelmo", "item_f_arana", "item_f_arconte", "item_f_asesino", "item_f_banshee", "item_f_behemot", "item_f_bestias", "item_f_ceniza", "item_f_conde", "item_f_demonio", "item_f_eclipse", "item_f_elfo", "item_f_espectral", "item_f_espectro", "item_f_estrellas", "item_f_ev_cosecha", "item_f_ev_foc", "item_f_ev_inv", "item_f_gargola", "item_f_gigante", "item_f_golem", "item_f_herrero", "item_f_hidra", "item_f_hielo", "item_f_hueco", "item_f_kraken", "item_f_lich", "item_f_mares", "item_f_minotauro", "item_f_monarca", "item_f_orco", "item_f_primigenio", "item_f_rosa", "item_f_secta", "item_f_serpiente", "item_f_sombra1", "item_f_tormenta", "item_f_troll", "item_f_velo", "item_f_wyrm", "item_halcon_arma", "item_halcon_armadura", "item_halcon_yelmo", "item_hierro_arma", "item_hierro_armadura", "item_hierro_yelmo", "item_k_arma", "item_k_armadura", "item_k_yelmo", "item_luna_arma", "item_luna_armadura", "item_luna_yelmo", "item_m_erudito", "item_m_explorador", "item_m_guardian", "item_m_guerrero", "item_m_noble", "item_manantial_arma", "item_manantial_armadura", "item_manantial_yelmo", "item_milcar_arma", "item_milcar_armadura", "item_milcar_yelmo", "item_rastreador_arma", "item_rastreador_armadura", "item_rastreador_yelmo", "item_solar_arma", "item_solar_armadura", "item_solar_yelmo", "item_titan_arma", "item_titan_armadura", "item_titan_yelmo", "item_u_e_arma", "item_u_e_armadura", "item_u_e_yelmo", "item_u_l_arma", "item_u_l_armadura", "item_u_l_yelmo", "item_u_m_arma", "item_u_m_armadura", "item_u_m_yelmo", "item_u_r_arma", "item_u_r_armadura", "item_u_r_yelmo", "item_viento_arma", "item_viento_armadura", "item_viento_yelmo"]) PIC_KEYS.add(k); }
 const ITEM_FB = {};
-function itemFb(el, id){ const it = ITEMS[id]; const s = document.createElement('span'); s.innerHTML = it ? ic(itemIcon( it )) : ''; el.replaceWith(...s.childNodes); }
+function itemFb(el, id){ const it = ITEMS[id]; const s = document.createElement('span'); s.innerHTML = it ? ic(itemIcon( it )) : ''; const t = el.parentElement && el.parentElement.classList.contains('item-pic') ? el.parentElement : el; t.replaceWith(...s.childNodes); }
 function itemArt(it, hd){ if (!it) return ''; const k = 'item_' + it.id; if (!PIC_KEYS.has(k)) return ic(itemIcon( it ));
-  return `<img class="ic item-img" src="${hd ? picHD(k) : pic(k)}" alt="" loading="lazy" decoding="async" draggable="false" onerror="itemFb(this,'${it.id}')">`; }
+  return `<span class="ic item-pic s-${it.slot}"><img class="item-img" src="${hd ? picHD(k) : pic(k)}" alt="" loading="lazy" decoding="async" draggable="false" onerror="itemFb(this,'${it.id}')"></span>`; }
 
 function boot(){
   setInterval(tickTimers, 1000);
