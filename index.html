@@ -1751,6 +1751,63 @@ body.nofit .ic.item-pic:has(img.fit){-webkit-mask-image:radial-gradient(ellipse 
 .armf{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px}
 .armf .chip{cursor:pointer; font-size:12px; padding:5px 10px}
 .armf .chip.on{color:var(--sys); border-color:var(--sys); background:color-mix(in srgb, var(--sys) 14%, transparent)}
+/* v7.18 · Jardín: las mascotas caben en la repisa */
+.ref-strip:has(.rs-jardin){padding:12px 8px}
+.rs-row.rs-jardin{gap:10px}
+.rs-row.rs-jardin > .rs-sl{flex:0 1 66px; width:66px; height:66px}
+.rs-jardin .sl-pet{transform:none}
+.rs-row.rs-jardin .sl-pet .pet.pimg{width:60px !important; height:60px !important}
+/* Historia: requisitos cumplidos visibles mientras espera */
+.capr.st-week .reqs{margin-bottom:6px}
+.capr .cap-wait{display:block; color:var(--ok)}
+/* Torre: círculos más grandes */
+.tw-mk{width:50px; height:50px; font-size:16px}
+.tw-mk .ic{font-size:26px}
+.tw-mk.cur{width:68px; height:68px; font-size:21px}
+.tw-mk.cur .ic{font-size:34px}
+/* Torre en la Crónica */
+.tw-cron .tw-cron-n{font-size:28px; color:#e9dcff; text-shadow:0 0 14px rgba(155,107,255,.8); font-family:var(--fh, inherit)}
+/* v7.19 · Sombras ilustradas: retrato en círculo y aura que crece con el rango */
+.sh-art{display:block; width:100%; height:100%; border-radius:50%; overflow:hidden; position:relative; background:#07060d}
+.sh-art img{width:100%; height:100%; object-fit:cover; transform:scale(1.18); display:block}
+.shc .fig.has-art{width:96px; height:96px; margin:2px auto 8px; border-radius:50%; --rk:#8a7bb8; --rg:0px; box-shadow:0 0 0 2px var(--rk), 0 0 var(--rg) color-mix(in srgb, var(--rk) 70%, transparent)}
+.shc.ext .fig.has-art{filter:none}
+.shc.lock .fig.has-art{opacity:1; filter:none; box-shadow:0 0 0 2px rgba(155,107,255,.35)}
+.shc.lock .fig.has-art img, .sh-big.lock.has-art img{filter:grayscale(1) brightness(1.2) contrast(1.6) blur(.8px)}
+.shc.ready .fig.has-art img{filter:brightness(.45) saturate(.4)}
+.shc.ready .fig.has-art{box-shadow:0 0 0 2px var(--vio), 0 0 18px var(--vio); animation:pulse 1.6s ease-in-out infinite}
+.shc.sr0 .fig.has-art{--rk:#7d7396; --rg:0px}
+.shc.sr1 .fig.has-art{--rk:var(--sc, #9b6bff); --rg:12px}
+.shc.sr2 .fig.has-art{--rk:var(--sc, #b48cff); --rg:20px; box-shadow:0 0 0 2px var(--rk), 0 0 0 5px color-mix(in srgb, var(--rk) 25%, transparent), 0 0 var(--rg) color-mix(in srgb, var(--rk) 70%, transparent)}
+.shc.sr3 .fig.has-art{--rk:var(--sc, #b48cff); --rg:26px; box-shadow:0 0 0 3px var(--rk), 0 0 0 6px color-mix(in srgb, var(--rk) 40%, transparent), 0 0 var(--rg) color-mix(in srgb, var(--rk) 75%, transparent)}
+.shc.sr4 .fig.has-art{--rk:#ffd36b; --rg:30px; box-shadow:0 0 0 3px var(--rk), 0 0 0 7px rgba(155,107,255,.55), 0 0 var(--rg) rgba(255,211,107,.55), 0 0 46px rgba(155,107,255,.7)}
+.shc.sr3 .fig.has-art::before, .shc.sr4 .fig.has-art::before{content:""; position:absolute; inset:-12px; border-radius:50%; background:conic-gradient(from 0deg, transparent, color-mix(in srgb, var(--rk) 60%, transparent), transparent 35%, rgba(255,211,107,.45), transparent 70%); filter:blur(6px); z-index:-1; animation:spin 6s linear infinite}
+.shc.sr3 .fig.has-art::before{opacity:.6}
+.shc.dorm .fig.has-art{opacity:1; filter:none; --rk:#8fe6ff; --rg:10px}
+.shc.dorm .fig.has-art img, .sh-big.dorm.has-art img{filter:grayscale(1) brightness(.7) sepia(.3) hue-rotate(160deg) saturate(1.6)}
+.sh-big.has-art{width:150px !important; height:150px !important; margin:0 auto 6px; border-radius:50%; box-shadow:0 0 0 3px #b48cff, 0 0 34px rgba(155,107,255,.8)}
+.sh-big.has-art.sr0{box-shadow:0 0 0 3px #7d7396} .sh-big.has-art.sr3{box-shadow:0 0 0 3px #e0b85a, 0 0 0 8px rgba(155,107,255,.4), 0 0 40px rgba(155,107,255,.8)}
+.sh-big.has-art.sr4{box-shadow:0 0 0 4px #ffd36b, 0 0 0 9px rgba(155,107,255,.55), 0 0 50px rgba(255,211,107,.6)}
+.sh-big.has-art.dorm{box-shadow:0 0 0 3px #8fe6ff, 0 0 24px rgba(143,230,255,.5)}
+.sfig .sh-art, .sl-shd .sh-art, .slc-shd .sh-art{width:100%; height:100%}
+
+.shc.ext:not(.dorm) .fig.has-art img, .sh-big.has-art:not(.lock):not(.dorm) img{filter:brightness(1.2) contrast(1.05)}
+.sh-big.has-art.sr1, .sh-big.has-art.sr2{box-shadow:0 0 0 3px var(--sc, #b48cff), 0 0 34px color-mix(in srgb, var(--sc, #9b6bff) 70%, transparent)}
+/* v7.19.1 · Guardianes de la Torre ilustrados */
+.tw-art{display:block; width:100%; height:100%; border-radius:50%; overflow:hidden}
+.tw-art img{width:100%; height:100%; object-fit:cover; transform:scale(1.12); display:block}
+.tw-mk:has(.tw-art){padding:0; overflow:visible}
+.tw-mk:has(.tw-art) .tw-art{border-radius:50%}
+.tw-mk.guard:has(.tw-art){width:60px; height:60px; border-color:#ff8a3d; box-shadow:0 0 14px rgba(255,138,61,.55)}
+.tw-mk.gran:has(.tw-art){width:66px; height:66px; border-color:var(--gold); box-shadow:0 0 18px rgba(244,198,82,.7)}
+.tw-mk.cur:has(.tw-art){width:86px; height:86px; box-shadow:0 0 26px rgba(155,107,255,.85)}
+.tw-mk.done:has(.tw-art) img{filter:grayscale(.85) brightness(.6)}
+.tw-fl.has-art{width:52px; height:52px; overflow:hidden; padding:0}
+.tw-cine-gs{display:flex; justify-content:center; gap:14px; margin-top:12px}
+.tw-cine-g{width:128px; height:128px; border-radius:50%; border:3px solid #ff8a3d; box-shadow:0 0 30px rgba(255,138,61,.6); overflow:hidden; animation:twg .7s .3s both}
+@keyframes twg{from{opacity:0; transform:scale(.7)}}
+.tw-cine-g.gran{border-color:var(--gold); box-shadow:0 0 36px rgba(244,198,82,.75)}
+.tw-cine-gs:has(.tw-cine-g + .tw-cine-g) .tw-cine-g{width:96px; height:96px}
 </style>
 </head>
 <body>
@@ -3400,8 +3457,8 @@ function expSheet(){
     <div class="seg subtabs" role="group" aria-label="Nivel">${LV_ROMAN.map((x,i)=>`<button data-act="explv" data-v="${i}" aria-pressed="${lv===i}">${x}</button>`).join('')}</div>
     <p class="tiny" style="margin:6px 0 10px">Nivel ${LV_ROMAN[lv]}: ${fmtH(durHours(D,lv))} · poder recomendado ${EXP_REC[lv]} · botín ×${String(EXP_MUL[lv]).replace('.',',')} · huevo ${Math.round(EXP_EGG_P[lv]*100)} %</p>
     <b class="small">Elige hasta 3 sombras</b>
-    <div class="steam steam-scroll">${av.length ? av.map(x=>{ const sh = S.shadows[x]; const on = team.includes(x); return `<button class="schip ${on?'on':''}" data-act="expteam" data-v="${x}" aria-pressed="${on}"><span class="sfig">${ic(SHADOWS[x][2])}</span><span><b>${esc(SHADOWS[x][0].split(',')[0])}</b><small>${SH_RANKS[sh.rank]} · poder ${sh.rank+1} <span class="tmp">${'★'.repeat(sh.rank+1)}</span></small></span></button>`; }).join('') : '<p class="small muted">No tienes sombras libres ahora mismo.</p>'}</div>
-    <div class="win vio" style="margin-top:12px">${team.length?`<div class="teamline">${team.map(x=>`<span class="tm"><span class="sfig">${ic(SHADOWS[x][2])}</span><small>${esc(SHADOWS[x][0].split(',')[0])}</small><span class="tmp">${'★'.repeat(S.shadows[x].rank+1)} · poder ${S.shadows[x].rank+1}</span></span>`).join('')}</div>`:'<p class="tiny" style="margin:0 0 6px">Elige de 1 a 3 sombras para formar el grupo.</p>'}<div class="spread"><span>Poder del grupo</span><b>${pw} / ${EXP_REC[lv]}</b></div><div class="spread"><span>Probabilidad de éxito</span><b style="color:${ch>=80?'var(--ok)':ch>=50?'var(--gold)':'var(--red)'}">${ch} %</b></div>
+    <div class="steam steam-scroll">${av.length ? av.map(x=>{ const sh = S.shadows[x]; const on = team.includes(x); return `<button class="schip ${on?'on':''}" data-act="expteam" data-v="${x}" aria-pressed="${on}"><span class="sfig">${shIc(x)}</span><span><b>${esc(SHADOWS[x][0].split(',')[0])}</b><small>${SH_RANKS[sh.rank]} · poder ${sh.rank+1} <span class="tmp">${'★'.repeat(sh.rank+1)}</span></small></span></button>`; }).join('') : '<p class="small muted">No tienes sombras libres ahora mismo.</p>'}</div>
+    <div class="win vio" style="margin-top:12px">${team.length?`<div class="teamline">${team.map(x=>`<span class="tm"><span class="sfig">${shIc(x)}</span><small>${esc(SHADOWS[x][0].split(',')[0])}</small><span class="tmp">${'★'.repeat(S.shadows[x].rank+1)} · poder ${S.shadows[x].rank+1}</span></span>`).join('')}</div>`:'<p class="tiny" style="margin:0 0 6px">Elige de 1 a 3 sombras para formar el grupo.</p>'}<div class="spread"><span>Poder del grupo</span><b>${pw} / ${EXP_REC[lv]}</b></div><div class="spread"><span>Probabilidad de éxito</span><b style="color:${ch>=80?'var(--ok)':ch>=50?'var(--gold)':'var(--red)'}">${ch} %</b></div>
       <p class="tiny" style="margin:8px 0 0">Si sale bien: ${expPreview(D,lv,true)}.<br>Si sale mal: vuelven con un 25 % del botín.${team.length?`<br>Mientras tanto dejan de farmear ${afkLost} de oro al día en el almacén.`:''}</p></div>
     <button class="btn primary vio wide" data-act="expsend" ${team.length && !full ? '' : 'disabled'}>${full ? 'Sin huecos libres' : 'Enviar expedición'}</button>`;
 }
@@ -5234,7 +5291,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.17.4'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.19.1'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -5640,8 +5697,8 @@ function screenSombras(){
     const sh = S.shadows[h.id] || {}; const [n, form, icn] = SHADOWS[h.id];
     const pr = shadowProgress(S,h.id); const ready = canExtract(S,h.id);
     const cls = sh.ext ? (sh.dorm ? 'ext dorm' : 'ext') : ready ? 'ready' : 'lock';
-    html += `<button class="shc ${cls}" data-act="shadow" data-v="${h.id}">${sh.ext?`<span class="rank">${sh.dorm?'🧊 '+SH_RANKS[sh.rank]:SH_RANKS[sh.rank]}</span><span class="sstars" aria-label="Rango ${sh.rank+1} de 5">${'★'.repeat(sh.rank+1)}<i>${'★'.repeat(4-sh.rank)}</i></span>`:''}
-      <div class="fig">${ic(icn)}</div><b>${esc(n.split(',')[0])}</b><small>${esc(h.n)}</small>
+    html += `<button class="shc ${cls} ${sh.ext?'sr'+(sh.rank||0):''}" data-act="shadow" data-v="${h.id}">${sh.ext?`<span class="rank">${sh.dorm?'🧊 '+SH_RANKS[sh.rank]:SH_RANKS[sh.rank]}</span><span class="sstars" aria-label="Rango ${sh.rank+1} de 5">${'★'.repeat(sh.rank+1)}<i>${'★'.repeat(4-sh.rank)}</i></span>`:''}
+      <div class="fig ${shHasArt(h.id)?'has-art':''}">${shIc(h.id)}</div><b>${esc(n.split(',')[0])}</b><small>${esc(h.n)}</small>
       ${sh.ext?shCardExt(h, sh):`<div class="ringp"><i style="width:${Math.min(100,pr.cur/pr.need*100)}%"></i></div><small>${ready?'¡Lista para extraer!':Math.min(pr.cur,pr.need)+'/'+pr.need+' '+pr.unit}</small>`}</button>`;
   }
   return html + `</div>`;
@@ -5649,7 +5706,7 @@ function screenSombras(){
 function shadowSheet(hid){
   const h = HB[hid]; const sh = S.shadows[hid]||{}; const [n, form, icn] = SHADOWS[hid]; const pr = shadowProgress(S,hid); const ready = canExtract(S,hid);
   const unit = h.w ? 'semanas' : 'días'; let st = pr.cur+' '+unit+' cumplidos';
-  let h2 = `<div style="text-align:center"><div class="rise" style="animation:none; width:130px; height:130px">${ic(icn)}</div><h3>${esc(n)}</h3><p class="small muted" style="margin:0">${esc(form)} · ${esc(h.n)}</p></div>
+  let h2 = `<div style="text-align:center"><div class="rise sh-big ${sh.ext?(sh.dorm?'dorm ':'')+'sr'+(sh.rank||0):'lock'} ${shHasArt(hid)?'has-art':''}" style="animation:none; width:130px; height:130px">${shIc(hid, 1)}</div><h3>${esc(n)}</h3><p class="small muted" style="margin:0">${esc(form)} · ${esc(h.n)}</p></div>
     <div class="win vio"><p class="small" style="margin:0">Llevas <b>${st}</b> (no hace falta que sean seguidos).</p>`;
   if (sh.ext) {
     const TH = h.w ? SH_WEEKS : SH_DAYS; const next = sh.rank<4 ? `Siguiente rango (${SH_RANKS[sh.rank+1]}) a los ${TH[sh.rank+1]} ${unit} cumplidos.` : 'Rango máximo.';
@@ -6310,7 +6367,7 @@ function screenCampana(){ const c = campSync(S); const read = Object.keys(c.read
       h += `<div class="capr st-${st}"><div class="capn"><small>${num}</small><b>${st==='locked'?'???':esc(cap.n)}</b>${cap.choice?'<span class="chip" style="color:var(--gold)">⚖️ Decisión</span>':''}</div>
         ${st==='read' ? `<button class="btn sm" data-act="campread" data-v="${cap.id}">Releer</button>${c.choice[cap.id]?`<span class="tiny">Elegiste: ${esc(cap.choice.find(o=>o.id===c.choice[cap.id]).t)}</span>`:''}`
         : st==='ready' ? `<button class="btn sm gold" data-act="campread" data-v="${cap.id}">📖 Leer</button>`
-        : st==='week' ? `<span class="tiny">✓ Requisitos cumplidos · disponible la semana que viene (1 capítulo por semana)</span>`
+        : st==='week' ? `${reqs.length?`<div class="reqs">${reqs.map(r=>`<span class="ok">✓ ${esc(r[0])} <em>${esc(r[2])}</em></span>`).join('')}</div>`:''}<span class="tiny cap-wait">✓ Requisitos cumplidos · disponible la semana que viene (1 capítulo por semana)</span>`
         : st==='req' ? `<div class="reqs">${reqs.map(r=>`<span class="${r[1]?'ok':''}">${r[1]?'✓':'○'} ${esc(r[0])} <em>${esc(r[2])}</em></span>`).join('')}</div>` : ''}</div>`; });
     h += `</section>`; }
   h += `<section class="win"><div class="wh">${ic('treasure-map')}<h2>Diario de exploración</h2></div><p class="tiny" style="margin:-4px 0 8px">Los fragmentos salen de las expediciones a regiones cuyo acto ya ha empezado: más probables cuanto más largas (6 % la de 1 h, 25 % la de 8 h, +3 % por nivel), la 5.ª seguida sin suerte es segura, y como mucho uno por región al día.</p><div class="diar">
@@ -7033,7 +7090,7 @@ const SLOT_KIND = {forja:'arma', cuartel:'sombra', jardin:'mascota'};
 function refSel(id){ S.refSel = S.refSel || {}; S.refSel[id] = S.refSel[id] || []; return S.refSel[id]; }
 function slotView(id, v){
   if (id==='forja') { const iv = S.inv.find(x=>x.uid===v); return iv && ITEMS[iv.id] ? `<span class="sl-wpn r-${ITEMS[iv.id].r}">${itemArt(ITEMS[iv.id])}</span>` : null; }
-  if (id==='cuartel') { const sh = S.shadows[v]; return sh && sh.ext && SHADOWS[v] ? `<span class="sl-shd">${ic(SHADOWS[v][2])}<small>${'★'.repeat(sh.rank+1)}</small></span>` : null; }
+  if (id==='cuartel') { const sh = S.shadows[v]; return sh && sh.ext && SHADOWS[v] ? `<span class="sl-shd">${shIc(v)}<small>${'★'.repeat(sh.rank+1)}</small></span>` : null; }
   if (id==='jardin') { const pi = (S.pets||[]).find(p=>p.uid===v); return pi ? `<span class="sl-pet">${petArt(pi,'sm')}</span>` : null; }
   return null; }
 function slotRow(id, L){ const sel = refSel(id); const n = PED_N(L);
@@ -7086,7 +7143,7 @@ function slotOptions(id){
   if (id==='forja') return S.inv.filter(x=>ITEMS[x.id] && ITEMS[x.id].slot==='arma').map(x=>{ const it = ITEMS[x.id]; return {v:x.uid, art:`<span class="slc-ic r-${it.r}">${itemArt(it)}</span>`, n:it.n + (x.plus?' +'+x.plus:''), sub:RAR_INFO[it.r].n, g:RAR_INFO[it.r].n}; });
   if (id==='runas') return RUNES.filter(R=>runeLevel(S,R.id)).map(R=>({v:R.id, art:`<span class="slc-rune" style="--gc:${R.gc}">${runeStage(R.id,'rs-xs')}</span>`, n:R.n, sub:'Runa '+R.gl+' · nivel '+['I','II','III'][runeLevel(S,R.id)-1], g:RUNE_RAR_N[R.r]}));
   if (id==='jardin') return (S.pets||[]).map(p=>{ const P = PET[p.id]; const egg = EGGS[P.egg] ? EGGS[P.egg].n.replace(/^Huevo (de |del )?/,'') : 'Evento'; return {v:p.uid, art:`<span class="slc-pet">${petArt(p,'sm')}</span>`, n:P.n + (p.shiny?' ✨':''), sub:PET_STAGE[p.stage]+' · '+RAR_P[P.rar].n, g:egg}; });
-  if (id==='cuartel') return HABITS.filter(h=>S.shadows[h.id] && S.shadows[h.id].ext).map(h=>{ const sh = S.shadows[h.id]; return {v:h.id, art:`<span class="slc-shd">${ic(SHADOWS[h.id][2])}</span>`, n:SHADOWS[h.id][0].split(',')[0], sub:h.n+' · '+'★'.repeat(sh.rank+1), g:SH_RANKS[sh.rank]}; });
+  if (id==='cuartel') return HABITS.filter(h=>S.shadows[h.id] && S.shadows[h.id].ext).map(h=>{ const sh = S.shadows[h.id]; return {v:h.id, art:`<span class="slc-shd">${shIc(h.id)}</span>`, n:SHADOWS[h.id][0].split(',')[0], sub:h.n+' · '+'★'.repeat(sh.rank+1), g:SH_RANKS[sh.rank]}; });
   return []; }
 refSlotSheet = function(id, i){ if (REFSHEET.id !== id) REFSHEET.f = 'todo'; REFSHEET.id = id; REFSHEET.i = i;
   const sel = refSel(id); const cur = sel[i]; const all = slotOptions(id); const groups = [...new Set(all.map(o=>o.g))];
@@ -7487,7 +7544,7 @@ function towerCine(e){ const fs = e.loots.map(l=>l.f); const head = fs.length===
     .concat(ecoN ? [`<div class="lcard" style="--rc:#ff8a3d; animation-delay:.45s">${ic('anvil')}<b>${ecoN>1?ecoN+' Ecos':'1 Eco'}</b><small>Tienes ${S.eco}. Con 3 forjas una firma</small></div>`] : [])
     .concat(e.loots.filter(l=>l.cos).map(l=>`<div class="lcard" style="--rc:#b58cff">${ic('stone-tower')}<b>${l.cos==='frame'?'Marco':'Aura'} Torre Infinita</b><small>Cosmético exclusivo</small></div>`)).join('');
   const lc = lootCards(m).replace('<div class="loot">', '<div class="loot">'+extra);
-  return `<div class="tw-cine" style="background-image:linear-gradient(180deg, rgba(5,7,14,.15), rgba(5,7,14,.9)), url(${TW_IMG})"><div class="tiny" style="letter-spacing:.2em; color:#cdb8ff">LA TORRE INFINITA</div><div class="big-num" style="color:#efe6ff; text-shadow:0 0 22px rgba(155,107,255,.9)">${head}</div></div>
+  return `<div class="tw-cine" style="background-image:linear-gradient(180deg, rgba(5,7,14,.15), rgba(5,7,14,.9)), url(${TW_IMG})"><div class="tiny" style="letter-spacing:.2em; color:#cdb8ff">LA TORRE INFINITA</div><div class="big-num" style="color:#efe6ff; text-shadow:0 0 22px rgba(155,107,255,.9)">${head}</div>${twCineArt(e)}</div>
     <div class="sysmsg" style="margin:12px 0">${msg}${ecoN && S.eco>=3 ? ' Ya tienes Ecos para forjar una firma en el Bestiario.' : ''}</div>${lc}`; }
 { const _sn = showNext; showNext = function(){ if (!SHOWING && QUEUE.length && QUEUE[0].type==='tower' && !$('#gateov')) { SHOWING = true; const e = QUEUE.shift(); cine(towerCine(e), {color:'vio', n:120}); return; } return _sn(); }; }
 // ---- Pantalla ----
@@ -7502,7 +7559,7 @@ function screenTorre(){ const s = S, T = towerInit(s); const f = T.floor, hp = f
   const slots = [-2,-1,0,1,2,3,4]; const ys = [79,69,58,47,37,28,20]; const sc = [0.8,0.85,1,0.88,0.8,0.72,0.66];
   const mk = slots.map((o,i)=>{ const n = f+o; if (n < 1) return ''; const k = twKind(n); const cls = o<0?'done':o===0?'cur':'';
     const g = twGuard(n);
-    const inner = g ? ic(g.ic) : n;
+    const inner = g ? twIc(g, o===0) : n;
     const lb = o===0 ? (g ? esc(g.n) : '') : g ? `${g.gran?'Gran guardián':'Guardián'} · ${n}` : n%10===0 ? `Hito · ${n}` : '';
     return `<div class="tw-mk ${cls} ${k} ${i%2?'l':''}" style="top:${ys[i]}%; --s:${sc[i]}">${inner}${lb?`<span class="lb">${lb}</span>`:''}</div>`; }).join('');
   let h = `<div class="sys-title"><h1>La Torre Infinita</h1><span class="sub">Récord: piso ${T.top}</span></div>
@@ -7510,7 +7567,7 @@ function screenTorre(){ const s = S, T = towerInit(s); const f = T.floor, hp = f
     <div class="tw-bot"><div class="spread small" style="color:#e9e0ff"><span>${twGuard(f)?esc(twGuard(f).n):'Piso '+f}</span><b>${nf(T.dmg)} / ${nf(hp)}</b></div><span class="tw-bar"><i style="width:${pc}%"></i></span></div></div>`;
   const ng = twNext(s, f, n=>twKind(n)==='guard'||twKind(n)==='gran'), nh = twNext(s, f, n=>n%10===0), nb = twNext(s, f, n=>[25,50,75,100].includes(n) || (n>100 && n%25===0));
   const rows = [...new Set([ng, nh, nb].filter(Boolean))].sort((a,b)=>a-b).map(n=>{ const g = twGuard(n);
-    return `<div class="tw-row"><span class="tw-fl ${twKind(n)}">${g?ic(g.ic):n}</span><div style="flex:1; min-width:0"><b>${g ? (g.gran?'Gran guardián · ':'Guardián · ')+esc(g.n) : 'Hito'} <span class="tiny">piso ${n}</span></b><small>${g?'<i>'+esc(g.d)+'</i> ':''}${twRewardTxt(n)}</small></div></div>`; }).join('');
+    return `<div class="tw-row"><span class="tw-fl ${twKind(n)} ${g&&TW_KEY[g.ic]&&PIC_KEYS.has(TW_KEY[g.ic])?'has-art':''}">${g?twIc(g):n}</span><div style="flex:1; min-width:0"><b>${g ? (g.gran?'Gran guardián · ':'Guardián · ')+esc(g.n) : 'Hito'} <span class="tiny">piso ${n}</span></b><small>${g?'<i>'+esc(g.d)+'</i> ':''}${twRewardTxt(n)}</small></div></div>`; }).join('');
   h += `<section class="win turq"><div class="wh">${ic('open-treasure-chest')}<h2>Próximos premios</h2></div>${rows}<p class="tiny" style="margin:8px 0 0">Cada piso da Sillares y un cofrecito (bayas, Esencia, Núcleos, alguna pieza o un Fragmento). Los guardianes salen cada 5 pisos y cada 25 hay un gran guardián.</p></section>`;
   // Altar
   h += `<section class="win vio tw-altw"><div class="tw-altar" style="background-image:linear-gradient(180deg, rgba(5,7,14,0) 45%, rgba(5,7,14,.92)), url(${TW_ALTAR_IMG})"><h2>Altar de la Torre</h2></div>
@@ -9403,6 +9460,67 @@ armorySheet = function(){
   if (mcls.length) h += `<div class="tier-h"><h3>Míticas de clase</h3><span class="tiny">${mcls.filter(it=>seen[it.id]).length}/${mcls.length}</span></div><div class="armrow">${mcls.map(tile).join('')}</div>`;
   if (rest.length) h += `<div class="tier-h"><h3>Piezas especiales y de campaña</h3></div><div class="armrow">${rest.map(tile).join('')}</div>`;
   return h; };
+
+// ===================== v7.18 · Redistribuir stats, récords y Torre en la Crónica =====================
+// ---- Redistribuir los puntos de nivel (con coste en oro) ----
+const RESPEC_COST = 500; // precio fijo, como «resetear el árbol»
+const ptsUsed = s => Object.values(s.pts||{}).reduce((a,b)=>a+b,0);
+const respecCost = s => RESPEC_COST;
+function respecSheet(){ const used = ptsUsed(S); const C = respecCost(S); const can = S.gold >= C;
+  const rows = STATS.filter(x=>(S.pts||{})[x]).map(x=>`<div class="spread small" style="margin:4px 0"><span style="color:${STAT_INFO[x].c}; display:inline-flex; align-items:center; gap:6px">${ic(STAT_INFO[x].ic)}${STAT_INFO[x].n}</span><b>${S.pts[x]}</b></div>`).join('');
+  return `<h3>Redistribuir estadísticas</h3>
+    <p class="small muted" style="margin:0 0 8px">Recuperas los <b>${used}</b> puntos que has repartido al subir de nivel y vuelves a colocarlos como quieras. Los puntos que dan los hábitos y el equipo no cambian.</p>
+    <div class="win" style="margin:0 0 10px">${rows}</div>
+    <button class="btn gold wide" data-act="respecok" ${can?'':'disabled'}>Redistribuir · ${nf(C)} de oro</button>
+    ${can?'':`<p class="tiny" style="margin:8px 0 0; color:var(--red)">Te faltan ${nf(C - S.gold)} de oro.</p>`}
+    <p class="tiny" style="margin:8px 0 0">Precio fijo, repartas los puntos que repartas.</p>`; }
+{ const _se = screenEquipo; screenEquipo = function(){ let h = _se(); if (EQT!=='stats' || !ptsUsed(S)) return h;
+    const btn = `<div class="row" style="margin-top:10px"><button class="btn sm" data-act="respec">↺ Redistribuir puntos · ${nf(respecCost(S))} de oro</button></div>`;
+    return h.replace(/(<p class="tiny" style="margin:10px 0 0">Las stats suben solas)/, btn + '$1'); }; }
+{ const _act = act; act = function(name, v, el){
+    if (name==='respec') { openSheet(respecSheet()); return; }
+    if (name==='respecok') { const C = respecCost(S); if (S.gold < C) return toast('Te falta oro', 'red'); const n = ptsUsed(S);
+      S.gold -= C; S.pts = {}; PEND = {}; pushLog(S, `Redistribuidos ${n} puntos de estadística (${C} de oro).`); save(); closeSheet(); EQT = 'stats'; render();
+      particles({color:'gold', n:50}); toast(`<b>Sistema</b> ${n} puntos libres para repartir de nuevo.`, 'gold'); return; }
+    return _act(name, v, el); }; }
+
+// ---- Récords: «Jefes seguidos» en lugar de «Salas limpias seguidas» (repetía la racha de días perfectos) ----
+function bossRun(s){ const cur = wstart(today()); let run = 0, best = 0, end = null;
+  for (const ws of Object.keys(s.weeks||{}).sort()) { if (ws > cur) continue; const w = s.weeks[ws]; if (!w.bosses || !w.bosses.length) continue;
+    const x = weekSummary(s, ws);
+    if (x.result==='muerto') { run++; if (run >= best) { best = run; end = x.deadOn || ws; } }
+    else if (w.resolved || ws < cur) run = 0; }
+  return best ? {v:best, d:end} : null; }
+// Torre en la Crónica: piso actual, justo después de los récords
+function towerCronica(){ const T = towerInit(S); if (!T.top && !T.dmg) return ''; const hp = floorHp(S, T.floor); const pc = Math.min(100, T.dmg/hp*100); const g = twGuard(T.floor);
+  return `<section class="win vio tw-cron"><div class="wh">${ic('stone-tower')}<h2>Torre Infinita</h2><button class="btn sm vio" data-act="goto" data-v="hoy:torre">Ir a la Torre</button></div>
+    <div class="spread"><span class="small">Piso actual</span><b class="tw-cron-n">${T.floor}</b></div>
+    <div class="spread tiny" style="margin:2px 0 4px"><span>${g ? esc((g.gran?'Gran guardián · ':'Guardián · ')+g.n) : T.floor%10===0 ? 'Piso hito' : 'Subiendo'}</span><span>${nf(T.dmg)} / ${nf(hp)}</span></div>
+    <span class="tw-bar"><i style="width:${pc}%"></i></span></section>`; }
+{ const _rc = records; records = function(){ let h = _rc(); const r = bossRun(S); const fresh = r && r.d >= addD(today(),-1);
+    const dl = d => dLabel(d).split(' ').slice(0,4).join(' ');
+    const card = `<div class="rec ${fresh?'new':''}" style="--rc:#4fd2c8"><span class="rec-ic">${ic('crowned-skull')}</span><small>Jefes seguidos</small><b>${r ? r.v : '—'}</b><span class="tiny">${r ? 'hasta el '+dl(r.d) : 'Derrota jefes semana tras semana'}</span></div>`;
+    h = h.replace(/<div class="rec[^"]*" style="--rc:#4fd2c8">[\s\S]*?<\/div>/, card);
+    return h + towerCronica(); }; }
+{ const _sc = screenCronica; screenCronica = function(){ return _sc().replace(/<section class="win vio"><div class="wh">[\s\S]{0,400}?<h2>Torre Infinita<\/h2><\/div><p class="small">Récord:[\s\S]*?<\/section>/, ''); }; }
+
+// ===================== v7.19 · Sombras ilustradas (prueba: Sable) y huevo de Trueno nuevo =====================
+{ for (const k of []) PIC_KEYS.add(k); ITEM_V2.add('egg_trueno'); }
+function shIc(hid, big){ const k = 'sh_' + hid; const S0 = SHADOWS[hid]; if (!S0) return '';
+  if (!PIC_KEYS.has(k)) return ic(S0[2]);
+  const src = big ? pic(k).replace('/t_','/') : pic(k);
+  return `<span class="sh-art"><img src="${src}" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.parentElement.outerHTML=ic('${S0[2]}')"></span>`; }
+const shHasArt = hid => PIC_KEYS.has('sh_' + hid);
+
+// ===================== v7.19 · Guardianes de la Torre ilustrados =====================
+{ for (const k of ["tw_armadura_vacia", "tw_arpia_del_campanario", "tw_arquitecto_olvidado", "tw_bibliotecaria_ahogada", "tw_carcelero_de_las_llaves", "tw_centinela_de_marmol", "tw_coloso_del_campanario", "tw_cuervo_del_vigia", "tw_espectro_de_la_escalinata", "tw_gargola_del_contrafuerte", "tw_golem_de_sillares", "tw_grifo_de_las_almenas", "tw_heraldo_de_ceniza", "tw_hidra_de_hiedra", "tw_liche_del_archivo", "tw_medusa_de_los_vitrales", "tw_mimico_del_tesoro_olvidado", "tw_primer_monarca_de_la_torre", "tw_senescal_de_la_torre_caida", "tw_vigia_sin_ojos"]) PIC_KEYS.add(k); }
+const twSlug = t => 'tw_' + t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+const TW_KEY = {}; for (const g of TW_G.concat(TW_GG)) TW_KEY[g[1]] = twSlug(g[0]);
+function twIc(g, big){ const k = g && TW_KEY[g.ic]; if (!k || !PIC_KEYS.has(k)) return g ? ic(g.ic) : '';
+  const src = big ? pic(k).replace('/t_','/') : pic(k);
+  return `<span class="tw-art"><img src="${src}" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.parentElement.outerHTML=ic('${g.ic}')"></span>`; }
+function twCineArt(e){ const gs = (e.loots||[]).filter(l=>l.guard).map(l=>twGuard(l.f)).filter(Boolean); if (!gs.length) return '';
+  return `<div class="tw-cine-gs">${gs.map(g=>`<span class="tw-cine-g ${g.gran?'gran':''}">${twIc(g,1)}</span>`).join('')}</div>`; }
 
 function boot(){
   setInterval(tickTimers, 1000);
