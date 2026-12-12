@@ -3450,7 +3450,7 @@ function screenExp(){
 }
 function expSheet(){
   const D = DEST[EXPSEL.dest]; const lv = EXPSEL.lv; const av = availShadows(S); const team = EXPSEL.team.filter(x=>av.includes(x));
-  const pw = expPower(S, team); const ch = team.length ? expChance(pw, lv) : 0;
+  const pw = expPower(S, team); const chBase = team.length ? expChance(pw, lv) : 0; const chBon = team.length ? Math.round(petSum(S,'expSucc')) + ((S.compass||0) > 0 ? 10 : 0) : 0; const ch = Math.min(98, chBase + chBon);
   const afkLost = team.reduce((a,x)=>a+SH_GOLD[S.shadows[x].rank],0);
   const full = (S.exps||[]).length >= expSlots(S);
   return `<div style="text-align:center">${pic('dst_'+D.id)?banner(picHD('dst_'+D.id)):`<span class="expic big">${ic(D.ic)}</span>`}<h3>${esc(D.n)}</h3><p class="small muted" style="margin:0 0 4px">${fmtH(durHours(D,lv))} a nivel ${LV_ROMAN[lv]} · ${esc(D.d)}</p>${EXP_EGGS[D.id]?`<p class="tiny" style="margin:0 0 10px">🥚 Huevos posibles: ${EXP_EGGS[D.id]===EGG_ORDER?'cualquiera':EXP_EGGS[D.id].map(g=>esc(EGGS[g].n)).join(', ')} · ${EXP_EGG_P.map(p=>Math.round(p*100)+' %').join(' / ')} según el nivel (I-VII), si sale bien</p>`:'<p class="tiny" style="margin:0 0 10px">Grieta corta: sin huevos.</p>'}</div>
@@ -3458,7 +3458,7 @@ function expSheet(){
     <p class="tiny" style="margin:6px 0 10px">Nivel ${LV_ROMAN[lv]}: ${fmtH(durHours(D,lv))} · poder recomendado ${EXP_REC[lv]} · botín ×${String(EXP_MUL[lv]).replace('.',',')} · huevo ${Math.round(EXP_EGG_P[lv]*100)} %</p>
     <b class="small">Elige hasta 3 sombras</b>
     <div class="steam steam-scroll">${av.length ? av.map(x=>{ const sh = S.shadows[x]; const on = team.includes(x); return `<button class="schip ${on?'on':''}" data-act="expteam" data-v="${x}" aria-pressed="${on}"><span class="sfig">${shIc(x)}</span><span><b>${esc(SHADOWS[x][0].split(',')[0])}</b><small>${SH_RANKS[sh.rank]} · poder ${sh.rank+1} <span class="tmp">${'★'.repeat(sh.rank+1)}</span></small></span></button>`; }).join('') : '<p class="small muted">No tienes sombras libres ahora mismo.</p>'}</div>
-    <div class="win vio" style="margin-top:12px">${team.length?`<div class="teamline">${team.map(x=>`<span class="tm"><span class="sfig">${shIc(x)}</span><small>${esc(SHADOWS[x][0].split(',')[0])}</small><span class="tmp">${'★'.repeat(S.shadows[x].rank+1)} · poder ${S.shadows[x].rank+1}</span></span>`).join('')}</div>`:'<p class="tiny" style="margin:0 0 6px">Elige de 1 a 3 sombras para formar el grupo.</p>'}<div class="spread"><span>Poder del grupo</span><b>${pw} / ${EXP_REC[lv]}</b></div><div class="spread"><span>Probabilidad de éxito</span><b style="color:${ch>=80?'var(--ok)':ch>=50?'var(--gold)':'var(--red)'}">${ch} %</b></div>
+    <div class="win vio" style="margin-top:12px">${team.length?`<div class="teamline">${team.map(x=>`<span class="tm"><span class="sfig">${shIc(x)}</span><small>${esc(SHADOWS[x][0].split(',')[0])}</small><span class="tmp">${'★'.repeat(S.shadows[x].rank+1)} · poder ${S.shadows[x].rank+1}</span></span>`).join('')}</div>`:'<p class="tiny" style="margin:0 0 6px">Elige de 1 a 3 sombras para formar el grupo.</p>'}<div class="spread"><span>Poder del grupo</span><b>${pw} / ${EXP_REC[lv]}</b></div><div class="spread"><span>Probabilidad de éxito</span><b style="color:${ch>=80?'var(--ok)':ch>=50?'var(--gold)':'var(--red)'}">${ch} %</b></div>${chBon?`<div class="tiny" style="text-align:right">${chBase} % del grupo + ${chBon} % de bonos</div>`:''}
       <p class="tiny" style="margin:8px 0 0">Si sale bien: ${expPreview(D,lv,true)}.<br>Si sale mal: vuelven con un 25 % del botín.${team.length?`<br>Mientras tanto dejan de farmear ${afkLost} de oro al día en el almacén.`:''}</p></div>
     <button class="btn primary vio wide" data-act="expsend" ${team.length && !full ? '' : 'disabled'}>${full ? 'Sin huecos libres' : 'Enviar expedición'}</button>`;
 }
@@ -5291,7 +5291,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.19.1'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.19.2'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -7556,7 +7556,7 @@ function twRewardTxt(f){ const k = twKind(f); const out = [];
   if ([10,25,50,100,150,200].includes(f)) out.push('título «'+TITLES['torre'+f]+'»'); return out.join(' · '); }
 function screenTorre(){ const s = S, T = towerInit(s); const f = T.floor, hp = floorHp(s, f), pc = Math.min(100, T.dmg/hp*100);
   const ws = wstart(today()); const wi = towerWeekInfo(s, ws);
-  const slots = [-2,-1,0,1,2,3,4]; const ys = [79,69,58,47,37,28,20]; const sc = [0.8,0.85,1,0.88,0.8,0.72,0.66];
+  const slots = [-2,-1,0,1,2,3]; const ys = [88,78,57,41,30,20.5]; const sc = [0.78,0.84,1,0.9,0.82,0.74];
   const mk = slots.map((o,i)=>{ const n = f+o; if (n < 1) return ''; const k = twKind(n); const cls = o<0?'done':o===0?'cur':'';
     const g = twGuard(n);
     const inner = g ? twIc(g, o===0) : n;
