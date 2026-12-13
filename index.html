@@ -1812,6 +1812,89 @@ body.nofit .ic.item-pic:has(img.fit){-webkit-mask-image:radial-gradient(ellipse 
 .egg.eggpic.eggf.ready{animation:eggRock 2.2s ease-in-out infinite; transform-origin:50% 92%}
 @keyframes eggRock{0%,55%,100%{transform:rotate(0)} 8%{transform:rotate(-11deg)} 18%{transform:rotate(10deg)} 28%{transform:rotate(-7deg)} 38%{transform:rotate(5deg)} 46%{transform:rotate(-2deg)}}
 @media (prefers-reduced-motion: reduce){ .egg.eggpic.eggf.ready{animation:none} }
+/* ===== v7.21 · Eclosión con el huevo ilustrado ===== */
+.cine .box.hx-box{position:relative}
+.hx{position:absolute; left:50%; top:-24px; width:270px; height:270px; margin-left:-135px; z-index:3; cursor:pointer; animation:hxGone 0s 2.7s forwards}
+.hx-glow{position:absolute; inset:-30px; border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--ec) 75%, #fff) 0%, color-mix(in srgb, var(--ec) 45%, transparent) 35%, transparent 68%); opacity:0; animation:hxGlow 1.9s ease-in both}
+.hx-egg{position:absolute; inset:0; animation:hxEgg 1.85s linear both; transform-origin:50% 88%}
+.hx-egg img, .hx-shards img{width:100%; height:100%; object-fit:cover; display:block; border-radius:26px; -webkit-mask:radial-gradient(circle at 50% 54%, #000 56%, transparent 71%); mask:radial-gradient(circle at 50% 54%, #000 56%, transparent 71%)}
+.hx-shards{position:absolute; inset:0}
+.hx-shards i{position:absolute; inset:0; opacity:0; animation:hxShard 1s 1.84s cubic-bezier(.12,.7,.35,1) both}
+.hx-ring{position:absolute; left:50%; top:52%; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; border:3px solid color-mix(in srgb, var(--ec) 70%, #fff); box-shadow:0 0 24px var(--ec), inset 0 0 18px var(--ec); opacity:0; animation:hxRing .9s 1.84s ease-out both}
+.hx-ring.r2{animation-delay:2.02s; border-width:2px}
+.hx-tap{position:absolute; left:0; right:0; bottom:-26px; font-size:11px; color:var(--tx2); letter-spacing:.06em; opacity:0; animation:hxTap 1.8s .6s both}
+.hx-flash{position:fixed; inset:0; background:radial-gradient(circle at 50% 35%, #fff 0%, #fff 30%, color-mix(in srgb, #fff 70%, transparent) 100%); opacity:0; pointer-events:none; z-index:4; animation:hxFlash .5s 1.76s ease-out both}
+.hx-box .hatch{animation-delay:1.86s}
+.hx-box .hatch .pet.pimg .pet-img{animation-delay:1.86s}
+.hx-box .hx-reveal > :not(.hatch){animation:hxUp .5s 2.25s both}
+.hx-box > .btn{animation:hxUp .45s 2.55s both}
+.hx-box.hx-skip .hx, .hx-box.hx-skip ~ .hx-flash, .hx-box.hx-skip .hx-flash{display:none}
+.hx-box.hx-skip .hatch, .hx-box.hx-skip .hatch .pet.pimg .pet-img, .hx-box.hx-skip .hx-reveal > *, .hx-box.hx-skip > .btn{animation-delay:0s !important}
+@keyframes hxEgg{
+  0%{transform:scale(.3); opacity:0; filter:brightness(1)} 14%{transform:scale(1.06); opacity:1} 19%{transform:scale(1) rotate(0)}
+  25%{transform:rotate(-6deg)} 29%{transform:rotate(5deg)} 33%{transform:rotate(-2deg)} 36%{transform:rotate(0)}
+  47%{transform:rotate(0); filter:brightness(1.05)} 51%{transform:rotate(-10deg)} 55%{transform:rotate(9deg)} 59%{transform:rotate(-7deg)} 63%{transform:rotate(3deg)} 66%{transform:rotate(0); filter:brightness(1.2)}
+  73%{transform:rotate(0) scale(1)} 75%{transform:rotate(-12deg) translateX(-3px)} 77%{transform:rotate(12deg) translateX(3px)} 79%{transform:rotate(-13deg) translateX(-4px)} 81%{transform:rotate(13deg) translateX(4px)} 83%{transform:rotate(-12deg)} 85%{transform:rotate(12deg)} 87%{transform:rotate(-9deg) scale(1.03)} 89%{transform:rotate(8deg) scale(1.05); filter:brightness(1.6)}
+  93%{transform:rotate(0) scale(1.1); filter:brightness(2.6)} 99%{transform:scale(1.16); opacity:1; filter:brightness(6)} 100%{transform:scale(1.16); opacity:0; filter:brightness(6)}}
+@keyframes hxGlow{0%{opacity:0; transform:scale(.4)} 30%{opacity:.35; transform:scale(.8)} 66%{opacity:.55; transform:scale(.95)} 95%{opacity:1; transform:scale(1.35)} 100%{opacity:0; transform:scale(2.2)}}
+@keyframes hxShard{0%{opacity:0; transform:none; filter:brightness(1.8)} 1%{opacity:1} 40%{opacity:1; filter:brightness(1.05)} 100%{opacity:0; transform:translate(var(--dx), calc(var(--dy) + 110px)) rotate(var(--r)) scale(.55); filter:brightness(1)}}
+@keyframes hxRing{0%{opacity:1; transform:scale(.3)} 100%{opacity:0; transform:scale(3)}}
+@keyframes hxFlash{0%{opacity:0} 18%{opacity:.85} 45%{opacity:.35} 100%{opacity:0}}
+@keyframes hxTap{0%,100%{opacity:0} 25%,75%{opacity:.7}}
+@keyframes hxUp{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+@keyframes hxGone{to{visibility:hidden; pointer-events:none}}
+
+/* ===== v7.21 · Recompensas: héroe con rayos y ondas ===== */
+.cx-hero{position:relative; display:grid; place-items:center; min-height:150px; margin:4px auto 6px; isolation:isolate}
+.cx-hero .cx-rays{position:absolute; left:50%; top:50%; width:340px; height:340px; margin:-170px 0 0 -170px; z-index:-1; border-radius:50%;
+  background:repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--hc) 34%, transparent) 0deg 7deg, transparent 7deg 22deg);
+  -webkit-mask:radial-gradient(circle, #000 12%, transparent 66%); mask:radial-gradient(circle, #000 12%, transparent 66%); opacity:0; animation:cxRaysIn .8s .15s ease-out forwards, spin 26s linear infinite}
+.cx-hero .cx-ring{position:absolute; left:50%; top:50%; width:110px; height:110px; margin:-55px 0 0 -55px; border-radius:50%; border:2px solid var(--hc); box-shadow:0 0 18px var(--hc); opacity:0; z-index:-1; animation:hxRing 1s .3s ease-out both}
+.cx-hero .cx-ring.r2{animation-delay:.48s}
+.cx-hero .cx-core{position:relative; display:grid; place-items:center; justify-items:center}
+.cx-slam{animation:cxSlam .55s cubic-bezier(.2,1.5,.35,1) both}
+.cx-hero.lvl .cx-num{position:relative; display:grid; place-items:center}
+.cx-hero.lvl .cx-num > *{grid-area:1/1}
+.cx-hero.lvl .big-num{font-size:84px}
+.cx-hero.lvl .big-num.cx-slam{animation:cxSlamBig .6s .26s cubic-bezier(.2,1.4,.35,1) both}
+.cx-hero.lvl .cx-old{opacity:.0; animation:cxOld .5s ease-in both; text-shadow:none; color:var(--tx2)}
+.cx-hero.rk .emblem.cx-slam{animation:cxSlamBig .6s .3s cubic-bezier(.2,1.4,.35,1) both}
+.cx-hero .cx-ic{display:inline-block; width:104px; height:104px; color:var(--hc); filter:drop-shadow(0 0 14px var(--hc)) drop-shadow(0 0 36px color-mix(in srgb, var(--hc) 60%, transparent))}
+.cx-hero .cx-ic .ic{width:100%; height:100%}
+.cx-hero.pf .cx-ic{animation:cxSlamBig .6s .2s cubic-bezier(.2,1.4,.35,1) both}
+.cx-hero .cx-pic{display:block; width:136px; height:136px; border-radius:50%; overflow:hidden; border:3px solid var(--hc); box-shadow:0 0 22px var(--hc), 0 0 60px color-mix(in srgb, var(--hc) 50%, transparent); animation:cxSlamBig .6s .2s cubic-bezier(.2,1.4,.35,1) both}
+.cx-hero .cx-pic img{width:100%; height:100%; object-fit:cover; display:block}
+.cx-hero .cx-pic.ko{filter:grayscale(1) brightness(.6); box-shadow:none; border-color:var(--line)}
+.cx-hero.ko .cx-rays, .cx-hero.ko .cx-ring{display:none}
+.cx-hero.chest .cx-chest{animation:cxChest .56s ease-in-out both, cxPop .5s .56s cubic-bezier(.2,1.6,.4,1) both}
+.cx-hero.chest .cx-rays{animation-delay:.5s, 0s}
+.cx-hero.chest .cx-ring{animation-delay:.56s}
+.cx-hero.chest .cx-ring.r2{animation-delay:.72s}
+.cx-hero.ms .cx-ic{animation:cxSlam .5s cubic-bezier(.2,1.5,.35,1) both}
+.cx-hero.ms .cx-ring{animation-delay:.42s} .cx-hero.ms .cx-ring.r2{animation-delay:.58s}
+.cx-stamp{position:absolute; right:-14px; bottom:-6px; width:52px; height:52px; display:grid; place-items:center; border-radius:50%; font-size:30px; font-weight:800; color:#fff; background:var(--red); border:3px solid color-mix(in srgb, var(--red) 50%, #fff); box-shadow:0 0 18px var(--red); transform:rotate(-14deg); animation:cxStamp .4s .4s cubic-bezier(.3,1.6,.5,1) both}
+.cx-shine{text-shadow:none !important; filter:drop-shadow(0 0 12px currentColor) drop-shadow(0 0 2px currentColor); background:linear-gradient(100deg, currentColor 40%, #fff 50%, currentColor 60%) 100% 0/250% 100% no-repeat; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:pop .6s cubic-bezier(.2,1.6,.4,1), cxShine 2.6s .7s ease-in-out infinite}
+.boss-fig.cx-glitch{animation:cxGlitch 2.4s steps(1) infinite}
+.lcard{animation-name:cxReveal; animation-duration:.55s; animation-timing-function:cubic-bezier(.2,1.4,.4,1)}
+.lcard.lc-hi{position:relative; overflow:hidden; box-shadow:0 0 0 1px var(--rc), 0 0 18px color-mix(in srgb, var(--rc) 55%, transparent)}
+.lcard.lc-hi::after{content:''; position:absolute; inset:0; background:linear-gradient(110deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%) -150% 0/250% 100% no-repeat; animation:cxCardShine 2.8s 1.2s ease-in-out infinite; pointer-events:none}
+.lcard.lc-top{animation-name:cxRevealTop; animation-duration:.8s}
+.lcard.lc-new small::before{content:'¡Nueva! · '; color:var(--gold); font-weight:700}
+.go-slit{position:fixed; left:50%; top:32%; width:4px; height:56vh; margin:-28vh 0 0 -2px; border-radius:6px; background:linear-gradient(180deg, transparent, #fff 30%, #ffb3e0 50%, #fff 70%, transparent); box-shadow:0 0 30px #ff5cb0, 0 0 80px #9877ff; z-index:1; pointer-events:none; animation:goSlit .85s ease-out forwards}
+@keyframes cxRaysIn{from{opacity:0; scale:.4} to{opacity:1; scale:1}}
+@keyframes cxSlam{0%{transform:scale(2.4); opacity:0; filter:blur(6px) brightness(2)} 60%{transform:scale(.94); opacity:1; filter:none} 100%{transform:none}}
+@keyframes cxSlamBig{0%{transform:scale(3); opacity:0; filter:blur(8px) brightness(2.5)} 55%{transform:scale(.92); opacity:1; filter:brightness(1.4)} 75%{transform:scale(1.04)} 100%{transform:none; filter:none}}
+@keyframes cxOld{0%{opacity:.8; transform:none} 100%{opacity:0; transform:translateY(-34px) scale(.8)}}
+@keyframes cxChest{0%{transform:scale(.6); opacity:0} 20%{transform:scale(1); opacity:1} 30%{transform:rotate(-7deg)} 40%{transform:rotate(7deg)} 50%{transform:rotate(-9deg)} 60%{transform:rotate(9deg)} 70%{transform:rotate(-10deg) translateY(-2px)} 80%{transform:rotate(10deg) translateY(-2px)} 90%{transform:rotate(-5deg)} 100%{transform:none}}
+@keyframes cxPop{0%{transform:scale(1); filter:brightness(1)} 30%{transform:scale(1.28) translateY(-6px); filter:brightness(2.2)} 100%{transform:none; filter:none}}
+@keyframes cxStamp{0%{transform:rotate(-14deg) scale(3); opacity:0} 70%{transform:rotate(-14deg) scale(.9); opacity:1} 100%{transform:rotate(-14deg) scale(1)}}
+@keyframes cxShine{0%,55%{background-position:100% 0} 100%{background-position:0% 0}}
+@keyframes cxGlitch{0%,100%{transform:none; filter:none} 8%{transform:translate(-4px,1px) skewX(-6deg); filter:hue-rotate(-30deg) saturate(2)} 10%{transform:translate(5px,-2px)} 12%{transform:none; filter:none} 52%{transform:translate(3px,0) skewX(4deg); filter:brightness(1.6)} 54%{transform:none; filter:none}}
+@keyframes cxReveal{from{opacity:0; transform:translateY(14px) scale(.7)} 70%{opacity:1; transform:scale(1.06)} to{opacity:1; transform:none}}
+@keyframes cxRevealTop{0%{opacity:0; transform:scale(.4) rotate(-8deg); filter:brightness(3)} 60%{opacity:1; transform:scale(1.12) rotate(2deg); filter:brightness(1.6)} 100%{opacity:1; transform:none; filter:none}}
+@keyframes cxCardShine{0%,60%{background-position:150% 0} 100%{background-position:-150% 0}}
+@keyframes goSlit{0%{transform:scaleY(.05) scaleX(.6); opacity:0} 35%{transform:scaleY(1) scaleX(1); opacity:1} 55%{transform:scaleY(1) scaleX(5); opacity:.75} 100%{transform:scaleY(.7) scaleX(40); opacity:0}}
+@media (prefers-reduced-motion: reduce){ .cx-hero .cx-rays, .cx-hero .cx-ring, .go-slit, .lcard.lc-hi::after{display:none} .cx-slam, .cx-shine, .boss-fig.cx-glitch, .cx-chest{animation:none !important} }
 </style>
 </head>
 <body>
@@ -5295,7 +5378,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.20.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.21.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -9534,6 +9617,57 @@ function twCineArt(e){ const gs = (e.loots||[]).filter(l=>l.guard).map(l=>twGuar
     if (!f || !E || !PIC_KEYS.has(k)) return _eg2(egg, prog, cls);
     const big = /big/.test(cls||''); const src = big ? pic(k).replace('/t_','/') : pic(k); const glow = f===3 ? 1 : f===2 ? .7 : .45;
     return `<span class="egg eggpic eggf ${cls||''} ${p>=1?'ready':''}" style="--ec:${E.c1}; --eg:${glow}" aria-hidden="true"><img src="${src}" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.parentElement.outerHTML=window.__eggBase('${egg}', ${p}, '${cls||''}')"></span>`; }; }
+
+// ===================== v7.21 · Cinemáticas: eclosión con el huevo ilustrado y recompensas más vivas =====================
+let CX_T = null, CX_E = null;
+// hatch() no devuelve qué huevo era: lo guardamos para la cinemática
+{ const _h = hatch; hatch = function(s, uid){ const inc = (s.inc||[]).find(e=>e.uid===uid); const r = _h(s, uid); if (r && r.ok && inc) r.egg = inc.egg; return r; }; }
+function hxStage(r){ const E = EGGS[r.egg]; const k = 'egg_' + r.egg + '_f3'; if (!E || !PIC_KEYS.has(k)) return '';
+  const src = pic(k).replace('/t_','/'); const n = 9; const P = (a, R) => `${(50+R*Math.cos(a)).toFixed(1)}% ${(54+R*Math.sin(a)).toFixed(1)}%`;
+  const sh = [...Array(n)].map((_,i)=>{ const j = (Math.random()-.5)*.22; const a0 = i/n*Math.PI*2 - Math.PI/2 + j, a1 = (i+1)/n*Math.PI*2 - Math.PI/2, am = (a0+a1)/2; const d = 140 + Math.random()*90;
+    return `<i style="clip-path:polygon(50% 54%, ${P(a0,80)}, ${P(am,92)}, ${P(a1,80)}); --dx:${Math.round(Math.cos(am)*d)}px; --dy:${Math.round(Math.sin(am)*d*0.8 - 30)}px; --r:${Math.round((Math.random()-.5)*300)}deg"><img src="${src}" alt="" draggable="false"></i>`; }).join('');
+  return `<div class="hx" style="--ec:${E.c1}" data-act="hxskip" aria-hidden="true"><div class="hx-glow"></div><div class="hx-egg"><img src="${src}" alt="" draggable="false"></div><div class="hx-shards">${sh}</div><div class="hx-ring"></div><div class="hx-ring r2"></div><small class="hx-tap">Toca para saltar</small></div><div class="hx-flash"></div>`; }
+{ const _hc = hatchCine; hatchCine = function(r){ const base = _hc(r); if (reduced || !r.egg) return base; const st = hxStage(r); return st ? st + `<div class="hx-reveal">${base}</div>` : base; }; }
+
+// showNext: anotamos qué cinemática toca para decorarla
+{ const _sn = showNext; showNext = function(){ const e = (!SHOWING && QUEUE.length && !$('#gateov')) ? QUEUE[0] : null; CX_T = e ? e.type : null; CX_E = e;
+  try { return _sn(); } finally { CX_T = null; CX_E = null; } }; }
+
+const CX_DELAY = {room:560, level:260, rank:380, perfect:300, red:300, mission:420};
+function cxHero(inner, col, cls){ return `<div class="cx-hero ${cls||''}" style="--hc:${col}"><div class="cx-rays"></div><div class="cx-ring"></div><div class="cx-ring r2"></div><div class="cx-core">${inner}</div></div>`; }
+function cxDecorate(box, t, e){
+  const bn = box.querySelector('.big-num');
+  if (t==='level') { const tn = box.querySelector('.tiny'); box.querySelector('.burst')?.remove(); if (!bn) return;
+    const h = document.createElement('div'); h.innerHTML = cxHero('', 'var(--sys)', 'lvl'); const hero = h.firstChild; const core = hero.querySelector('.cx-core');
+    bn.before(hero); if (tn) core.appendChild(tn); core.insertAdjacentHTML('beforeend', `<div class="cx-num">${e && e.lvl > 1 ? `<span class="big-num cx-old">${e.lvl-1}</span>` : ''}</div>`); core.querySelector('.cx-num').appendChild(bn); bn.classList.add('cx-slam'); }
+  else if (t==='rank') { const em = box.querySelector('.emblem'); if (!em) return; const h = document.createElement('div'); h.innerHTML = cxHero('', e ? RANK_C[e.rank] : 'var(--gold)', 'rk'); const hero = h.firstChild; em.before(hero); hero.querySelector('.cx-core').appendChild(em); em.classList.add('cx-slam'); }
+  else if (t==='perfect') { if (!bn) return; bn.insertAdjacentHTML('beforebegin', cxHero(`<span class="cx-ic cx-slam">${ic('laurel-crown')}</span>`, 'var(--gold)', 'pf')); bn.classList.add('cx-shine'); }
+  else if (t==='room') { const ch = box.firstElementChild; if (!ch || ch.classList.contains('big-num')) return; const h = document.createElement('div'); h.innerHTML = cxHero('', 'var(--gold)', 'chest'); const hero = h.firstChild; ch.before(hero); hero.querySelector('.cx-core').appendChild(ch); ch.classList.add('cx-chest');
+    box.querySelectorAll('.lcard').forEach(x=>{ x.style.animationDelay = ((parseFloat(x.style.animationDelay)||0) + .45).toFixed(2)+'s'; }); }
+  else if (t==='red') { if (!bn) return; const u = pic('boss_roja').replace('/t_','/'); const win = e && e.win;
+    bn.insertAdjacentHTML('beforebegin', cxHero(u ? `<span class="cx-pic cx-slam ${win?'':'ko'}"><img src="${u}" alt=""></span>` : `<span class="cx-ic cx-slam">${ic('skeleton-key')}</span>`, 'var(--red)', win ? 'red' : 'red ko')); }
+  else if (t==='mission') { if (!bn) return; bn.insertAdjacentHTML('beforebegin', cxHero(`<span class="cx-ic">${ic('scroll-unfurled')}</span><span class="cx-stamp">✓</span>`, 'var(--red)', 'ms')); }
+  else if (t==='fug') { const f = box.querySelector('.boss-fig'); if (f) f.classList.add('cx-glitch'); }
+  else if (t==='ach') { if (bn) bn.classList.add('cx-shine'); }
+  // botín: las piezas épicas o mejores y las runas nuevas brillan
+  box.querySelectorAll('.lcard').forEach(x=>{ const st = x.getAttribute('style')||''; const sm = x.querySelector('small');
+    if (/--c-(epica|legendaria|mitica)/.test(st)) x.classList.add('lc-hi'); if (/--c-(legendaria|mitica)/.test(st)) x.classList.add('lc-top');
+    if (sm && /Runa aprendida|Nivel I/.test(sm.textContent)) x.classList.add('lc-hi', 'lc-new'); });
+}
+{ const _ci = cine; cine = function(html, fx){
+  const t = CX_T, e = CX_E; CX_T = null; CX_E = null; const hx = html.indexOf('class="hx"') >= 0;
+  const delay = reduced ? 0 : hx ? 1850 : (CX_DELAY[t] || 0);
+  if (delay && fx) { const _p = particles; particles = ()=>{}; try { _ci(html, fx); } finally { particles = _p; } } else _ci(html, fx);
+  const c = document.getElementById('cine'); if (!c) return; const box = c.querySelector('.box'); if (!box) return;
+  if (t) c.classList.add('cx-'+t); if (hx) box.classList.add('hx-box');
+  if (!reduced) { try { cxDecorate(box, t, e); } catch(err){ console.error(err); } }
+  if (delay && fx) { let done = false; const go = ()=>{ if (done || !c.isConnected) return; done = true; particles(fx); }; c._fx = go; setTimeout(go, delay); }
+}; }
+{ const _a91 = act; act = function(name, v, el){
+  if (name==='hxskip') { const c = $('#cine'); const b = c && c.querySelector('.box'); if (b && !b.classList.contains('hx-skip')) { b.classList.add('hx-skip'); if (c._fx) c._fx(); } return; }
+  return _a91(name, v, el); }; }
+// Inicio de semana: la Grieta se abre como una rendija de luz antes del portal
+{ const _go = gateOpenHTML; gateOpenHTML = function(ws){ return _go(ws).replace('<div class="go-portal"></div>', '<div class="go-portal"></div><div class="go-slit"></div>'); }; }
 
 function boot(){
   setInterval(tickTimers, 1000);
