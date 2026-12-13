@@ -1672,7 +1672,7 @@ img.mob-img{display:block; object-fit:cover; border-radius:50%; background:#0b08
 .slot .ic.item-pic{width:84%; height:84%; margin-bottom:12%}
 .it .ic.item-pic{width:96%; height:96%}
 .it[style*="width"] .ic.item-pic{width:100%; height:100%}
-.sic .ic.item-pic, .anv-p .ic.item-pic, .slc-ic .ic.item-pic, .sl-wpn .ic.item-pic{width:100%; height:100%}
+.sic .ic.item-pic, .slc-ic .ic.item-pic, .sl-wpn .ic.item-pic{width:100%; height:100%}
 .slot small{z-index:2; text-shadow:0 1px 3px #000, 0 0 6px #000}
 
 /* v7.10 · esquinas difuminadas: la máscara va en el marco (no escala con la imagen), así las esquinas se funden del todo */
@@ -1895,6 +1895,55 @@ body.nofit .ic.item-pic:has(img.fit){-webkit-mask-image:radial-gradient(ellipse 
 @keyframes cxCardShine{0%,60%{background-position:150% 0} 100%{background-position:-150% 0}}
 @keyframes goSlit{0%{transform:scaleY(.05) scaleX(.6); opacity:0} 35%{transform:scaleY(1) scaleX(1); opacity:1} 55%{transform:scaleY(1) scaleX(5); opacity:.75} 100%{transform:scaleY(.7) scaleX(40); opacity:0}}
 @media (prefers-reduced-motion: reduce){ .cx-hero .cx-rays, .cx-hero .cx-ring, .go-slit, .lcard.lc-hi::after{display:none} .cx-slam, .cx-shine, .boss-fig.cx-glitch, .cx-chest{animation:none !important} }
+/* v7.21.1 · Yunque: la pieza a tamaño de miniatura */
+.anv-p .ic.item-pic{width:54px; height:54px; flex:0 0 54px; border-radius:12px}
+.anv-p > span{min-width:0; flex:1}
+/* ===== v7.22 · Fichas con cabecera ilustrada ===== */
+.sheet-body.fx-body .fx-hero{position:relative; isolation:isolate; overflow:hidden; margin:-18px -16px 14px !important; padding:24px 54px 16px !important; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:flex-start !important; text-align:center !important; gap:4px !important;
+  background:radial-gradient(75% 62% at 50% 36%, color-mix(in srgb, var(--hc) 30%, transparent), transparent 74%), linear-gradient(180deg, color-mix(in srgb, var(--hc) 13%, var(--bg2)) 0%, color-mix(in srgb, var(--hc) 4%, var(--bg2)) 70%, transparent 100%);
+  border-bottom:1px solid color-mix(in srgb, var(--hc) 40%, var(--line))}
+.fx-hero::before{content:''; position:absolute; left:50%; top:38%; width:560px; height:560px; margin:-280px 0 0 -280px; z-index:-1; pointer-events:none;
+  background:repeating-conic-gradient(color-mix(in srgb, var(--hc) 15%, transparent) 0deg 5deg, transparent 5deg 17deg);
+  -webkit-mask:radial-gradient(circle, #000 8%, transparent 58%); mask:radial-gradient(circle, #000 8%, transparent 58%); animation:spin 80s linear infinite}
+.fx-hero::after{content:''; position:absolute; left:8%; right:8%; bottom:-1px; height:2px; background:linear-gradient(90deg, transparent, var(--hc), transparent); box-shadow:0 0 12px var(--hc); pointer-events:none}
+.fx-hero > *{max-width:100%}
+.fx-hero h3{font-size:23px !important; line-height:1.15; margin:10px 0 2px !important; color:#fff !important; text-shadow:0 0 18px color-mix(in srgb, var(--hc) 65%, transparent), 0 2px 0 rgba(0,0,0,.4)}
+.fx-hero h3.rname{color:#fff !important}
+.fx-hero .chips{justify-content:center !important; margin-top:6px !important}
+.fx-hero .chip{background:color-mix(in srgb, var(--hc) 10%, rgba(10,14,28,.7)); border-color:color-mix(in srgb, var(--hc) 40%, var(--line))}
+.fx-hero .tiny, .fx-hero small, .fx-hero p{color:var(--tx2)}
+.fx-hero > .ps-info, .fx-hero > div[style*="flex:1"], .fx-hero > div[style*="flex: 1"]{display:flex; flex-direction:column; align-items:center; width:100%; flex:none !important}
+.fx-hero .fx-art-el{filter:drop-shadow(0 0 22px color-mix(in srgb, var(--hc) 70%, transparent)) drop-shadow(0 10px 18px rgba(0,0,0,.55)); animation:fxFloat 5s ease-in-out infinite}
+.fx-hero > .it.fx-art-el{width:136px !important; border-radius:22px; border:2px solid color-mix(in srgb, var(--hc) 75%, #fff); box-shadow:0 0 0 4px color-mix(in srgb, var(--hc) 18%, transparent), 0 0 30px color-mix(in srgb, var(--hc) 40%, transparent); filter:none; background:radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--hc) 25%, var(--panel)), var(--bg))}
+.fx-hero > .it .plus{font-size:15px}
+.fx-hero .ps-art .pet.pimg{width:170px !important; height:170px !important}
+.fx-hero .ps-art .pet.pimg, .fx-hero .petsheet-art .pet.pimg{border-radius:26px; box-shadow:0 0 0 2px color-mix(in srgb, var(--hc) 70%, transparent), 0 0 34px color-mix(in srgb, var(--hc) 45%, transparent)}
+.fx-hero .egg.big{width:150px !important; height:182px !important}
+.fx-hero .npc-big{width:108px; height:108px; font-size:60px; background:radial-gradient(circle, color-mix(in srgb, var(--hc) 22%, var(--panel)), var(--bg)); box-shadow:0 0 0 4px color-mix(in srgb, var(--hc) 15%, transparent), 0 0 28px color-mix(in srgb, var(--hc) 40%, transparent)}
+.fx-hero.fx-stat .big-num{text-shadow:0 0 22px var(--hc)}
+@keyframes fxFloat{0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)}}
+/* Huevo */
+.fx-cond{display:flex; gap:12px; align-items:center; padding:12px 14px; border:1px solid color-mix(in srgb, var(--hc) 40%, var(--line)); border-radius:14px; background:linear-gradient(90deg, color-mix(in srgb, var(--hc) 14%, var(--panel)), var(--panel))}
+.fx-cond-ic{flex:none; width:46px; height:46px; display:grid; place-items:center; border-radius:12px; font-size:26px; color:var(--hc); background:color-mix(in srgb, var(--hc) 16%, transparent); border:1px solid color-mix(in srgb, var(--hc) 45%, transparent)}
+.fx-cond small{display:block; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--tx3)}
+.fx-cond b{display:block; font-size:14.5px; line-height:1.3; margin:2px 0}
+.fx-sec{margin-top:16px}
+.fx-sec h4{margin:0 0 8px; font:700 11px var(--f-ui, inherit); letter-spacing:.12em; text-transform:uppercase; color:var(--tx3); display:flex; align-items:center; gap:8px}
+.fx-sec h4::after{content:''; flex:1; height:1px; background:var(--line)}
+.fx-drops{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px}
+.fx-drop{position:relative; display:flex; flex-direction:column; align-items:center; gap:3px; padding:10px 4px 9px; border-radius:14px; border:1px solid color-mix(in srgb, var(--rc) 45%, var(--line)); background:linear-gradient(180deg, color-mix(in srgb, var(--rc) 14%, var(--panel)), var(--panel)); text-align:center}
+.fx-drop-art{display:grid; place-items:center; width:64px; height:64px}
+.fx-drop-art .pet.pimg{width:64px !important; height:64px !important}
+.fx-drop.unk .fx-drop-art .pet-sil{display:grid; place-items:center; width:58px; height:58px; border-radius:50%; font-size:34px; color:color-mix(in srgb, var(--rc) 55%, #1b2133); background:radial-gradient(circle, color-mix(in srgb, var(--rc) 16%, transparent), transparent 70%); filter:brightness(.85)}
+.fx-drop b{font-size:12.5px; line-height:1.2}
+.fx-drop.unk b{color:var(--tx3); letter-spacing:.1em}
+.fx-drop small{font-size:11px; font-weight:700; color:var(--rc)}
+.fx-acts{display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:16px}
+.fx-acts .btn.wide{width:100%}
+.btn.ghost{background:transparent !important; border-color:transparent !important; box-shadow:none !important; text-decoration:underline; text-underline-offset:3px; opacity:.85}
+/* Codex: el «Nueva» por encima de la mascota */
+.ptile .atl-new{z-index:6}
+.fx-cond-ic .ic{width:28px; height:28px}
 </style>
 </head>
 <body>
@@ -5378,7 +5427,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.21.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.22.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -9668,6 +9717,38 @@ function cxDecorate(box, t, e){
   return _a91(name, v, el); }; }
 // Inicio de semana: la Grieta se abre como una rendija de luz antes del portal
 { const _go = gateOpenHTML; gateOpenHTML = function(ws){ return _go(ws).replace('<div class="go-portal"></div>', '<div class="go-portal"></div><div class="go-slit"></div>'); }; }
+
+// ===================== v7.22 · Fichas con cabecera ilustrada =====================
+const fxMark = (k, c) => `<i class="fx-k" hidden data-k="${k}" data-c="${String(c||'').replace(/"/g,'')}"></i>`;
+function eggCondIc(E){ const c = E.cond || {}; if (c.t==='block') { const b = BLOCKS.find(x=>x.id===c.b); return b ? b.ic : 'sun'; } if (c.t==='habit') return (HB[c.h] && HB[c.h].ic) || 'sun'; return 'locked-chest'; }
+eggSheet = function(uid){
+  const e = S.eggs.find(x=>x.uid===uid); if (!e) return ''; const E = EGGS[e.egg]; const sp = e.egg==='evento' ? PETS.filter(p=>p.ev===e.ev) : PETS.filter(p=>p.egg===e.egg);
+  const full = S.inc.length >= incSlots(S); const nm = e.ev ? 'Huevo de ' + EVENTS[e.ev].n : E.n;
+  return fxMark('egg', E.c1) + `<div class="fx-head">${eggSVG(e.egg,0,'big')}<h3>${esc(nm)}</h3><div class="chips"><span class="chip">${S.inc.length}/${incSlots(S)} en la incubadora</span></div></div>
+    <div class="fx-cond" style="--hc:${E.c1}"><span class="fx-cond-ic">${ic(eggCondIc(E))}</span><div><small>Cómo se incuba</small><b>${esc(E.how.charAt(0).toUpperCase() + E.how.slice(1))}</b><span class="tiny">No hace falta que sean seguidos.</span></div></div>
+    <div class="fx-sec"><h4>Puede salir</h4><div class="fx-drops">${sp.map(p=>{ const has = S.codex && S.codex[p.id]; const R = RAR_P[p.rar];
+      return `<div class="fx-drop ${has?'':'unk'}" style="--rc:${R.col}"><span class="fx-drop-art">${has ? petArt({id:p.id, stage:0, shiny:false},'md') : `<span class="pet-sil">${ic(p.ic)}</span>`}</span><b>${has?esc(p.n):'???'}</b><small>${R.n}${p.rar!=='ev'?' · '+R.p+' %':''}</small></div>`; }).join('')}</div></div>
+    <div class="fx-acts"><button class="btn primary vio wide" data-act="incubate" data-v="${uid}" ${full?'disabled':''}>${full?'Incubadora llena':'Incubar'}</button><button class="btn sm red ghost" data-act="egrel" data-v="${uid}">Liberar (5 Bayas)</button></div>`;
+};
+const fxWrap = (f, kind, col) => function(...a){ const h = f.apply(this, a); let c = ''; try { c = col(...a); } catch(e){} return typeof h === 'string' && h ? fxMark(kind, c) + h : h; };
+petSheet = fxWrap(petSheet, 'pet', uid => { const pi = S.pets.find(p=>p.uid===uid); return RAR_P[PET[pi.id].rar].col; });
+itemSheet = fxWrap(itemSheet, 'item', uid => { const iv = invGet(S,uid); return `var(--c-${effItem(iv).r})`; });
+armItemSheet = fxWrap(armItemSheet, 'item', id => `var(--c-${ITEMS[id].r})`);
+codexPetSheet = fxWrap(codexPetSheet, 'pet', id => RAR_P[PET[id].rar].col);
+shadowSheet = fxWrap(shadowSheet, 'shadow', hid => { const sh = S.shadows[hid]; return sh && sh.ext ? (sh.dorm ? '#8fe6ff' : 'var(--vio)') : '#6d7486'; });
+bossInfoSheet = fxWrap(bossInfoSheet, 'boss', id => { const b = BOSS[id]; return b.rank >= 0 ? RANK_C[b.rank] : 'var(--red)'; });
+mobSheet = fxWrap(mobSheet, 'boss', i => 'var(--red)');
+npcSheet = fxWrap(npcSheet, 'npc', id => { const P = NPC[id]; const R = P.reg && REGIONS[P.reg]; return R ? R.c : '#cfd3dc'; });
+statSheet = fxWrap(statSheet, 'stat', st => STAT_INFO[st] ? STAT_INFO[st].c : 'var(--sys)');
+function fxDecorate(body){ const mk = body.querySelector(':scope > .fx-k'); if (!mk) return; const k = mk.dataset.k, c = mk.dataset.c || 'var(--sys)';
+  let hd = mk.nextElementSibling; if (!hd) return; if (hd.classList.contains('fx-head') || hd.classList.contains('ps-head') || hd.matches('.row, div[style*="text-align:center"]')) {
+    hd.classList.add('fx-hero', 'fx-' + k); hd.style.setProperty('--hc', c);
+    const art = hd.querySelector('.ps-art, .petsheet-art, :scope > .it, .egg.big, .sh-big, .npc-big, .bban, .mob-big, .cdx-gal, .codex-gal') || (hd.firstElementChild && hd.firstElementChild.tagName !== 'H3' ? hd.firstElementChild : null);
+    if (art && !art.closest('.fx-art')) { art.classList.add('fx-art-el'); }
+  }
+  body.classList.add('fx-body');
+}
+{ const _os = openSheet; openSheet = function(html){ const r = _os(html); const b = document.querySelector('#sheet .sheet-body'); if (b) { b.classList.remove('fx-body'); try { fxDecorate(b); } catch(e){ console.error(e); } } return r; }; }
 
 function boot(){
   setInterval(tickTimers, 1000);
