@@ -4540,7 +4540,7 @@ function resolveIncident(s, eid, at, choice){
   if (R.gold) { if (win) loot.gold = R.gold; else s.gold = Math.max(0, s.gold - R.gold); }
   if (R.ess) { if (win) loot.ess = R.ess; else s.ess = Math.max(0, s.ess - R.ess); }
   if (R.cores) loot.cores = R.cores; if (R.frags) loot.frags = R.frags;
-  if (R.bayas) { petInit(s); s.bayas += R.bayas; }
+  if (R.bayas) { petInit(s); s.bayas += R.bayas; if (win) loot.bayas = R.bayas; }
   if (R.egg) loot.eggs.push({egg: pick(EXP_EGGS[e.dest] || EGG_ORDER)});
   if (R.bag) { const id = pick(MERCH_POOL.filter(x=>SHOP.find(y=>y.id===x && !['cofre','incense','reliquia','key'].includes(y.kind)))); s.bag[id] = (s.bag[id]||0)+1; i.got = SHOP.find(x=>x.id===id).n; }
   if (R.cobre) s.bag.cobre = (s.bag.cobre||0)+1;
@@ -5427,7 +5427,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.22.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.23.2'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -6021,7 +6021,7 @@ function profileSheet(){
 
 // ---------- Hojas ----------
 function openSheet(html){ const cur = $('#sheet'); if (cur) { const sh = cur.querySelector('.sheet'); const st = sh ? sh.scrollTop : 0; const body = cur.querySelector('.sheet-body'); if (body) { body.innerHTML = html; if (sh) sh.scrollTop = st; return; } } closeSheet(); const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.id = 'sheet'; bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><button class="sheet-x" data-act="close" aria-label="Cerrar">×</button><div class="sheet-body">${html}</div></div>`;
-  bg.addEventListener('click', e=>{ if (e.target===bg) closeSheet(); }); document.body.appendChild(bg); }
+  bg.addEventListener('click', e=>{ if (e.target===bg) act('close'); }); document.body.appendChild(bg); }
 function closeSheet(){ const s = $('#sheet'); if (s) s.remove(); }
 
 // ---------- Cinemáticas ----------
@@ -6327,7 +6327,7 @@ function doToggle(hid){
 
 // ---------- Arranque ----------
 document.addEventListener('click', e=>{ const el = e.target.closest('[data-act]'); if (!el) return; if (el.disabled) return; e.preventDefault(); act(el.dataset.act, el.dataset.v || el.dataset.h, el); });
-document.addEventListener('keydown', e=>{ if (e.key==='Escape' && $('#sheet')) { closeSheet(); return; } if ((e.key==='Enter'||e.key===' ') && e.target.matches('.hrow')) { e.preventDefault(); act('tg', e.target.dataset.h, e.target); } });
+document.addEventListener('keydown', e=>{ if (e.key==='Escape' && $('#sheet')) { act('close'); return; } if ((e.key==='Enter'||e.key===' ') && e.target.matches('.hrow')) { e.preventDefault(); act('tg', e.target.dataset.h, e.target); } });
 document.addEventListener('change', e=>{ const k = e.target.dataset.chg; if (!k || !S) return;
   if (k==='sanf') { SANF = e.target.value; render(); return; }
   if (k==='impfile') { const f = e.target.files && e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => restoreFromText(rd.result); rd.readAsText(f); return; }
@@ -6752,7 +6752,7 @@ function encResolve(s, idx, oi){ const e = encInit(s); const x = e.cur[idx]; if 
   if (c.gold) s.gold -= c.gold; if (c.bayas) s.bayas -= c.bayas; if (c.ess) s.ess -= c.ess;
   const win = o.p == null || Math.random() < o.p; const text = win ? o.ok : (o.ko || o.ok);
   const rep0 = win ? o.rep : Object.fromEntries(Object.entries(o.rep||{}).map(([k,v])=>[k, v>0 ? Math.round(v/2) : v])); const rep = Object.fromEntries(Object.entries(rep0||{}).map(([k,v])=>[k, v>0 ? Math.round(v*1.2) : v])); addRep(s, rep);
-  let loot = null; if (win && o.loot) { const L = Object.assign({gold:0, ess:0, cores:0, frags:0, items:[], runes:[], eggs:[]}, o.loot); if (L.bayas) { petInit(s); s.bayas += L.bayas; delete L.bayas; } loot = grantLoot(s, L, 'Encuentro'); }
+  let loot = null; if (win && o.loot) { const L = Object.assign({gold:0, ess:0, cores:0, frags:0, items:[], runes:[], eggs:[]}, o.loot); if (L.bayas) { petInit(s); s.bayas += L.bayas; } loot = grantLoot(s, L, 'Encuentro'); }
   if (x.chain) { const C = CHAINS.find(cc=>cc.id===x.chain); const ch = e.chain[C.id] = e.chain[C.id] || {step:0};
     if (o.end) ch.end = 1; else if (o.next) { ch.step = x.step + 1; ch.last = wstart(today()); } else { ch.step = C.steps.length; ch.done = today(); } }
   else e.done[x.id] = today();
@@ -6798,7 +6798,7 @@ function diarioAll(){ const c = campInit(S); return `<h3>📔 El Diario entero</
 { const _sc2 = screenCampana; screenCampana = function(){ return _sc2().replace('<div class="diar">', `<button class="btn sm" data-act="diarioall" style="margin:0 0 8px">📔 Ver el Diario entero</button><div class="diar">`); }; }
 // ---- Tablón ----
 { const _ti = tablonItems; tablonItems = function(){ const it = _ti(); encTick(S); const e = encInit(S); if (e.cur.length) it.unshift(['scroll-unfurled', e.cur.length===1 ? 'Alguien te espera en el Cuartel' : e.cur.length+' personas te esperan en el Cuartel', 'hoy:cuartel', '#c49bff']);
-    if (REG_ORDER.some(r=>[1,2,3,4,5].some(t=>favClaimable(S,r,t)))) it.push(['laurel-crown','Tienes un premio de Favor por reclamar','hoy:favor','#f4c652']); return it; }; }
+    if (REG_ORDER.some(r=>[1,2,3,4,5].some(t=>favClaimable(S,r,t)))) it.push(['laurel-crown','Tienes un premio de Favor por reclamar','equipo:favor','#f4c652']); return it; }; }
 // La Campaña ya no reparte fragmentos por Grietas: el texto de ayuda lo dice
 
 // ===================== ARISE v4.2 · ACTO II (KHAR'ADUN) Y ACTO III (MAH'ER) =====================
@@ -6913,7 +6913,7 @@ capReqs = function(s, cap){ const c = campInit(s); const R = cap.req||{}; const 
 
 // ---- Favor: premios distintos por región y Bendiciones permanentes en Venerado ----
 const FAV_RES = {
-  sylvaren:{d:'30 Bayas Lunares y un Huevo de Raíz', give:s=>{ petInit(s); s.bayas += 30; return {eggs:[{egg:'raiz'}]}; }},
+  sylvaren:{d:'30 Bayas Lunares y un Huevo de Raíz', give:s=>{ petInit(s); s.bayas += 30; return {bayas:30, eggs:[{egg:'raiz'}]}; }},
   kharadun:{d:'300 de oro', give:()=>({gold:300})},
   maher:{d:'30 de Esencia y 1 Piedra de Cobre', give:s=>{ s.bag.cobre = (s.bag.cobre||0)+1; return {ess:30, cobre:1}; }},
   velghar:{d:'2 Fragmentos de Sombra', give:()=>({frags:2})},
@@ -6932,7 +6932,7 @@ const blessed = (s, r) => !!((s.enc||{}).rw||{})[r+':4'];
 { const _fc = favClaim; favClaim = function(s, r, tier, pick){ const R = FAV_RW[tier];
     if (R.k !== 'res' && R.k !== 'bless') return _fc(s, r, tier, pick);
     const e = encInit(s); const key = r+':'+tier; if (e.rw[key]) return {ok:false, why:'Ya lo reclamaste'}; if (favRank(e.rep[r]||0) < tier) return {ok:false, why:'Aún no tienes ese rango'};
-    const loot = Object.assign({gold:0, ess:0, cores:0, frags:0, items:[], runes:[], eggs:[]}, R.k==='res' ? FAV_RES[r].give(s) : ({sylvaren:()=>{ petInit(s); s.bayas += 50; return {}; }, kharadun:()=>({gold:500}), maher:()=>({ess:60}), velghar:()=>({frags:3}), brakar:()=>({cores:8}), ulmorth:()=>({keys:1})})[r]());
+    const loot = Object.assign({gold:0, ess:0, cores:0, frags:0, items:[], runes:[], eggs:[]}, R.k==='res' ? FAV_RES[r].give(s) : ({sylvaren:()=>{ petInit(s); s.bayas += 50; return {bayas:50}; }, kharadun:()=>({gold:500}), maher:()=>({ess:60}), velghar:()=>({frags:3}), brakar:()=>({cores:8}), ulmorth:()=>({keys:1})})[r]());
     e.rw[key] = today(); return {ok:true, loot: grantLoot(s, loot, 'Favor')}; }; }
 { const _all = allFx; allFx = function(s, d){ const fx = _all(s, d);
     if (blessed(s,'kharadun')) fx.push({t:'ggold', pct:5}); if (blessed(s,'brakar')) fx.push({t:'forge', pct:10}); if (blessed(s,'ulmorth')) fx.push({t:'afk', pct:10}); return fx; };
@@ -8910,7 +8910,7 @@ function visWeek(s){ const ws = wstart(today()); s.vis = s.vis || {}; for (const
 const visToday = s => visWeek(s).find(x=>x.d===today() && !x.got);
 const roomName = id => (REFUGIO.find(R=>R.id===id)||{}).n || id;
 function visCollect(s){ const v = visToday(s); if (!v) return {ok:false, why:'Hoy no hay visitas'}; const G = VIS_GIFT[v.npc]; const L = Object.assign({items:[], runes:[]}, G[0]); let extra = '';
-  if (L.bayas) { petInit(s); s.bayas += L.bayas; delete L.bayas; }
+  if (L.bayas) { petInit(s); s.bayas += L.bayas; }
   if (L.bag) { const id = pick(MERCH_POOL.filter(x=>{ const it = SHOP.find(y=>y.id===x); return it && ['shield','estasis','vendas','dxp','bag1','pess','doro'].includes(it.kind); })); s.bag[id] = (s.bag[id]||0)+1; extra = SHOP.find(x=>x.id===id).n; delete L.bag; }
   const X = G[2]; if (X && Math.random() < X.p) { if (X.item) L.items.push(rollPiece(s, X.item)); if (X.rune) L.runes.push(rollRune()); }
   v.got = 1; const loot = grantLoot(s, L, 'Visita'); return {ok:true, v, loot, extra}; }
@@ -9749,6 +9749,28 @@ function fxDecorate(body){ const mk = body.querySelector(':scope > .fx-k'); if (
   body.classList.add('fx-body');
 }
 { const _os = openSheet; openSheet = function(html){ const r = _os(html); const b = document.querySelector('#sheet .sheet-body'); if (b) { b.classList.remove('fx-body'); try { fxDecorate(b); } catch(e){ console.error(e); } } return r; }; }
+
+// ---- Dex: al cerrar una ficha abierta desde una dex, se vuelve a la dex (con su scroll) ----
+let DEX_CUR = null, DEX_BACK = null;
+const dxMark = a => `<i class="dx-k" hidden data-a="${a}"></i>`;
+const dxWrap = (f, a) => function(...x){ const h = f.apply(this, x); return typeof h === 'string' ? dxMark(a) + h : h; };
+codexSheet = dxWrap(codexSheet, 'codex'); atlasSheet = dxWrap(atlasSheet, 'atlas'); bestiarySheet = dxWrap(bestiarySheet, 'bestiary'); armorySheet = dxWrap(armorySheet, 'armory');
+{ const _os2 = openSheet; openSheet = function(html){
+    const cur = document.querySelector('#sheet .sheet-body'); const sh = document.querySelector('#sheet .sheet');
+    const curDex = cur && cur.querySelector(':scope > .dx-k'); const m = /^\s*(?:<i class="fx-k"[^>]*><\/i>)?\s*<i class="dx-k" hidden data-a="([a-z]+)"/.exec(html);
+    if (m) { DEX_CUR = m[1]; DEX_BACK = null; }
+    else if (curDex) DEX_BACK = {a: curDex.dataset.a, top: sh ? sh.scrollTop : 0};
+    else if (!cur) DEX_BACK = null;
+    const r = _os2(html);
+    if (m && sh && DEX_BACK === null && curDex && curDex.dataset.a === m[1]) {} // misma dex: deja el scroll
+    if (!m && DEX_BACK) { const b = document.querySelector('#sheet .sheet-body'); if (b) b.querySelectorAll(`button[data-act="${DEX_BACK.a}"]`).forEach(x=>x.remove()); const s2 = document.querySelector('#sheet .sheet'); if (s2 && curDex) s2.scrollTop = 0; }
+    return r; }; }
+{ const _cs92 = closeSheet; closeSheet = function(){ DEX_BACK = null; return _cs92.apply(this, arguments); }; }
+{ const _a92 = act; act = function(name, v, el){
+    if (name === 'close' && DEX_BACK && $('#sheet')) { const b = DEX_BACK; DEX_BACK = null; _a92(b.a); const s2 = document.querySelector('#sheet .sheet'); if (s2) s2.scrollTop = b.top; return; }
+    return _a92(name, v, el); }; }
+// v7.23.1 · jóvenes rehechos (más cerca): forzamos la recarga de la imagen
+['armadillo_joven','armadillo_joven_shiny','reno_joven','gato_joven','gato_joven_shiny','urraca_joven'].forEach(k=>ITEM_V2.add(k));
 
 function boot(){
   setInterval(tickTimers, 1000);
