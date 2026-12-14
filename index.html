@@ -2042,6 +2042,10 @@ body.nofit .ic.item-pic:has(img.fit){-webkit-mask-image:radial-gradient(ellipse 
 .ref-strip .rs-forja .sl-wpn .ic.item-pic{width:100%; height:100%}
 .ref-strip .rs-row.rs-jardin .sl-pet .pet.pimg{width:68px !important; height:68px !important}
 .ref-strip .rs-runas .sl-rune{width:58px}
+/* v7.25.5 · Atlas: separadores de región en Personajes */
+.atl-grid .atl-sep{grid-column:1 / -1; display:flex; align-items:center; gap:7px; margin:10px 0 0; padding:0 2px 4px; border-bottom:1px solid color-mix(in srgb, var(--rc) 45%, transparent); color:var(--rc); font:700 11px/1 var(--f-ui, inherit); letter-spacing:.12em; text-transform:uppercase}
+.atl-grid .atl-sep:first-child{margin-top:0}
+.atl-grid .atl-sep .ic{width:15px; height:15px}
 </style>
 </head>
 <body>
@@ -5525,7 +5529,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.25.3'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.25.5'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -5890,7 +5894,7 @@ function screenCronica(){
         <div class="chips" style="margin-top:6px">${res}</div></div></div>
       ${x.cur ? dayStrip(x) : ''}
       <div class="chron-grid"><div><b>${x.pct} %</b><small>${x.doneN}/${x.total} tareas</small></div><div><b>${x.rooms}/${x.act}</b><small>salas limpias</small></div><div><b>${x.qDone}/${x.qExp}</b><small>cupos</small></div><div><b>${nf(x.xp)}</b><small>XP</small></div></div>
-      <div class="hp" style="margin-top:8px"><i style="width:${x.b?Math.min(100,x.b.dealt/x.b.total*100):0}%"></i><span>${x.b?nf(x.b.dealt)+' / '+nf(x.b.total)+' de daño':''}</span></div>
+      ${x.cur && w.special==='laberinto' && dow(today())<4 ? `<div class="hp" style="margin-top:8px"><i style="width:0%"></i><span>La vida se revela el jueves</span></div>` : `<div class="hp" style="margin-top:8px"><i style="width:${x.b?Math.min(100,x.b.dealt/x.b.total*100):0}%"></i><span>${x.b?nf(x.b.dealt)+' / '+nf(x.b.total)+' de daño':''}</span></div>`}
       ${w.lootItems&&w.lootItems.length?`<div class="chips" style="margin-top:8px">${w.lootItems.map(id=>{ const it = ITEMS[id]; return `<span class="chip" style="color:var(--c-${it.r})">${itemArt(it)}${esc(it.n)}</span>`; }).join('')}</div>`:''}
     </section>`; }
   return h;
@@ -6406,6 +6410,8 @@ function gateReplay(){
   const ws = wstart(today()); const b = battle(S, ws); if (!b || !b.bosses.length) return;
   S.gateSeen = S.gateSeen || {}; const seen = S.gateSeen[ws]; S.gateSeen = {[ws]: b.dealt}; save();
   if (seen === undefined || b.dealt <= seen) return;
+  const hide = b.w && b.w.special==='laberinto' && dow(today())<4;
+  if (hide) { setTimeout(()=>{ hitBoss(3); floatAt($('#bigboss'), `<small>Desde tu última visita</small>¡Golpeado!`, 'crit'); particles({color:'red', n:70}); }, 450); return; }
   const bars = document.querySelectorAll('.hpbig i'); const prev = Math.max(0, 1 - seen/b.total)*100, cur = Math.max(0, 1 - b.dealt/b.total)*100;
   bars.forEach(i=>{ i.style.transition = 'none'; i.style.width = prev+'%'; }); void document.body.offsetWidth;
   setTimeout(()=>{ bars.forEach(i=>{ i.style.transition = ''; i.style.width = cur+'%'; }); hitBoss(3); floatAt($('#bigboss'), `<small>Desde tu última visita</small>−${nf(b.dealt-seen)}`, 'crit'); particles({color:'red', n:70}); }, 450);
@@ -9932,6 +9938,18 @@ const ATL_GROUPS = [['Mundo', 'treasure-map', ['reg','dst','ref','tw']], ['Habit
   return h.slice(0, m.index) + `<div class="atl-gtabs">${tabs}</div><div class="atl-chips atl-row">${row}</div>` + h.slice(m.index + m[0].length); }; }
 { const _a251 = act; act = function(name, v, el){ if (name==='atlgrp') { const g = ATL_GROUPS[+v]; if (!g) return; const L = atlasList(S), A = atlasInit(S);
     ATLC = g[2].find(c=>L.some(x=>x.cat===c && x.ok && !A.v[x.k])) || g[2][0]; openSheet(atlasSheet()); return; } return _a251(name, v, el); }; }
+// v7.25.5 · Atlas: personajes ordenados por región, con separadores
+{ const npcRk = id => { const r = NPC[id] && NPC[id].reg; const i = REG_ORDER.indexOf(r); return i < 0 ? 99 : i; };
+  const _al255 = atlasList; atlasList = function(){ const L = _al255.apply(this, arguments); const npc = L.filter(x=>x.cat==='npc'); if (!npc.length) return L;
+    const pos = new Map(npc.map((x,i)=>[x,i])); npc.sort((a,b)=>npcRk(a.k.slice(4)) - npcRk(b.k.slice(4)) || pos.get(a) - pos.get(b));
+    let j = 0; return L.map(x=>x.cat==='npc' ? npc[j++] : x); };
+  const _os255 = openSheet; openSheet = function(){ const r = _os255.apply(this, arguments);
+    try { if (ATLC==='npc' && document.querySelector('.atl-gtabs')) { const t0 = document.querySelector('.atl-grid .atl-t'); const g = t0 && t0.parentElement;
+      if (g && !g.querySelector('.atl-sep')) { const ids = atlasList(S).filter(x=>x.cat==='npc').map(x=>x.k.slice(4)); const tiles = [...g.children].filter(e=>e.classList.contains('atl-t'));
+        let last = null; tiles.forEach((el, i)=>{ const id = ids[i]; if (!id) return; const rg = (NPC[id] && NPC[id].reg) || '_'; if (rg === last) return; last = rg;
+          const R = REGIONS[rg]; const sep = document.createElement('div'); sep.className = 'atl-sep'; sep.style.setProperty('--rc', R ? R.c : '#cfd3dc');
+          sep.innerHTML = `${ic(R ? R.ic : 'compass')}<span>${R ? esc(R.n) : 'Errantes'}</span>`; g.insertBefore(sep, el); }); } } } catch(e) {}
+    return r; }; }
 
 function boot(){
   setInterval(tickTimers, 1000);
