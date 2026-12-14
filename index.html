@@ -2026,6 +2026,22 @@ body.nofit .ic.item-pic:has(img.fit){-webkit-mask-image:radial-gradient(ellipse 
 .atl-chips.atl-row{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:0 0 12px; padding-bottom:2px}
 .atl-chips.atl-row::-webkit-scrollbar{display:none}
 .atl-chips.atl-row .chip{flex:none}
+/* v7.25.2 · Cuartel del Refugio: escudos de sombra más grandes */
+.ref-strip .rs-row.rs-cuartel{flex-wrap:wrap !important; gap:12px 8px; padding:4px 0 2px}
+.ref-strip .rs-row.rs-cuartel > .rs-sl{flex:0 0 70px; width:70px; height:92px; overflow:visible}
+.ref-strip .rs-cuartel .sl-shd{gap:3px}
+.ref-strip .rs-cuartel .sl-shd > .sh-art.shd{width:70px; height:80px}
+.ref-strip .rs-cuartel .sl-shd small{font-size:10px; letter-spacing:1px}
+.ref-strip .rs-cuartel .rs-plus{width:44px; height:44px; font-size:20px}
+/* v7.25.3 · Salas del Refugio con huecos: 4 por fila y piezas más grandes */
+.ref-strip .rs-row:not(.rs-btns){flex-wrap:wrap; gap:12px 8px; padding:4px 0 2px}
+.ref-strip .rs-row:not(.rs-btns):not(.rs-cuartel) > .rs-sl{flex:0 0 70px; width:70px; height:70px; overflow:visible}
+.ref-strip .rs-row:not(.rs-btns) .rs-plus{width:44px; height:44px; font-size:20px}
+.ref-strip .rs-tro, .ref-strip .rs-trofeos .rs-ic{font-size:50px}
+.ref-strip .rs-forja .sl-wpn{display:grid; place-items:center; width:60px; height:60px; font-size:50px}
+.ref-strip .rs-forja .sl-wpn .ic.item-pic{width:100%; height:100%}
+.ref-strip .rs-row.rs-jardin .sl-pet .pet.pimg{width:68px !important; height:68px !important}
+.ref-strip .rs-runas .sl-rune{width:58px}
 </style>
 </head>
 <body>
@@ -5509,7 +5525,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.25.1'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.25.3'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
