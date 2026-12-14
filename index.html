@@ -2046,6 +2046,11 @@ body.nofit .ic.item-pic:has(img.fit){-webkit-mask-image:radial-gradient(ellipse 
 .atl-grid .atl-sep{grid-column:1 / -1; display:flex; align-items:center; gap:7px; margin:10px 0 0; padding:0 2px 4px; border-bottom:1px solid color-mix(in srgb, var(--rc) 45%, transparent); color:var(--rc); font:700 11px/1 var(--f-ui, inherit); letter-spacing:.12em; text-transform:uppercase}
 .atl-grid .atl-sep:first-child{margin-top:0}
 .atl-grid .atl-sep .ic{width:15px; height:15px}
+/* v7.26.0 · Piezas con fundido a negro en toda la app */
+.ic.item-pic.pv2{background:#000 !important}
+.item-pic.pv2 img.item-img.v2{-webkit-mask-image:radial-gradient(closest-side, #000 60%, transparent 100%); mask-image:radial-gradient(closest-side, #000 60%, transparent 100%)}
+.it:has(> .ic.item-pic.pv2), .armrow .it{background:#000 !important}
+.slot:has(.ic.item-pic.pv2){background:#000}
 </style>
 </head>
 <body>
@@ -5529,7 +5534,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.25.5'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.26.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
