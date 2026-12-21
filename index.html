@@ -3967,8 +3967,8 @@ function migrate17(s){
 function merchPanel(){
   const m = merchWeek(S); const left = (8 - dow(today())) % 7 || 7; const end = midnightOf(addD(wstart(today()),7));
   let h = `<section class="win gold merch"><div class="wh" style="color:var(--gold)">${ic('shopping-bag')}<h2>Mercader errante</h2>${left<=1?`<span class="otimer" data-end="${end}" data-pre="Se va en ">Se va en ${fmtLeft(end-Date.now())}</span>`:`<span class="tiny">Se va en ${left} días</span>`}</div>
-    <p class="tiny" style="margin:-4px 0 6px">${m.disc===0.5?'<b style="color:var(--gold)">Mercado Negro:</b> 5 ofertas al 50 % esta semana.':'Cada lunes trae 3 ofertas con un 25 % de descuento, una compra de cada.'}</p>`;
-  for (const id of m.items) { const it = SHOP.find(x=>x.id===id); const full = priceOf(S,it); const p = it.nodisc ? full : Math.round(full*(m.disc||0.75)); const c = m.bought[id] ? {ok:false, why:'Comprado'} : canBuy(S,it,p);
+    <p class="tiny" style="margin:-4px 0 6px">${m.disc===0.5?'<b style="color:var(--gold)">Mercado Negro:</b> 5 ofertas al 50 % esta semana.':'Cada lunes trae 3 ofertas con un 25 % de descuento, una compra de cada.'}</p>${(S.shopHalf||0)>0?`<p class="tiny" style="margin:-4px 0 6px; color:var(--gold)">Runa del Trueque activa: tu próxima compra cuesta la mitad.</p>`:''}`;
+  for (const id of m.items) { const it = SHOP.find(x=>x.id===id); const full = priceOf(S,it); const p0 = it.nodisc ? full : Math.round(full*(m.disc||0.75)); const p = (S.shopHalf||0) > 0 ? Math.round(p0/2) : p0; const c = m.bought[id] ? {ok:false, why:'Comprado'} : canBuy(S,it,p);
     h += `<div class="shop-item ${m.bought[id]?'sold':''}"><div class="sic gold">${ic(it.ic)}</div><div class="info"><b>${esc(it.n)}</b><small>${m.bought[id]?'Comprado esta semana':esc(it.d)}</small></div>
       <button class="btn sm gold" data-act="merch" data-v="${id}" ${c.ok?'':'disabled'} title="${c.ok?'':esc(c.why)}">${m.bought[id]?'✓ Comprado':`<span class="price">${p<full?`<s class="tiny">${full}</s> `:''}${ic('two-coins')}${p}</span>`}</button></div>`; }
   if (m.cos) { const [t,id] = m.cos; const pv = Object.assign({}, lookOf(S), {[t]:id});
@@ -5542,7 +5542,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.28.1'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.28.2'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -6086,8 +6086,8 @@ function screenTienda(){
     <div class="sys-title"><h1>${{obj:'Bazar del Sistema', rew:'Premios reales', bag:'Bolsa'}[SHOPT]}</h1></div>`;
   if (SHOPT==='obj') {
     html += dealPanel() + merchPanel();
-    html += `<section class="win"><div class="wh">${ic('coins-pile')}<h2>Catálogo del Sistema</h2><span class="tiny">Siempre disponible</span></div>${SHOP.filter(it=>!it.merch).slice().sort((a,b)=>priceOf(S,a)-priceOf(S,b)).map(it=>{ const c = canBuy(S,it); return `<div class="shop-item"><div class="sic" ${it.s?`style="color:${STAT_INFO[it.s].c}"`:''}>${ic(it.ic)}</div><div class="info"><b>${esc(it.n)}</b><small>${esc(it.d)}</small>${S.bag[it.id]?`<small class="tiny">En la bolsa: ${S.bag[it.id]}</small>`:''}</div>
-      <button class="btn sm gold" data-act="${it.kind==='portal'?'portal':'buy'}" data-v="${it.id}" ${c.ok?'':'disabled'} title="${c.ok?'':esc(c.why)}"><span class="price">${ic('two-coins')}${priceOf(S,it)}${it.kind==='portal'?'/día':''}</span></button></div>`; }).join('')}</section>
+    html += `<section class="win"><div class="wh">${ic('coins-pile')}<h2>Catálogo del Sistema</h2><span class="tiny">Siempre disponible</span></div>${SHOP.filter(it=>!it.merch).slice().sort((a,b)=>priceOf(S,a)-priceOf(S,b)).map(it=>{ const full = priceOf(S,it); const hp = (S.shopHalf||0) > 0 && it.kind!=='portal'; const pp = hp ? Math.round(full/2) : full; const c = canBuy(S,it,hp?pp:undefined); return `<div class="shop-item"><div class="sic" ${it.s?`style="color:${STAT_INFO[it.s].c}"`:''}>${ic(it.ic)}</div><div class="info"><b>${esc(it.n)}</b><small>${esc(it.d)}</small>${S.bag[it.id]?`<small class="tiny">En la bolsa: ${S.bag[it.id]}</small>`:''}</div>
+      <button class="btn sm gold" data-act="${it.kind==='portal'?'portal':'buy'}" data-v="${it.id}" ${c.ok?'':'disabled'} title="${c.ok?'':esc(c.why)}"><span class="price">${hp?`<s class="tiny">${full}</s> `:''}${ic('two-coins')}${pp}${it.kind==='portal'?'/día':''}</span></button></div>`; }).join('')}</section>
       <p class="tiny" style="margin:0 2px">Límites: 5 escudos y 2 Sellos por semana; un Refugio cada 2 semanas; 2 cofres por semana; una Llave Roja cada 2 meses. Estasis este año: ${estasisDaysYear(S, today().slice(0,4))} de ${ESTASIS_YEAR} días (Sellos, Refugios y Portales). Un día en estasis no existe para el juego: no hace falta marcar nada.</p>`;
   } else if (SHOPT==='rew') {
     html += `<p class="small muted" style="margin:4px 2px">Pequeños caprichos con tope y tiempo de espera, para que ninguno se convierta en costumbre.</p>`;
