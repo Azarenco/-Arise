@@ -2056,6 +2056,9 @@ body.nofit .ic.item-pic:has(img.fit){-webkit-mask-image:radial-gradient(ellipse 
   -webkit-mask-image:linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite:source-in;
   mask-image:linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent); mask-composite:intersect}
 .item-pic.pv3 img.item-img.v2{-webkit-mask-image:none; mask-image:none}
+/* v7.28.1 · Ficha de mascota: el marco va con el animal (antes se quedaba quieto mientras el animal respiraba) */
+.fx-hero .ps-art .pet.pimg, .fx-hero .petsheet-art .pet.pimg{box-shadow:none !important}
+.fx-hero .ps-art .pet.pimg .pet-img, .fx-hero .petsheet-art .pet.pimg .pet-img{box-shadow:0 0 0 2px color-mix(in srgb, var(--c2) 60%, #fff), 0 0 0 4px color-mix(in srgb, var(--hc) 70%, transparent), 0 0 34px color-mix(in srgb, var(--hc) 45%, transparent)}
 </style>
 </head>
 <body>
@@ -5539,7 +5542,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.28.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.28.1'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -6901,7 +6904,7 @@ function screenFavor(){ const e = encInit(S);
       <span class="camp-bar" style="--gold:${R.c}"><i style="width:${nx?Math.min(100,(p-FAV[k][0])/(nx[0]-FAV[k][0])*100):100}%"></i></span>
       <div class="favrw">${[1,2,3,4,5].map(t=>{ const got = e.rw[r+':'+t]; const lockAct = FAV_RW[t].k.startsWith('chest') && !actDone(S, r); const can = k >= t && !got && !lockAct; const isChest = FAV_RW[t].k.startsWith('chest'); const pool = (REG_LEG[r]||[]).filter(id=>!legOwned(S,id));
         return `<div class="frw ${got?'got':can?'can':''}"><span class="frk">${FAV[t][1]}</span><span class="frd">${esc(FAV_RW[t].d(r))}</span>${got?'<span class="tiny" style="color:var(--ok)">✓</span>':can?(isChest && pool.length?`<button class="btn sm gold" data-act="favchest" data-v="${r}:${t}">Abrir</button>`:`<button class="btn sm gold" data-act="favgo" data-v="${r}:${t}:">Reclamar</button>`):(lockAct && k >= t ? '<span class="tiny">🔒 Al completar su acto</span>' : '')}</div>`; }).join('')}</div></section>`; }
-  if (e.log.length) h += `<section class="win"><div class="wh">${ic('scroll-unfurled')}<h2>Últimos encuentros</h2></div>${e.log.slice(0,8).map(([d,n,t])=>`<div class="frag"><b>${esc(NPC[n].n)} · ${esc(dLabel(d).split(' ').slice(0,3).join(' '))}</b><p>${esc(t)}</p></div>`).join('')}</section>`;
+  if (e.log.length) h += `<section class="win"><div class="wh">${ic('scroll-unfurled')}<h2>Últimos encuentros</h2></div>${e.log.slice(0,8).map(([d,n,t])=>`<div class="frag"><b>${esc(NPC[n].n)} · ${esc(dLabel(d))}</b><p>${esc(t)}</p></div>`).join('')}</section>`;
   return h; }
 function chestSheet(r, t){ const pool = (REG_LEG[r]||[]).filter(id=>!legOwned(S,id)); const R = REGIONS[r];
   return `<div style="text-align:center"><span class="expic big" style="color:${R.c}">${ic('locked-chest')}</span><h3>Cofre Legendario de ${esc(R.n)}</h3><p class="small muted">Elige una pieza. Las demás seguirán esperándote.</p></div>
@@ -9967,6 +9970,19 @@ const ITEM_V3 = new Set(["item_k_arma", "item_bastion_guanteletes", "item_archiv
   const _ph3 = picHD; picHD = function(k){ const u = _ph3(k); return ITEM_V3.has(k) ? v3(u) : u; };
   const _ia3 = itemArt; itemArt = function(it, hd){ const h = _ia3(it, hd); if (!it || !ITEM_V3.has('item_' + it.id)) return h;
     return h.replace('class="ic item-pic pv2', 'class="ic item-pic pv2 pv3').replace(/\.webp\?v=2"/, '.webp?v=3"'); }; }
+// v7.28.1 · Tablón: olvidos del jugador (incubadora, Altar, expediciones) y contratos nuevos del día
+{ const _ti281 = tablonItems; tablonItems = function(){ const it = _ti281(); try {
+    const free = incSlots(S) - (S.inc||[]).length, eg = (S.eggs||[]).length;
+    if (free > 0 && eg > 0) it.push(['egg', (free===1 ? 'Incubadora vacía' : free+' incubadoras vacías') + ' · tienes ' + (eg===1 ? '1 huevo' : eg+' huevos') + ' para incubar', 'sombras:san', '#4fd2c8']);
+    const act = activePets(S).length, idle = (S.pets||[]).length - act;
+    if (act < petSlots(S) && idle > 0) it.push(['paw-heart', 'Hueco libre en el Altar', 'sombras:san', '#c49bff']);
+    const ef = expSlots(S) - (S.exps||[]).length;
+    if (ef > 0 && availShadows(S).length) it.push(['treasure-map', ef===1 ? 'Expedición sin enviar' : ef+' expediciones sin enviar', 'sombras:exp', '#a98bff']);
+    if (S.start <= today() && S.ctSeen !== today()) it.push(['scroll-unfurled', 'Nuevos contratos en el Cuartel', 'hoy:cuartel#.ctw', '#f4c652']);
+  } catch(e) {} return it; }; }
+{ const _cp281 = contratosPanel; contratosPanel = function(){ const h = _cp281.apply(this, arguments);
+    if (S.ctSeen !== today()) setTimeout(()=>{ if (S.ctSeen !== today()) { S.ctSeen = today(); S.dirty = 1; try { save(); } catch(e) {} } }, 0);
+    return h; }; }
 
 function boot(){
   setInterval(tickTimers, 1000);
