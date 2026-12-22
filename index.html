@@ -2125,6 +2125,17 @@ body.nofit .ic.item-pic:has(img.fit){-webkit-mask-image:radial-gradient(ellipse 
 .capr.scn{margin:8px 0; padding:12px; border:1px solid var(--line); border-radius:10px; background-image:linear-gradient(90deg, rgba(6,11,26,.88) 25%, rgba(6,11,26,.12)), var(--cap); background-size:cover; background-position:center 40%}
 .capr.scn b, .capr.scn small, .capr.scn .tiny{text-shadow:0 1px 4px #000, 0 0 8px #000} .capr.scn small, .capr.scn .tiny{color:var(--tx2)}
 .capr.scn .btn{background-color:rgba(6,11,26,.8)}
+/* v7.36.0 · escenas de los Imprevistos y recursos que faltaban */
+.inc .ban.inb{width:100%; margin:0 0 8px; border-radius:8px; -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent); mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.inc.cmp .ban.inb{aspect-ratio:21/9}
+.inc-ov .inc .ban.inb{width:calc(100% + 24px); margin:-12px -12px 8px; border-radius:0}
+.tw-upic:has(.px-pic){width:48px; height:48px} .tw-upic .px-pic{width:44px; height:44px}
+.ofr-l .ic.px-pic{width:24px; height:24px}
+/* v7.38.0 · escenas de los Eventos */
+.ban.evb{width:100%; aspect-ratio:2/1; margin:0 0 8px; border-radius:8px; -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent); mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.evcal .evnow.scn{min-height:130px; margin:-12px -12px 14px; padding:12px; align-items:flex-end; align-content:flex-end; font-size:13px; color:#fff; text-shadow:0 1px 4px #000, 0 0 10px #000; background:linear-gradient(180deg, rgba(6,11,26,0) 25%, rgba(6,11,26,.9)), var(--img) center/cover}
+.evcal .evnow.scn span{flex-basis:100%}
+.go-th.scn .ban.evb{flex:none; width:100%}
 </style>
 </head>
 <body>
@@ -4512,7 +4523,7 @@ function ofrAltar(){
     <p class="tiny" style="margin:-4px 0 8px">Esquirlas y Ofrendas de cada evento: solo sirven para su mascota, al fusionarla.</p>
     ${evs.map(k=>{ const P = PETS.find(p=>p.ev===k); const own = S.pets.find(p=>p.id===P.id); const e = S.esq[k]||0, o = S.ofr[k]||0; const cps = Math.floor(e/5)+o;
       return `<div class="ofr-row">${own?petArt(own,'md'):`<span class="pet-sil">${ic(P.ic)}</span>`}<div style="flex:1; min-width:0"><b>${esc(EVENTS[k].n)}</b><small>${own?esc(P.n)+starsHTML(own.stars):'Nacerá del huevo de '+esc(BOSS[EVENTS[k].boss].n)}</small>
-        <div class="ofr-l">${ic('crystal-shine')} <b>${e}</b> Esquirlas · ${e%5}/5 para la siguiente copia</div>
+        <div class="ofr-l">${pxImg('res_esq','crystal-shine')} <b>${e}</b> Esquirlas · ${e%5}/5 para la siguiente copia</div>
         <span class="ach-bar" style="--gold:#ff6f91"><i style="width:${(e%5)/5*100}%"></i></span>
         <div class="ofr-l">${ic('present')} <b>${o}</b> ${o===1?'Ofrenda':'Ofrendas'}</div></div>
         <span class="ofr-c ${own&&cps?'on':''}" title="Copias disponibles">${cps}</span></div>`; }).join('')}
@@ -5608,7 +5619,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.35.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.38.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -6215,9 +6226,9 @@ function lootCards(l){
   if (l.keys) card('var(--red)','#shop_llave|skeleton-key','Llave Roja');
   for (const g of l.eggs||[]) card(EGGS[g.egg].c2, 'egg-clutch', esc(g.ev?'Huevo de '+EVENTS[g.ev].n:EGGS[g.egg].n), 'Al Santuario');
   if (l.bayas) card('#b58cff','#res_bayas|round-potion', l.bayas+(l.bayas===1?' Baya Lunar':' Bayas Lunares'));
-  if (l.esq) card('#ff6f91','crystal-shine', (l.esqN||1)+' '+((l.esqN||1)===1?'Esquirla':'Esquirlas')+' de '+esc(EVENTS[l.esq].n));
+  if (l.esq) card('#ff6f91','#res_esq|crystal-shine', (l.esqN||1)+' '+((l.esqN||1)===1?'Esquirla':'Esquirlas')+' de '+esc(EVENTS[l.esq].n));
   if (l.cobre) card('#d9895b','#shop_cobre|rune-stone','Piedra de Cobre', 'A la Bolsa');
-  if (l.eco) card('#ff8a3d','anvil', (l.eco>1 ? l.eco+' Ecos' : '1 Eco'), 'Con 3 forjas la firma que quieras');
+  if (l.eco) card('#ff8a3d','#res_eco|anvil', (l.eco>1 ? l.eco+' Ecos' : '1 Eco'), 'Con 3 forjas la firma que quieras');
   for (const id of l.items||[]) { const it = ITEMS[id]; card('var(--c-'+it.r+')', '@'+id, esc(it.n), RAR_INFO[it.r].n+(it.boss?' · firma':'')); }
   for (const t of l.titles||[]) card('var(--gold)','laurel-crown','Título: '+esc(TITLES[t]));
   return `<div class="loot">${cards.map(([rc,icn,b,sm],i)=>`<div class="lcard" style="--rc:${rc}; animation-delay:${(0.3+i*0.18).toFixed(2)}s">${lootArt(icn)}<b>${b}</b>${sm?`<small>${sm}</small>`:''}</div>`).join('')}${runeLootCards(l)}</div>`;
@@ -7864,8 +7875,8 @@ function towerCine(e){ const fs = e.loots.map(l=>l.f); const head = fs.length===
   for (const l of e.loots) { sill += l.sill; for (const k of ['ess','cores','frags','keys','bayas']) m[k] += l[k]||0; m.items.push(...(l.items||[])); m.titles.push(...(l.titles||[])); if (l.cobre) cobre++; if (l.guard) { gs.push(l.guard); ecoN += l.ecoN; } }
   if (cobre) m.cobre = cobre;
   const msg = gs.length ? (gs.length===1 ? 'Guardián vencido: ' : 'Guardianes vencidos: ')+gs.map(esc).join(' y ')+'.' : 'Tus golpes de sobra levantan la Torre Caída un poco más.';
-  const extra = [`<div class="lcard" style="--rc:var(--sill); animation-delay:.3s">${icS()}<b class="sillc">${sill} Sillares</b><small>Para el Altar y el Intendente</small></div>`]
-    .concat(ecoN ? [`<div class="lcard" style="--rc:#ff8a3d; animation-delay:.45s">${ic('anvil')}<b>${ecoN>1?ecoN+' Ecos':'1 Eco'}</b><small>Tienes ${S.eco}. Con 3 forjas una firma</small></div>`] : [])
+  const extra = [`<div class="lcard" style="--rc:var(--sill); animation-delay:.3s">${pxImg('res_sill','brick-wall')}<b class="sillc">${sill} Sillares</b><small>Para el Altar y el Intendente</small></div>`]
+    .concat(ecoN ? [`<div class="lcard" style="--rc:#ff8a3d; animation-delay:.45s">${pxImg('res_eco','anvil')}<b>${ecoN>1?ecoN+' Ecos':'1 Eco'}</b><small>Tienes ${S.eco}. Con 3 forjas una firma</small></div>`] : [])
     .concat(e.loots.filter(l=>l.cos).map(l=>`<div class="lcard" style="--rc:#b58cff">${ic('stone-tower')}<b>${l.cos==='frame'?'Marco':'Aura'} Torre Infinita</b><small>Cosmético exclusivo</small></div>`)).join('');
   const lc = lootCards(m).replace('<div class="loot">', '<div class="loot">'+extra);
   return `<div class="tw-cine" style="background-image:linear-gradient(180deg, rgba(5,7,14,.15), rgba(5,7,14,.9)), url(${TW_IMG})"><div class="tiny" style="letter-spacing:.2em; color:#cdb8ff">LA TORRE INFINITA</div><div class="big-num" style="color:#efe6ff; text-shadow:0 0 22px rgba(155,107,255,.9)">${head}</div>${twCineArt(e)}</div>
@@ -7903,7 +7914,7 @@ function screenTorre(){ const s = S, T = towerInit(s); const f = T.floor, hp = f
   // Intendente
   h += `<section class="win merch"><div class="wh">${ic('shop')}<h2>Intendente de la Torre</h2><span class="chip sillc">${icS()} ${nf(T.sill)}</span></div>`;
   for (const it of TW_SHOP) { const lim = twShopLimit(s, it); const can = T.sill >= it.p && !lim;
-    h += `<div class="tw-up"><span class="tw-upic">${ic(it.ic)}</span><div style="flex:1; min-width:0"><b>${it.n}</b><small>${it.d}${lim?' <b>'+lim+'</b>':''}</small>
+    h += `<div class="tw-up"><span class="tw-upic">${pxImg(it.id==='cobre' ? 'shop_cobre' : RES_PX[it.ic], it.ic)}</span><div style="flex:1; min-width:0"><b>${it.n}</b><small>${it.d}${lim?' <b>'+lim+'</b>':''}</small>
 </div>
       <button class="btn sm" data-act="twbuy" data-v="${it.id}" ${can?'':'disabled'}>${it.p} ${icS()}</button></div>`; }
   h += `</section>`;
@@ -7928,7 +7939,6 @@ function towerAltUp(s, k){ const T = towerInit(s); const A = TW_ALT[k]; if (!A) 
     return _act(name, v, el); }; }
 // Grieta: Semanal · Puerta (la Roja) · Crónica · Campaña. La Torre vive en Misiones.
 { const _gt = gateTabs; gateTabs = function(){ return _gt().replace(/(data-v="roja"[\s\S]*?<\/svg>)Roja/, '$1Puerta'); }; }
-{ const _sc = screenCronica; screenCronica = function(){ const T = towerInit(S); return _sc() + (T.top ? `<section class="win vio"><div class="wh">${ic('stone-tower')}<h2>Torre Infinita</h2></div><p class="small">Récord: <b>piso ${T.top}</b>.</p></section>` : ''); }; }
 // Cosméticos de la Torre
 { const _fs = frameSVG; frameSVG = function(f){ if (f!=='torre') return _fs(f); return _fs('obsidiana').replace('aria-hidden="true">', 'aria-hidden="true"><path d="M27 -3 57 13.5v33L27 63 -3 46.5v-33z" fill="none" stroke="#c9a6ff" stroke-width="1.5" stroke-dasharray="3 2.5" opacity=".95"/>'); }; }
 // Favor pasa a la pestaña Equipo
@@ -7985,7 +7995,7 @@ WALLET.cores[3] = 'var(--core)';
 WALLET.sill = ['brick-wall', 'Sillares', s=>(s.tower && s.tower.sill)||0, 'var(--sill)', true];
 WALLET.eco = ['anvil', 'Ecos', s=>s.eco||0, '#ff8a3d', true];
 { const _br = bagResources; bagResources = function(){ ecoInit(S); const T = towerInit(S);
-    const extra = [['brick-wall','Sillares',nf(T.sill),'var(--sill)'],['anvil','Ecos',S.eco,'#ff8a3d']].map(([i,n,v,c])=>`<div class="res"><span style="color:${c}">${ic(i)}</span><b>${v}</b><small>${n}</small></div>`).join('');
+    const extra = [['brick-wall','Sillares',nf(T.sill),'var(--sill)'],['anvil','Ecos',S.eco,'#ff8a3d']].map(([i,n,v,c])=>`<div class="res"><span style="color:${c}">${pxImg(RES_PX[i], i)}</span><b>${v}</b><small>${n}</small></div>`).join('');
     return _br().replace(`<span style="color:var(--sys)">${ic('crystal-shine')}</span>`, `<span style="color:var(--core)">${ic('crystal-shine')}</span>`).replace('</div>\n    ', extra + '</div>\n    '); }; }
 
 // ===================== v6.0 · Engarces, logros por sistema y aniversario de mascotas =====================
@@ -9826,7 +9836,6 @@ function towerCronica(){ const T = towerInit(S); if (!T.top && !T.dmg) return ''
     const card = `<div class="rec ${fresh?'new':''}" style="--rc:#4fd2c8"><span class="rec-ic">${ic('crowned-skull')}</span><small>Jefes seguidos</small><b>${r ? r.v : '—'}</b><span class="tiny">${r ? 'hasta el '+dl(r.d) : 'Derrota jefes semana tras semana'}</span></div>`;
     h = h.replace(/<div class="rec[^"]*" style="--rc:#4fd2c8">[\s\S]*?<\/div>/, card);
     return h + towerCronica(); }; }
-{ const _sc = screenCronica; screenCronica = function(){ return _sc().replace(/<section class="win vio"><div class="wh">[\s\S]{0,400}?<h2>Torre Infinita<\/h2><\/div><p class="small">Récord:[\s\S]*?<\/section>/, ''); }; }
 
 // ===================== v7.19 · Sombras ilustradas (prueba: Sable) y huevo de Trueno nuevo =====================
 { for (const k of ["sh_agua", "sh_batido", "sh_chino", "sh_creatina", "sh_danacol", "sh_fibra", "sh_frutos", "sh_grasa", "sh_lectura", "sh_legumbres", "sh_pasos", "sh_pescado", "sh_pierna", "sh_plan", "sh_retinol", "sh_running", "sh_skin_m", "sh_skin_n", "sh_sueno", "sh_supl", "sh_torso", "sh_tramos"]) PIC_KEYS.add(k); ITEM_V2.add('egg_trueno'); }
@@ -10187,7 +10196,7 @@ const dstImg = (...ks) => { const k = ks.find(x=>picHD(x)) || 'reg_taberna'; ret
       const I = INC[i.id], D = DEST[e.dest]; let L = null; const g0 = grantLoot; grantLoot = function(...a){ return L = g0.apply(this, a); }; let r; try { r = resolveIncident(S, eid, at, ch); } finally { grantLoot = g0; } if (!r.ok) return toast(r.why,'red');
       const go = $('#gateov'); if (go) { go.remove(); SHOWING = false; } save(); render(); closeSheet(); const R = (r.win ? I.w : I.l) || {};
       if (r.win && !L && (R.bayas || R.cobre)) L = {bayas:R.bayas, cobre:R.cobre};
-      openSheet(erScene({bad:!r.win, col:r.win?'#a98bff':'#ff5d73', bg:dstImg('dst_'+e.dest), face:ic(I.ic), tag:r.win?'¡Éxito!':'Ha salido mal', name:I.n, role:D.n, pickT:'Tu decisión', pick:'Arriesgar', text:I.d, loot:r.win?L:null,
+      openSheet(erScene({bad:!r.win, col:r.win?'#a98bff':'#ff5d73', bg:dstImg(PIC_KEYS.has('inc_'+I.id) ? 'inc_'+I.id : 'dst_'+e.dest), face:ic(I.ic), tag:r.win?'¡Éxito!':'Ha salido mal', name:I.n, role:D.n, pickT:'Tu decisión', pick:'Arriesgar', text:I.d, loot:r.win?L:null,
         rows:(r.win && L ? [] : [{c:r.win?'#4fd2a0':'#ff5d73', ic:I.ic, t:esc((r.win?I.win:I.lose) + (i.got ? ' · '+i.got : ''))}]).concat(r.win ? paidRows(I.cost ? {gold:I.cost} : null) : [])})); if (r.win) particles({color:'gold', n:70}); return; }
     return _ac(name, v, el); }; }
 const kurzBg = () => { const u = (REF_LV.forja||[])[Math.max(1, Math.min(5, refLv(S,'forja')))]; return u ? `--img:url(${u})` : encBg(NPC.kurz); };
@@ -10213,8 +10222,10 @@ for (const k of ['shop_esc_FUE','shop_dxp','shop_elixir','shop_llave','shop_cofr
   // v7.31.2 · descanso y estasis, aliados y expediciones
   'shop_freeze','shop_estasis','shop_gestasis','shop_vendas','shop_festin','shop_incienso','shop_huevo','shop_hdir','shop_cebo','shop_calor','shop_brujula','shop_ofrenda','shop_ofrenda2',
   // v7.32.0 · recursos, alquimia y reliquias (Tienda completa: 38)
-  'res_ess','res_cores','res_frags','res_bayas','shop_ess5','shop_destil','shop_crisol','shop_alambique','shop_reliquia','shop_cobre']) PIC_KEYS.add(k);
-const RES_PX = {'two-coins':'res_oro', 'chemical-drop':'res_ess', 'crystal-shine':'res_cores', 'bottled-shadow':'res_frags', 'round-potion':'res_bayas', 'skeleton-key':'shop_llave'};
+  'res_ess','res_cores','res_frags','res_bayas','shop_ess5','shop_destil','shop_crisol','shop_alambique','shop_reliquia','shop_cobre',
+  // v7.36.0 · los tres recursos que faltaban
+  'res_eco','res_sill','res_esq']) PIC_KEYS.add(k);
+const RES_PX = {'two-coins':'res_oro', 'chemical-drop':'res_ess', 'crystal-shine':'res_cores', 'bottled-shadow':'res_frags', 'round-potion':'res_bayas', 'skeleton-key':'shop_llave', 'anvil':'res_eco', 'brick-wall':'res_sill'};
 function pxImg(k, icn){ return k && PIC_KEYS.has(k) ? `<img class="ic px-pic" src="${pic(k)}" alt="" decoding="async" draggable="false" data-fb="${icn}" onerror="this.outerHTML=ic(this.dataset.fb)">` : ic(icn); }
 function shopArt(it){ return pxImg('shop_' + it.id, it.ic); }
 
@@ -10225,7 +10236,8 @@ ATL_GROUPS.push(['Bazar', 'shop', ['shop','res']]);
   try { const add = (key, cat, n, txt) => { if (PIC_KEYS.has(key)) L.push({k:key, cat, sq:1, n, src:pic(key), hd:picHD(key), ok:true, txt}); };
     for (const it of SHOP) add('shop_' + it.id, 'shop', it.n, it.d || '');
     [['oro','Oro','La moneda del reino. Se gana con tus hábitos y se gasta en la Tienda.'], ['ess','Esencia','Energía condensada en una gota. El Crisol la convierte en Núcleos.'], ['cores','Núcleos','Cristales cargados de poder. El Destilador los convierte en Esencia.'],
-     ['frags','Fragmentos de Sombra','Esquirlas de lo que un día fue una sombra.'], ['bayas','Bayas Lunares','El bocado favorito de tus mascotas: las hace crecer.']].forEach(([id, n, txt]) => add('res_' + id, 'res', n, txt));
+     ['frags','Fragmentos de Sombra','Esquirlas de lo que un día fue una sombra.'], ['bayas','Bayas Lunares','El bocado favorito de tus mascotas: las hace crecer.'],
+     ['eco','Ecos','Lo que queda de un jefe al caer otra vez. Con 3 forjas una de sus piezas firma.'], ['sill','Sillares','Piedras de la Torre Infinita. Se gastan en su Altar y con el Intendente.'], ['esq','Esquirlas de evento','Trozos de estrella de cada evento. Con 5 tienes otra copia de su mascota para fusionarla.']].forEach(([id, n, txt]) => add('res_' + id, 'res', n, txt));
     const A = atlasInit(arguments[0] || S); if (!A.sh0) { for (const x of L) if (x.cat==='shop' || x.cat==='res') A.v[x.k] = 1; A.sh0 = 1; } // sin 38 avisos de «Nueva» de golpe
   } catch(e) {}
   return L; }; }
@@ -10250,6 +10262,41 @@ ATL_GROUPS[0][2].splice(1, 0, 'camp');
   try { const c = campInit(s); for (const cap of CAMP) { const k = 'camp_' + cap.id; if (!PIC_KEYS.has(k)) continue; const A = CAMP_ACTS.find(a => a.acto === cap.acto); const n = CAMP.filter(x => x.acto === cap.acto).indexOf(cap) + 1;
       const where = cap.acto === 0 || cap.acto === 7 ? A.n : `Acto ${['','I','II','III','IV','V','VI'][cap.acto]} · Cap. ${n}`;
       L.push({k, cat:'camp', n:cap.n, src:pic(k), hd:picHD(k), ok:!!c.read[cap.id], hint:where, txt:where}); } } catch(e) {}
+  return L; }; }
+
+// ===================== v7.36.0 · Escenas de los Imprevistos =====================
+// Añadir aquí cada escena nueva (img/inc_<id>.webp y img/t_inc_<id>.webp). El imprevisto sin escena sigue con su icono.
+for (const k of ['arbusto','fuente','cofre','nido','veta','lodo',
+  'tormenta','rio','altar','atajo','guardian','emboscada','glifo','viajero','espejismo','caravana','inestable','encapuchado']) PIC_KEYS.add('inc_' + k);
+// S.atlas.im = imprevistos que ya han salido, para el Atlas
+{ const _ic = incCard; incCard = function(e, i, compact){ const h = _ic.apply(this, arguments);
+    try { const A = atlasInit(S); A.im = A.im || {}; if (!A.im[i.id]) { A.im[i.id] = 1; save(); } } catch(err) {}
+    const u = pic('inc_' + i.id); return u ? h.replace(/^(\s*<div class="inc )([^>]*>)/, (m, a, b) => a + 'scn ' + b + banner(compact ? u : picHD('inc_' + i.id), 'inb')) : h; }; }
+ATLAS_CAT.push(['inc','Imprevistos','treasure-map']);
+ATL_GROUPS[0][2].splice(2, 0, 'inc');
+{ const _al = atlasList; atlasList = function(){ const L = _al.apply(this, arguments);
+  try { const im = atlasInit(arguments[0] || S).im || {}; for (const I of INCS) { const k = 'inc_' + I.id; if (PIC_KEYS.has(k)) L.push({k, cat:'inc', n:I.n, src:pic(k), hd:picHD(k), ok:!!im[I.id], hint:'Imprevisto de expedición', txt:I.d}); } } catch(e) {}
+  return L; }; }
+
+// ===================== v7.38.0 · Escenas de los Eventos =====================
+for (const k of Object.keys(EVENTS)) PIC_KEYS.add('evt_' + k); // img/evt_<clave>.webp: están las 10; un evento nuevo necesita su escena
+// Eventos jugados: salen de las semanas guardadas y se apuntan en S.atlas.ev, porque las semanas viejas se borran a los 420 días
+function evtSeen(s){ const A = atlasInit(s); A.ev = A.ev || {}; const t = today();
+  for (const ws in s.weeks || {}) { const k = s.weeks[ws].event; if (k && ws <= t && EVENTS[k]) A.ev[k] = 1; } return A.ev; }
+{ const _ec = eventCal; eventCal = function(){ let h = _ec.apply(this, arguments); if (!h) return h;
+    try { evtSeen(S); const cur = eventFor(wstart(today())), n = nextEvent();
+      const C = cur && picHD('evt_' + cur), N = n && picHD('evt_' + n.k);
+      if (C) h = h.replace('<p class="tiny evnow">', () => `<p class="tiny evnow scn" style="--img:url(${C})">`).replace(/(<b>[^<]*<\/b>) · ([^<]*)<\/p>/, '$1<span>$2</span></p>');
+      if (N) h = h.replace('<div class="evc-h">', () => banner(N, 'evb') + '<div class="evc-h">'); } catch(e) {}
+    return h; }; }
+{ const _go = gateOpenHTML; gateOpenHTML = function(ws){ const h = _go.apply(this, arguments); const w = S.weeks[ws], u = w && w.event && picHD('evt_' + w.event);
+    return u ? h.replace('<div class="go-th">', () => '<div class="go-th scn">' + banner(u, 'evb')) : h; }; }
+{ const _sp = screenPuerta; screenPuerta = function(){ const h = _sp.apply(this, arguments); if (GATET !== 'puerta') return h;
+    const w = S.weeks[wstart(today())], u = w && w.event && picHD('evt_' + w.event); return u ? h.replace(`url(${HB_IMG.semanal})`, () => `url(${u})`) : h; }; }
+ATLAS_CAT.push(['evt','Eventos','present']);
+ATL_GROUPS[0][2].splice(3, 0, 'evt');
+{ const _al = atlasList; atlasList = function(){ const L = _al.apply(this, arguments);
+  try { const ev = evtSeen(arguments[0] || S); for (const k of Object.keys(EVENTS)) { const E = EVENTS[k], dm = E.md.split('-'); L.push({k:'evt_' + k, cat:'evt', n:E.n, src:pic('evt_' + k), hd:picHD('evt_' + k), ok:!!ev[k], hint:'Evento de ' + MON[dm[0]-1], txt:E.d}); } } catch(e) {}
   return L; }; }
 
 function boot(){
