@@ -2105,6 +2105,20 @@ body.nofit .ic.item-pic:has(img.fit){-webkit-mask-image:radial-gradient(ellipse 
 .rh-art .ic{filter:drop-shadow(0 0 8px var(--rc))} .rh-art img{width:100%; height:100%; object-fit:cover}
 .sheet .rh h3{margin:0 0 6px; padding:0; font-size:23px; text-shadow:0 0 16px color-mix(in srgb, var(--rc) 60%, transparent), 0 2px 4px rgba(0,0,0,.6)}
 .rh p{margin:0 auto !important; max-width:44ch; text-wrap:pretty}
+/* v7.31.0 · objetos y recursos ilustrados */
+.ic.px-pic{display:inline-block; object-fit:cover; filter:none !important}
+.shop-item .sic{width:60px; height:60px; font-size:34px} .sic .px-pic{width:90%; height:90%}
+.lcard .ic.px-pic{width:72px; height:72px}
+.resgrid:has(.px-pic) .res > span{display:grid; place-items:center; height:46px} .res .px-pic{width:46px; height:46px}
+.bp-ic .px-pic, .bp-fly .px-pic{width:100%; height:100%}
+.bp-ic:has(.px-pic){width:76px; height:76px} .bp-fly:has(.px-pic){width:76px; height:76px}
+.bp-ic:has(.px-pic), .bp-fly:has(.px-pic){filter:none}
+.cine .cx-chest:has(.px-pic), .cine div:has(> .px-pic){filter:none !important} .cine div > .px-pic{width:170px; height:170px} .cine .lcard > .px-pic{width:72px; height:72px} .loot:has(.px-pic) .lcard > svg.ic{width:52px; height:52px; margin:10px auto 16px}
+/* v7.32.0 · Atlas: sexta pestaña y objetos enteros (sin fundido inferior) */
+.atl-gtabs{grid-template-columns:repeat(6, 1fr)}
+.atl-gt{font-size:9.5px}
+.atl-big.obj img{object-fit:contain; padding:14px; box-sizing:border-box; -webkit-mask-image:none; mask-image:none}
+.atl-t img[src*="_shop_"], .atl-t img[src*="t_res_"]{padding:6px; box-sizing:border-box; object-fit:contain}
 </style>
 </head>
 <body>
@@ -4015,7 +4029,7 @@ function merchPanel(){
   let h = `<section class="win gold merch"><div class="wh" style="color:var(--gold)">${ic('shopping-bag')}<h2>Mercader errante</h2>${left<=1?`<span class="otimer" data-end="${end}" data-pre="Se va en ">Se va en ${fmtLeft(end-Date.now())}</span>`:`<span class="tiny">Se va en ${left} días</span>`}</div>
     <p class="tiny" style="margin:-4px 0 6px">${m.disc===0.5?'<b style="color:var(--gold)">Mercado Negro:</b> 5 ofertas al 50 % esta semana.':'Cada lunes trae 3 ofertas con un 25 % de descuento, una compra de cada.'}</p>${(S.shopHalf||0)>0?`<p class="tiny" style="margin:-4px 0 6px; color:var(--gold)">Runa del Trueque activa: tu próxima compra cuesta la mitad.</p>`:''}`;
   for (const id of m.items) { const it = SHOP.find(x=>x.id===id); const full = priceOf(S,it); const p0 = it.nodisc ? full : Math.round(full*(m.disc||0.75)); const p = (S.shopHalf||0) > 0 ? Math.round(p0/2) : p0; const c = m.bought[id] ? {ok:false, why:'Comprado'} : canBuy(S,it,p);
-    h += `<div class="shop-item ${m.bought[id]?'sold':''}"><div class="sic gold">${ic(it.ic)}</div><div class="info"><b>${esc(it.n)}</b><small>${m.bought[id]?'Comprado esta semana':esc(it.d)}</small></div>
+    h += `<div class="shop-item ${m.bought[id]?'sold':''}"><div class="sic gold">${shopArt(it)}</div><div class="info"><b>${esc(it.n)}</b><small>${m.bought[id]?'Comprado esta semana':esc(it.d)}</small></div>
       <button class="btn sm gold" data-act="merch" data-v="${id}" ${c.ok?'':'disabled'} title="${c.ok?'':esc(c.why)}">${m.bought[id]?'✓ Comprado':`<span class="price">${p<full?`<s class="tiny">${full}</s> `:''}${ic('two-coins')}${p}</span>`}</button></div>`; }
   if (m.cos) { const [t,id] = m.cos; const pv = Object.assign({}, lookOf(S), {[t]:id});
     h += `<div class="shop-item mcos ${m.bought.cos?'sold':''}"><div style="flex:none">${emblemHTML(pv, curRank(S), 'sm')}</div><div class="info"><b>${esc(COS[t][id].n)}</b><small>Cosmético exclusivo: solo lo vende el Mercader${m.bought.cos?' · comprado':''}</small></div>
@@ -4414,10 +4428,10 @@ const fullDone = (s, d, hid) => done(s,d,hid) || libreDay(s,d,hid);
 // ---- Interfaz: Oferta del día ----
 function dealPanel(){
   const dl = dailyDeal(S); const p0 = dealPrice(S, dl); const p = (S.shopHalf||0) > 0 ? Math.round(p0/2) : p0; let ico, name, desc, full = null;
-  if (dl.kind==='ofrenda') { ico = ic('present'); name = 'Ofrenda de '+EVENTS[dl.ev].n; desc = 'Una copia de la mascota del evento, de oferta'; full = 250; }
-  else if (dl.kind==='exch') { const x = DEAL_EXCH.find(e=>e.id===dl.id); ico = ic(x.ic); name = x.n; desc = 'Intercambio de oro, a precio de ganga'; full = x.ref; }
+  if (dl.kind==='ofrenda') { ico = pxImg('shop_ofrenda','present'); name = 'Ofrenda de '+EVENTS[dl.ev].n; desc = 'Una copia de la mascota del evento, de oferta'; full = 250; }
+  else if (dl.kind==='exch') { const x = DEAL_EXCH.find(e=>e.id===dl.id); ico = pxImg(RES_PX[x.ic], x.ic); name = x.n; desc = 'Intercambio de oro, a precio de ganga'; full = x.ref; }
   else if (dl.kind==='cos') { ico = emblemHTML(Object.assign({}, lookOf(S), {[dl.cos[0]]:dl.cos[1]}), curRank(S), 'sm'); name = COS[dl.cos[0]][dl.cos[1]].n; desc = 'Cosmético exclusivo'; full = 1000; }
-  else { const it = SHOP.find(x=>x.id===dl.id); ico = ic(it.ic); name = it.n; desc = it.d; full = priceOf(S,it); }
+  else { const it = SHOP.find(x=>x.id===dl.id); ico = shopArt(it); name = it.n; desc = it.d; full = priceOf(S,it); }
   const half = (S.shopHalf||0) > 0;
   const end = midnightOf(addD(today(),1));
   return `<section class="win deal"><div class="wh">${ic('sparkles')}<h2>Oferta del día</h2><span class="otimer" data-end="${end}" data-pre="Termina en ">Termina en ${fmtLeft(end-Date.now())}</span></div>
@@ -4508,7 +4522,7 @@ function bagResources(){
   if (S.incense && S.incense > now) fx.push(`${ic('flame')} Incienso: ${Math.ceil((S.incense-now)/3600e3)} h`);
   if (S.afkBoost && S.afkBoost > now) fx.push(`${ic('two-shadows')} Ánimas: ${Math.ceil((S.afkBoost-now)/3600e3)} h`);
   if ((S.shopHalf||0)>0) fx.push(`${ic('present')} Trueque: ${S.shopHalf} ${S.shopHalf===1?'compra':'compras'} a mitad`);
-  return `<section class="win"><div class="wh">${ic('coins-pile')}<h2>Recursos</h2></div><div class="resgrid">${res.map(([i,n,v,c])=>`<div class="res"><span style="color:${c}">${ic(i)}</span><b>${v}</b><small>${n}</small></div>`).join('')}</div>
+  return `<section class="win"><div class="wh">${ic('coins-pile')}<h2>Recursos</h2></div><div class="resgrid">${res.map(([i,n,v,c])=>`<div class="res"><span style="color:${c}">${pxImg(RES_PX[i], i)}</span><b>${v}</b><small>${n}</small></div>`).join('')}</div>
     ${fx.length?`<div class="chips" style="margin-top:10px">${fx.map(f=>`<span class="chip" style="color:var(--sys)">${f}</span>`).join('')}</div>`:''}</section>`;
 }
 
@@ -4583,7 +4597,7 @@ function anvilSheet(rar){
 function hdirSheet(){ return `<h3>Huevo dirigido</h3><p class="small muted">Elige el huevo que quieres (${nf(priceOf(S, SHOP.find(x=>x.id==='hdir')))} de oro).</p>
   <div class="hdir">${EGG_ORDER.map(g=>`<button class="hd" data-act="hdirgo" data-v="${g}">${eggSVG(g,0,'mini')}<small>${esc(EGGS[g].n.replace(/Huevo (del |de |)/,''))}</small></button>`).join('')}</div>` + wallet(['gold']); }
 function ceboSheet(){ const m = merchWeek(S); return `<h3>Cebo del Mercader</h3><p class="small muted">Elige la oferta que quieres cambiar por otra al azar.</p>
-  ${ceboOptions(S).map(o=>{ const it = SHOP.find(x=>x.id===o.id); return `<div class="shop-item"><div class="sic gold">${ic(it.ic)}</div><div class="info"><b>${esc(it.n)}</b><small>${esc(it.d)}</small></div><button class="btn sm gold" data-act="cebogo" data-v="${o.i}">Cambiar</button></div>`; }).join('')}` + wallet(['gold']); }
+  ${ceboOptions(S).map(o=>{ const it = SHOP.find(x=>x.id===o.id); return `<div class="shop-item"><div class="sic gold">${shopArt(it)}</div><div class="info"><b>${esc(it.n)}</b><small>${esc(it.d)}</small></div><button class="btn sm gold" data-act="cebogo" data-v="${o.i}">Cambiar</button></div>`; }).join('')}` + wallet(['gold']); }
 
 // ---- Tablón del Sistema ----
 function tablonItems(){
@@ -4824,7 +4838,7 @@ const BUY_DEST = {shield:['tu Bolsa','tienda'], estasis:['tu Bolsa','tienda'], v
 function buyPop(icon, name, dest, tab){
   document.querySelectorAll('.buypop').forEach(x=>x.remove());
   const el = document.createElement('div'); el.className = 'buypop'; el.setAttribute('role','status');
-  el.innerHTML = `<div class="bp-card"><span class="bp-ic">${ic(icon)}</span><div><small>Se ha añadido</small><b>${esc(name)}</b><small>a ${esc(dest)}</small></div></div>`;
+  el.innerHTML = `<div class="bp-card"><span class="bp-ic">${lootArt(icon)}</span><div><small>Se ha añadido</small><b>${esc(name)}</b><small>a ${esc(dest)}</small></div></div>`;
   document.body.appendChild(el); particles({color:'gold', n:40});
   const nav = document.querySelector(`nav [data-act="tab"][data-v="${tab}"]`) || document.querySelector(`[data-act="tab"][data-v="${tab}"]`);
   setTimeout(()=>{ const ico = el.querySelector('.bp-ic'); if (!nav || !ico) return; const a = ico.getBoundingClientRect(), b = nav.getBoundingClientRect();
@@ -4833,7 +4847,7 @@ function buyPop(icon, name, dest, tab){
     setTimeout(()=>{ fly.remove(); nav.classList.add('bp-bump'); setTimeout(()=>nav.classList.remove('bp-bump'), 500); }, 700); }, 1100);
   setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>el.remove(), 400); }, 2300);
 }
-function buyPopFor(id, nameOverride){ const it = SHOP.find(x=>x.id===id); if (!it) return false; const d = BUY_DEST[it.kind]; if (!d) return false; buyPop(it.ic, nameOverride || it.n, d[0], d[1]); return true; }
+function buyPopFor(id, nameOverride){ const it = SHOP.find(x=>x.id===id); if (!it) return false; const d = BUY_DEST[it.kind]; if (!d) return false; buyPop('#shop_'+it.id+'|'+it.ic, nameOverride || it.n, d[0], d[1]); return true; }
 
 // ===================== ARISE v3.0 · EXPEDICIONES REDISEÑADAS =====================
 // Duración base (nivel I) de 1 a 8 h, multiplicada por nivel; botín algo por encima del tiempo; huevos en todos (10-50 %)
@@ -5588,7 +5602,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.30.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.32.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -6132,7 +6146,7 @@ function screenTienda(){
     <div class="sys-title"><h1>${{obj:'Bazar del Sistema', rew:'Premios reales', bag:'Bolsa'}[SHOPT]}</h1></div>`;
   if (SHOPT==='obj') {
     html += dealPanel() + merchPanel();
-    html += `<section class="win"><div class="wh">${ic('coins-pile')}<h2>Catálogo del Sistema</h2><span class="tiny">Siempre disponible</span></div>${SHOP.filter(it=>!it.merch).slice().sort((a,b)=>priceOf(S,a)-priceOf(S,b)).map(it=>{ const full = priceOf(S,it); const hp = (S.shopHalf||0) > 0 && it.kind!=='portal'; const pp = hp ? Math.round(full/2) : full; const c = canBuy(S,it,hp?pp:undefined); return `<div class="shop-item"><div class="sic" ${it.s?`style="color:${STAT_INFO[it.s].c}"`:''}>${ic(it.ic)}</div><div class="info"><b>${esc(it.n)}</b><small>${esc(it.d)}</small>${S.bag[it.id]?`<small class="tiny">En la bolsa: ${S.bag[it.id]}</small>`:''}</div>
+    html += `<section class="win"><div class="wh">${ic('coins-pile')}<h2>Catálogo del Sistema</h2><span class="tiny">Siempre disponible</span></div>${SHOP.filter(it=>!it.merch).slice().sort((a,b)=>priceOf(S,a)-priceOf(S,b)).map(it=>{ const full = priceOf(S,it); const hp = (S.shopHalf||0) > 0 && it.kind!=='portal'; const pp = hp ? Math.round(full/2) : full; const c = canBuy(S,it,hp?pp:undefined); return `<div class="shop-item"><div class="sic" ${it.s?`style="color:${STAT_INFO[it.s].c}"`:''}>${shopArt(it)}</div><div class="info"><b>${esc(it.n)}</b><small>${esc(it.d)}</small>${S.bag[it.id]?`<small class="tiny">En la bolsa: ${S.bag[it.id]}</small>`:''}</div>
       <button class="btn sm gold" data-act="${it.kind==='portal'?'portal':'buy'}" data-v="${it.id}" ${c.ok?'':'disabled'} title="${c.ok?'':esc(c.why)}"><span class="price">${hp?`<s class="tiny">${full}</s> `:''}${ic('two-coins')}${pp}${it.kind==='portal'?'/día':''}</span></button></div>`; }).join('')}</section>
       <p class="tiny" style="margin:0 2px">Límites: 5 escudos y 2 Sellos por semana; un Refugio cada 2 semanas; 2 cofres por semana; una Llave Roja cada 2 meses. Estasis este año: ${estasisDaysYear(S, today().slice(0,4))} de ${ESTASIS_YEAR} días (Sellos, Refugios y Portales). Un día en estasis no existe para el juego: no hace falta marcar nada.</p>`;
   } else if (SHOPT==='rew') {
@@ -6147,7 +6161,7 @@ function screenTienda(){
   } else {
     const ids = Object.keys(S.bag).filter(k=>S.bag[k]>0);
     html += bagResources();
-    html += `<section class="win"><div class="wh">${ic('locked-chest')}<h2>Objetos</h2></div>${ids.length?ids.map(id=>{ const it = SHOP.find(x=>x.id===id); return `<div class="shop-item"><div class="sic">${ic(it.ic)}</div><div class="info"><b>${esc(it.n)} × ${S.bag[id]}</b><small>${esc(it.d)}</small></div>${id==='cobre'?'<button class="btn sm vio" data-act="cobre">Usar</button>':''}${id==='hdir'?'<button class="btn sm vio" data-act="hdirbag">Usar</button>':''}</div>`; }).join(''):'<div class="empty">No tienes objetos guardados. Se compran en el Bazar.</div>'}
+    html += `<section class="win"><div class="wh">${ic('locked-chest')}<h2>Objetos</h2></div>${ids.length?ids.map(id=>{ const it = SHOP.find(x=>x.id===id); return `<div class="shop-item"><div class="sic">${shopArt(it)}</div><div class="info"><b>${esc(it.n)} × ${S.bag[id]}</b><small>${esc(it.d)}</small></div>${id==='cobre'?'<button class="btn sm vio" data-act="cobre">Usar</button>':''}${id==='hdir'?'<button class="btn sm vio" data-act="hdirbag">Usar</button>':''}</div>`; }).join(''):'<div class="empty">No tienes objetos guardados. Se compran en el Bazar.</div>'}
       ${ids.length?`<button class="btn vio wide" data-act="usesheet" style="margin-top:10px">Usar un objeto</button>`:''}</section>`;
   }
   return html;
@@ -6156,7 +6170,7 @@ function useSheet(){
   const d = VIEWDAY; const ids = Object.keys(S.bag).filter(k=>S.bag[k]>0);
   if (!ids.length) return `<h3>Usar un objeto</h3><div class="empty">No tienes objetos. Cómpralos en la Tienda.</div><button class="btn wide" data-act="goshop">Ir a la Tienda</button>`;
   return `<h3>Usar un objeto</h3><p class="small muted">Se aplica al ${dLabel(d)}.</p>${ids.map(id=>{ const it = SHOP.find(x=>x.id===id); const c = canUse(S,id,d);
-    return `<div class="shop-item"><div class="sic">${ic(it.ic)}</div><div class="info"><b>${esc(it.n)} × ${S.bag[id]}</b><small>${c.ok?esc(it.d):esc(c.why)}</small>
+    return `<div class="shop-item"><div class="sic">${shopArt(it)}</div><div class="info"><b>${esc(it.n)} × ${S.bag[id]}</b><small>${c.ok?esc(it.d):esc(c.why)}</small>
     ${it.kind==='estasis'?`<label class="tiny" for="nd_${id}">Días</label> <select id="nd_${id}">${[...Array(it.days)].map((_,i)=>`<option ${i+1===it.days?'selected':''}>${i+1}</option>`).join('')}</select>`:''}</div>
     <button class="btn sm vio" data-act="use" data-v="${id}" ${c.ok?'':'disabled'}>Usar</button></div>`; }).join('')}`;
 }
@@ -6188,15 +6202,15 @@ function closeSheet(){ const s = $('#sheet'); if (s) s.remove(); }
 // ---------- Cinemáticas ----------
 function lootCards(l){
   const cards = []; const card = (rc, icn, b, sm) => cards.push([rc, icn, b, sm]);
-  if (l.gold) card('var(--gold)','two-coins', nf(l.gold)+' de oro');
-  if (l.ess) card('var(--vio)','chemical-drop', nf(l.ess)+' de Esencia');
-  if (l.cores) card('var(--sys)','crystal-shine', l.cores+(l.cores===1?' Núcleo':' Núcleos'));
-  if (l.frags) card('var(--vio)','bottled-shadow', l.frags+(l.frags===1?' Fragmento':' Fragmentos')+' de Sombra');
-  if (l.keys) card('var(--red)','skeleton-key','Llave Roja');
+  if (l.gold) card('var(--gold)','#res_oro|two-coins', nf(l.gold)+' de oro');
+  if (l.ess) card('var(--vio)','#res_ess|chemical-drop', nf(l.ess)+' de Esencia');
+  if (l.cores) card('var(--sys)','#res_cores|crystal-shine', l.cores+(l.cores===1?' Núcleo':' Núcleos'));
+  if (l.frags) card('var(--vio)','#res_frags|bottled-shadow', l.frags+(l.frags===1?' Fragmento':' Fragmentos')+' de Sombra');
+  if (l.keys) card('var(--red)','#shop_llave|skeleton-key','Llave Roja');
   for (const g of l.eggs||[]) card(EGGS[g.egg].c2, 'egg-clutch', esc(g.ev?'Huevo de '+EVENTS[g.ev].n:EGGS[g.egg].n), 'Al Santuario');
-  if (l.bayas) card('#b58cff','round-potion', l.bayas+(l.bayas===1?' Baya Lunar':' Bayas Lunares'));
+  if (l.bayas) card('#b58cff','#res_bayas|round-potion', l.bayas+(l.bayas===1?' Baya Lunar':' Bayas Lunares'));
   if (l.esq) card('#ff6f91','crystal-shine', (l.esqN||1)+' '+((l.esqN||1)===1?'Esquirla':'Esquirlas')+' de '+esc(EVENTS[l.esq].n));
-  if (l.cobre) card('#d9895b','rune-stone','Piedra de Cobre', 'A la Bolsa');
+  if (l.cobre) card('#d9895b','#shop_cobre|rune-stone','Piedra de Cobre', 'A la Bolsa');
   if (l.eco) card('#ff8a3d','anvil', (l.eco>1 ? l.eco+' Ecos' : '1 Eco'), 'Con 3 forjas la firma que quieras');
   for (const id of l.items||[]) { const it = ITEMS[id]; card('var(--c-'+it.r+')', '@'+id, esc(it.n), RAR_INFO[it.r].n+(it.boss?' · firma':'')); }
   for (const t of l.titles||[]) card('var(--gold)','laurel-crown','Título: '+esc(TITLES[t]));
@@ -6217,7 +6231,7 @@ function showNext(){
     cine(`<div class="shatter"><div class="sh-base">${bossFace(b)}</div>${shards}</div><div class="big-num red" style="font-size:34px; margin-top:4px">Grieta conquistada</div><div class="sysmsg" style="margin-top:16px">Has derrotado a ${esc(b.n)}${e.w.bosses.length>1?' y a su compañero':''}.</div>${lootCards(e.loot)}`, {color:'red', n:160}); }
   else if (e.type==='fug') { const b = BOSS[e.boss]; cine(`${bossFig(b)}<div class="big-num red" style="font-size:34px">Ruptura de Mazmorra</div><div class="sysmsg" style="margin-top:16px">${esc(b.n)} ha escapado. Esta semana aparece como Jefe Fugado: un 10 % más de vida y botín doble.</div>`, {color:'red', n:60}); }
   else if (e.type==='perfect') { pushLog(S, 'Semana perfecta.'); cine(`<div class="big-num gold" style="font-size:40px">Semana perfecta</div><div class="sysmsg" style="margin-top:16px">Has cumplido el 100 % de la semana.</div>${lootCards(e.loot)}`, {color:'gold', n:120}); }
-  else if (e.type==='room') { cine(`<div style="font-size:90px; color:var(--gold); filter:drop-shadow(0 0 20px var(--gold)); display:inline-block">${ic(e.icon||'open-treasure-chest')}</div><div class="sysmsg">${esc(e.msg||'Cofre de sala abierto.')}</div>${lootCards(e.loot)}`, {color:'gold', n:50}); }
+  else if (e.type==='room') { cine(`<div style="font-size:90px; color:var(--gold); filter:drop-shadow(0 0 20px var(--gold)); display:inline-block">${/chest|^shop$/.test(e.icon||'chest') ? pxImg('shop_cofre', ICONS[e.icon] ? e.icon : 'open-treasure-chest') : ic(e.icon)}</div><div class="sysmsg">${esc(e.msg||'Cofre de sala abierto.')}</div>${lootCards(e.loot)}`, {color:'gold', n:50}); }
   else if (e.type==='arise') { const [n,form,icn] = SHADOWS[e.hid]; pushLog(S, 'Sombra extraída: '+n+'.');
     cine(`<div class="arise-word">ARISE</div><div class="rise ${shHasArt(e.hid)?'sh-big has-art sr0 cine-art':''}">${shHasArt(e.hid)?shIc(e.hid,1):ic(icn)}</div><h3 style="font-family:var(--f-ep); font-size:22px; margin:6px 0">${esc(n)}</h3><div class="sysmsg" style="margin-top:12px; border-color:var(--vio)">Extracción completada. ${esc(n.split(',')[0])} se une a tu ejército como Soldado: +5 % de XP en ${esc(HB[e.hid].n.toLowerCase())}.</div>`, {color:'vio', n:220, smoke:true}); }
   else if (e.type==='red') { cine(e.win?`<div class="big-num red" style="font-size:36px">Puerta Roja superada</div>${lootCards(e.loot)}`:`<div class="big-num red" style="font-size:34px">La Puerta Roja se cierra</div><div class="sysmsg">No llegaste esta vez. Solo has perdido la llave.</div>`, {color:'red', n:100}); }
@@ -6392,8 +6406,8 @@ function act(name, v, el){
     case 'cobreuse': { const r = useCobre(S, v); if (!r.ok) return toast(r.why,'red'); save(); render(); if (r.r && r.r.up) { closeSheet(); toast('<b>Runa</b> '+esc(RUNE[v].n)+' sube a nivel '+['I','II','III'][r.r.lv-1]+'.', 'vio'); particles({color:'gold', n:90}); } else { openSheet(cobreSheet()); toast('<b>Runa</b> +1 piedra para '+esc(RUNE[v].n)+'.', 'vio'); } break; }
     case 'deal': { const dl0 = Object.assign({}, dailyDeal(S)); const r = buyDeal(S); if (!r.ok) return toast(r.why,'red'); pushLog(S, 'Oferta del día comprada.'); save(); render();
       if (dl0.kind==='shop' && !r.loot && buyPopFor(dl0.id)) break;
-      if (dl0.kind==='exch') { const x = DEAL_EXCH.find(e=>e.id===dl0.id); buyPop(x.ic, x.n, 'tus Recursos', 'tienda'); break; }
-      if (dl0.kind==='ofrenda') { buyPop('present', 'Ofrenda de '+EVENTS[dl0.ev].n, 'el Altar de Ofrendas', 'sombras'); break; }
+      if (dl0.kind==='exch') { const x = DEAL_EXCH.find(e=>e.id===dl0.id); buyPop('#'+RES_PX[x.ic]+'|'+x.ic, x.n, 'tus Recursos', 'tienda'); break; }
+      if (dl0.kind==='ofrenda') { buyPop('#shop_ofrenda|present', 'Ofrenda de '+EVENTS[dl0.ev].n, 'el Altar de Ofrendas', 'sombras'); break; }
       if (r.loot) { QUEUE.unshift({type:'room', loot:r.loot, icon:'shop', msg:'Oferta del día.'}); showNext(); } else toast('<b>Bazar</b> '+(r.cos?'Nuevo cosmético: '+esc(COS[r.cos[0]][r.cos[1]].n):r.msg?esc(r.msg):'¡Comprado!')+'.', 'vio'); break; }
     case 'petpat': { const p = el.querySelector('.pet'); if (p) { p.classList.remove('pat'); void p.offsetWidth; p.classList.add('pat'); } for (let i=0;i<3;i++) setTimeout(()=>floatAt(el, '♥', 'heart'), i*140); break; }
     case 'eqt': EQT = v; render(); scrollTo({top:0}); break;
@@ -9327,7 +9341,7 @@ function atlasSheet(){ const L = atlasList(S), A = atlasInit(S); const ok = L.fi
 function atlasView(k){ const L = atlasList(S); const x = L.find(y=>y.k===k); if (!x || !x.ok) return atlasSheet(); const A = atlasInit(S); if (!A.v[k]) { A.v[k] = 1; save(); }
   const cl = L.filter(y=>y.cat===x.cat && y.ok); const i = cl.indexOf(x); const prev = cl[(i-1+cl.length)%cl.length], next = cl[(i+1)%cl.length]; const cat = ATLAS_CAT.find(c=>c[0]===x.cat)[1];
   const isBg = S.atlasBg === k;
-  return `<div class="atl-big ${x.sq?'sq':''}"><img src="${x.hd||x.src}" alt=""></div>
+  return `<div class="atl-big ${x.sq?'sq':''} ${x.cat==='shop'||x.cat==='res'?'obj':''}"><img src="${x.hd||x.src}" alt=""></div>
     <div style="text-align:center"><small class="tiny">${cat} · ${i+1} / ${cl.length}</small><h3 style="margin:2px 0 6px">${esc(x.n)}</h3></div>
     ${x.txt?`<p class="small" style="margin:0 0 12px">${esc(x.txt)}</p>`:''}
     <div class="row atl-nav"><button class="btn" data-act="atlview" data-v="${prev.k}">‹</button>
@@ -9741,7 +9755,7 @@ const ITEM_FIT2 = {"item_hierro_arma": [1.095, 1.7, 2.6], "item_hierro_yelmo": [
     if (!f || h.indexOf('item-img v2') < 0) return h;
     return h.replace('<img class="item-img v2"', `<img class="item-img v2 f2" style="--s:${f[0]};--tx:${f[1]}%;--ty:${f[2]}%"`); }; }
 // Botín (Grieta, expediciones, contratos…): las piezas salen con su ilustración
-function lootArt(icn){ return (typeof icn === 'string' && icn[0] === '@') ? itemArt(ITEMS[icn.slice(1)]) : ic(icn); }
+function lootArt(icn){ if (typeof icn === 'string' && icn[0] === '#') { const [k, i] = icn.slice(1).split('|'); return pxImg(k, i); } return (typeof icn === 'string' && icn[0] === '@') ? itemArt(ITEMS[icn.slice(1)]) : ic(icn); }
 // v7.17.3 · Filtros por clase: en el inventario y en el catálogo de la Armería
 let INVC = 'todo', ARMC = 'todo';
 const clsOk = (it, f) => f==='todo' || (f==='univ' ? !it.cls : it.cls===f);
@@ -10185,6 +10199,30 @@ dupSheet = rhWrap(dupSheet, () => ({c:'#8fd8a8', bg:dstImg('dst_bosque'), art:ic
 useSheet = rhWrap(useSheet, () => ({c:'#5cb8ff', bg:dstImg('dst_puesto'), art:ic('open-treasure-chest')}));
 respecSheet = rhWrap(respecSheet, () => ({c:'#ff9a5c', bg:dstImg('dst_templo'), art:ic('upgrade')}));
 encargoSheet = rhWrap(encargoSheet, () => ({c:encCol(NPC.kurz), bg:kurzBg(), pic:1, art:face('kurz')}));
+
+// ===================== v7.31.0 · Objetos de la Tienda y recursos ilustrados =====================
+// Añadir aquí cada imagen nueva (img/<clave>.webp y img/t_<clave>.webp). Lo que no esté en la lista sigue con su icono.
+for (const k of ['shop_esc_FUE','shop_dxp','shop_elixir','shop_llave','shop_cofre','res_oro',
+  'shop_esc_AGI','shop_esc_VIT','shop_esc_INT','shop_esc_PRE','shop_pmision','shop_retirada','shop_pess','shop_recuerdo','shop_doro',
+  // v7.31.2 · descanso y estasis, aliados y expediciones
+  'shop_freeze','shop_estasis','shop_gestasis','shop_vendas','shop_festin','shop_incienso','shop_huevo','shop_hdir','shop_cebo','shop_calor','shop_brujula','shop_ofrenda','shop_ofrenda2',
+  // v7.32.0 · recursos, alquimia y reliquias (Tienda completa: 38)
+  'res_ess','res_cores','res_frags','res_bayas','shop_ess5','shop_destil','shop_crisol','shop_alambique','shop_reliquia','shop_cobre']) PIC_KEYS.add(k);
+const RES_PX = {'two-coins':'res_oro', 'chemical-drop':'res_ess', 'crystal-shine':'res_cores', 'bottled-shadow':'res_frags', 'round-potion':'res_bayas', 'skeleton-key':'shop_llave'};
+function pxImg(k, icn){ return k && PIC_KEYS.has(k) ? `<img class="ic px-pic" src="${pic(k)}" alt="" decoding="async" draggable="false" data-fb="${icn}" onerror="this.outerHTML=ic(this.dataset.fb)">` : ic(icn); }
+function shopArt(it){ return pxImg('shop_' + it.id, it.ic); }
+
+// v7.32.0 · Atlas: objetos de la Tienda y recursos (siempre visibles: ya se ven en el Bazar)
+ATLAS_CAT.push(['shop','Tienda','shop'], ['res','Recursos','two-coins']);
+ATL_GROUPS.push(['Bazar', 'shop', ['shop','res']]);
+{ const _al = atlasList; atlasList = function(){ const L = _al.apply(this, arguments);
+  try { const add = (key, cat, n, txt) => { if (PIC_KEYS.has(key)) L.push({k:key, cat, sq:1, n, src:pic(key), hd:picHD(key), ok:true, txt}); };
+    for (const it of SHOP) add('shop_' + it.id, 'shop', it.n, it.d || '');
+    [['oro','Oro','La moneda del reino. Se gana con tus hábitos y se gasta en la Tienda.'], ['ess','Esencia','Energía condensada en una gota. El Crisol la convierte en Núcleos.'], ['cores','Núcleos','Cristales cargados de poder. El Destilador los convierte en Esencia.'],
+     ['frags','Fragmentos de Sombra','Esquirlas de lo que un día fue una sombra.'], ['bayas','Bayas Lunares','El bocado favorito de tus mascotas: las hace crecer.']].forEach(([id, n, txt]) => add('res_' + id, 'res', n, txt));
+    const A = atlasInit(arguments[0] || S); if (!A.sh0) { for (const x of L) if (x.cat==='shop' || x.cat==='res') A.v[x.k] = 1; A.sh0 = 1; } // sin 38 avisos de «Nueva» de golpe
+  } catch(e) {}
+  return L; }; }
 
 function boot(){
   setInterval(tickTimers, 1000);
