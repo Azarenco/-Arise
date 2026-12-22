@@ -2059,6 +2059,52 @@ body.nofit .ic.item-pic:has(img.fit){-webkit-mask-image:radial-gradient(ellipse 
 /* v7.28.1 · Ficha de mascota: el marco va con el animal (antes se quedaba quieto mientras el animal respiraba) */
 .fx-hero .ps-art .pet.pimg, .fx-hero .petsheet-art .pet.pimg{box-shadow:none !important}
 .fx-hero .ps-art .pet.pimg .pet-img, .fx-hero .petsheet-art .pet.pimg .pet-img{box-shadow:0 0 0 2px color-mix(in srgb, var(--c2) 60%, #fff), 0 0 0 4px color-mix(in srgb, var(--hc) 70%, transparent), 0 0 34px color-mix(in srgb, var(--hc) 45%, transparent)}
+/* v7.28.3 · copias automáticas */
+.bk-auto{ margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,.12); }
+.bk-auto .spread{ align-items:center; padding:4px 0; }
+/* v7.29.0 · tope del Almacén */
+.afk-b .btn{ width:100%; }
+/* v7.29.1 · encuentros ilustrados */
+.er{position:relative; top:-12px; text-align:center; margin:0 -16px -12px; padding:0 16px 4px}
+.er-scene{position:relative; height:190px; margin:0 -16px 58px}
+.er-scene::before, .rh::before{content:''; position:absolute; inset:0; background-image:var(--img); background-size:cover; background-position:center 35%; -webkit-mask-image:linear-gradient(180deg, #000 35%, transparent); mask-image:linear-gradient(180deg, #000 35%, transparent)}
+.er-scene::after{content:''; position:absolute; left:8%; right:8%; bottom:0; height:2px; background:linear-gradient(90deg, transparent, var(--rc), transparent); box-shadow:0 0 14px var(--rc)}
+.er-face{position:absolute; z-index:1; left:50%; bottom:-48px; width:124px; height:124px; margin-left:-62px; border-radius:50%; overflow:hidden; display:grid; place-items:center; font-size:60px; color:var(--rc); background:var(--bg); border:3px solid var(--rc); box-shadow:0 0 0 5px rgba(5,7,14,.75), 0 0 34px color-mix(in srgb, var(--rc) 65%, transparent); animation:erPop .55s cubic-bezier(.2,1.4,.4,1) both}
+.er-tag{display:inline-block; padding:4px 14px; font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--rc); border:1px solid color-mix(in srgb, var(--rc) 55%, transparent); background:color-mix(in srgb, var(--rc) 12%, transparent)}
+.er.bad .er-tag{color:var(--red); border-color:color-mix(in srgb, var(--red) 55%, transparent); background:color-mix(in srgb, var(--red) 12%, transparent)}
+.er.bad .er-scene{filter:saturate(.55)}
+.er h3{padding:0; margin:10px 0 0; font-size:26px; text-shadow:0 0 18px color-mix(in srgb, var(--rc) 60%, transparent)}
+.er-role{margin:2px 0 10px; font-size:13px; color:var(--rc)}
+.er-chain{display:flex; align-items:center; justify-content:center; gap:10px; margin:0 0 12px; font-size:13px; color:var(--gold)}
+.er-steps{display:inline-flex; gap:5px} .er-steps i{width:9px; height:9px; transform:rotate(45deg); border:1px solid var(--gold)} .er-steps i.on{background:var(--gold); box-shadow:0 0 8px var(--gold)}
+.er-pick{padding:9px 12px; border:1px dashed color-mix(in srgb, var(--gold) 50%, transparent)} .er-pick small{display:block; font-size:11px; color:var(--tx2)} .er-pick b{font-size:14.5px; color:var(--gold)}
+.er-text{margin:14px 0 16px; padding:0 4px; font-size:16.5px; line-height:1.6; text-wrap:pretty; animation:readIn .8s .35s ease both}
+.er .loot{display:flex; flex-wrap:wrap; justify-content:center; margin:0 0 12px} .er .lcard{width:118px}
+.er-rows{display:grid; gap:7px; margin:0 0 16px}
+.er-row{display:flex; align-items:center; gap:11px; padding:9px 12px; text-align:left; border:1px solid color-mix(in srgb, var(--rc) 38%, var(--line)); background:linear-gradient(90deg, color-mix(in srgb, var(--rc) 16%, transparent), transparent 75%); animation:readIn .45s ease both}
+.er-row > div{flex:1; min-width:0} .er-row b{display:block; font-size:14px} .er-row small{font-size:11.5px; color:var(--tx2)} .er-row em{font-style:normal; font-weight:700; font-size:18px; color:var(--rc)}
+.er-ic{font-size:25px; color:var(--rc); display:grid; filter:drop-shadow(0 0 7px var(--rc))}
+.er-bar{display:block; height:5px; margin:5px 0 3px; background:color-mix(in srgb, var(--rc) 18%, transparent)} .er-bar i{display:block; height:100%; background:var(--rc); box-shadow:0 0 8px var(--rc)}
+.er-next{margin:0 0 12px; font-size:14px; font-style:italic; color:var(--gold)}
+@keyframes erPop{from{opacity:0; transform:scale(.6)} to{opacity:1; transform:none}}
+.malert.enc .mawin{padding-top:0; overflow:hidden} .malert.enc .er-scene{height:150px; margin-bottom:60px}
+@media (prefers-reduced-motion: reduce){ .er-face, .er-text, .er-row{animation:none} }
+/* v7.29.1 · fichas sencillas: icono en la línea del título, texto sin pisar la X y runas a su tamaño */
+.sheet-body > h3 > .ic{display:inline-block; vertical-align:-.12em; margin-right:6px}
+.sheet-body > h3:first-child + p{padding-right:46px}
+.sfig .rune-pic{display:grid; place-items:center; width:100%; height:100%} .sfig .rune-img{width:58px; height:58px; max-width:none; object-fit:cover; -webkit-mask-image:radial-gradient(ellipse 42% 49% at 50% 50%, #000 66%, transparent 100%); mask-image:radial-gradient(ellipse 42% 49% at 50% 50%, #000 66%, transparent 100%)}
+/* v7.29.1 · Cofre Legendario: piezas a lo ancho y con su imagen grande */
+.sheet-body > .choice[data-act="favgo"]{position:relative; width:100%; min-height:92px; justify-content:center; margin:0 0 9px; padding:12px 12px 12px 98px}
+.sheet-body > .choice[data-act="favgo"] .item-pic{position:absolute; left:10px; top:50%; width:74px; height:74px; margin:-37px 0 0}
+/* v7.30.0 · cabecera ilustrada de objetos y rituales */
+.rh{position:relative; top:-12px; margin:0 -16px 2px; padding:74px 22px 14px; text-align:center}
+.rh::after{content:''; position:absolute; left:8%; right:8%; bottom:0; height:2px; background:linear-gradient(90deg, transparent, var(--rc), transparent); box-shadow:0 0 12px var(--rc)}
+.rh::before{bottom:auto; height:170px; background-position:center 30%}
+.rh > *{position:relative} .rh + p{text-align:center}
+.rh-art{display:grid; place-items:center; width:92px; height:92px; margin:0 auto 10px; border-radius:50%; overflow:hidden; font-size:50px; color:var(--rc); background:radial-gradient(circle, color-mix(in srgb, var(--rc) 26%, #0a0e1c), #070a14 75%); border:2px solid var(--rc); box-shadow:0 0 0 5px rgba(5,7,14,.65), 0 0 28px color-mix(in srgb, var(--rc) 55%, transparent)}
+.rh-art .ic{filter:drop-shadow(0 0 8px var(--rc))} .rh-art img{width:100%; height:100%; object-fit:cover}
+.sheet .rh h3{margin:0 0 6px; padding:0; font-size:23px; text-shadow:0 0 16px color-mix(in srgb, var(--rc) 60%, transparent), 0 2px 4px rgba(0,0,0,.6)}
+.rh p{margin:0 auto !important; max-width:44ch; text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -2351,7 +2397,7 @@ const EVENTS = {
   invierno:{n:'Solsticio de Invierno', d:'El jefe tiene un 20 % menos de vida', ic:'snowflake-2', fx:[], hp:0.8, boss:'ev_inv', title:'Guardián del Invierno', md:'12-21'}
 };
 const SPECIALS = {
-  doble:{n:'Grieta Doble', d:'Dos jefes con el 60 % de vida cada uno; dos botines', p:8},
+  doble:{n:'Grieta Doble', d:'Dos jefes con la mitad de vida cada uno; dos botines', p:8},
   horda:{n:'Grieta de Horda', d:'Sin jefe: cada sala limpia suelta un cofre con oro doble y un 20 % de pieza', p:7},
   elite:{n:'Grieta de Élite', d:'Jefe de dos fases: al 50 % cambia de debilidad. +2 Núcleos', p:7},
   laberinto:{n:'Grieta del Laberinto', d:'La vida del jefe no se ve hasta el jueves. +1 Fragmento de Sombra', p:5},
@@ -4044,7 +4090,7 @@ const PET_DEF = [
   ['ent','Brote de Ent','raiz','e','tree-face',{t:'stat', s:'VIT'},[3,6,10],' de VIT'],
   ['polilla','Polilla Lunar','lunar','c','butterfly',{t:'xpH', h:BLOCK_H('noche')},[5,10,15],'% de XP en Noche'],
   ['gato','Gato Sombra','lunar','r','cat',{t:'afk'},[10,20,30],'% al farmeo de las sombras'],
-  ['lince','Lince del Eclipse','lunar','e','lynx-head',{t:'afkCap'},[10,20,30],' puntos más de tope AFK (del 50 %)'],
+  ['lince','Lince del Eclipse','lunar','e','lynx-head',{t:'afkCap'},[10,20,30],' puntos más de tope de oro AFK'],
   ['golem','Gólem de Bolsillo','hierro','c','golem-head',{t:'dmgH', h:['torso']},[10,20,30],'% de daño del torso'],
   ['dragoforja','Dragoncito de Forja','hierro','r','wyvern',{t:'forge'},[10,20,30],'% menos de Esencia al forjar'],
   ['lagarto','Lagarto de Magma','hierro','e','gecko',{t:'stat', s:'FUE'},[3,6,10],' de FUE'],
@@ -4324,7 +4370,7 @@ function instantRune(s, id, lv){
 }
 
 // ---- Oferta del día ----
-const DEAL_EXCH = [{id:'x_bayas', n:'10 Bayas Lunares', ic:'round-potion', p:60, ref:75, give:{bayas:10}}, {id:'x_ess', n:'10 de Esencia', ic:'chemical-drop', p:90, ref:110, give:{ess:10}}, {id:'x_cores', n:'3 Núcleos', ic:'crystal-shine', p:120, ref:145, give:{cores:3}}];
+const DEAL_EXCH = [{id:'x_bayas', n:'10 Bayas Lunares', ic:'round-potion', p:60, ref:75, give:{bayas:10}}, {id:'x_ess', n:'10 de Esencia', ic:'chemical-drop', p:45, ref:60, give:{ess:10}}, {id:'x_cores', n:'3 Núcleos', ic:'crystal-shine', p:75, ref:90, give:{cores:3}}];
 const DEAL_POOL = ['esc_FUE','esc_AGI','esc_VIT','esc_INT','esc_PRE','freeze','dxp','ess5','cofre','elixir','incienso','retirada','recuerdo','doro','calor','brujula','destil','crisol','vendas'];
 function dailyDeal(s){
   const d = today(); if (s.deal && s.deal.d === d) return s.deal;
@@ -5542,7 +5588,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.28.2'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.30.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -5600,7 +5646,7 @@ function handleEvents(ev){
     if (e.type==='level') QUEUE.push(e);
     else if (e.type==='rank' || e.type==='boss' || e.type==='perfect' || e.type==='fug' || e.type==='mission' || e.type==='ach' || e.type==='gateClose') QUEUE.push(e);
     if (e.type==='rank') { for (const D of DESTS.filter(x=>x.rank===e.rank)) toast(`<b>Expediciones</b> Nuevo destino desbloqueado: ${esc(D.n)}.`, 'vio'); if (e.rank===3) toast('<b>Runas</b> Tercera ranura de runa desbloqueada.', 'vio'); }
-    else if (e.type==='shUp') toast(`<b>Sombra</b> ${esc(SHADOWS[e.hid][0])} asciende a ${SH_RANKS[e.rank]}.`, 'vio');
+    else if (e.type==='shUp') toast(`<b>Sombra</b> ${esc(SHADOWS[e.hid][0])} asciende a ${SH_RANKS[e.rank]}: +0,25 % de tope de oro AFK.`, 'vio');
     else if (e.type==='shDown') toast(`<b>Sombra</b> ${esc(SHADOWS[e.hid][0])} pierde un rango: se rompió la racha.`, 'red');
     else if (e.type==='shDorm') toast(`<b>Sombra</b> ${esc(SHADOWS[e.hid][0])} se ha congelado. Conserva su rango y se descongela con ${thawNeed(S.shadows[e.hid], HB[e.hid], S)} ${HB[e.hid].w?'semanas cumplidas':'días cumplidos'}.`, 'red');
     else if (e.type==='shWake') toast(`<b>Sombra</b> ${esc(SHADOWS[e.hid][0])} se ha descongelado y vuelve como ${SH_RANKS[S.shadows[e.hid].rank]}.`, 'vio');
@@ -5940,7 +5986,7 @@ function screenSombras(){
       <div class="small muted">${r.wage?'Sueldo de la Asociación: 5 de oro al día hasta tu primera sombra.':'Tus sombras farmean '+(Math.round(r.gold*10)/10).toLocaleString('es-ES')+' de oro y '+(Math.round(r.ess*10)/10).toLocaleString('es-ES')+' de Esencia al día.'}</div>
       <div class="row" style="margin-top:6px; gap:14px"><span class="g row" style="gap:4px">${ic('two-coins')}${nf(Math.floor(p.gold))}</span><span class="e row" style="gap:4px">${ic('chemical-drop')}${Math.floor(p.ess+(S.afk.ess||0))}</span><span class="tiny">${p.full?'Almacén lleno':'Lleno en '+Math.max(0,Math.ceil(24-p.hours))+' h'}</span></div>
       ${S.incense && S.incense > Date.now() ? `<div class="tiny" style="color:var(--gold)">Incienso de Sombras activo: farmeo doble ${Math.ceil((S.incense-Date.now())/3600e3)} h más.</div>` : ''}
-      ${p.capLeft<=0&&!r.wage&&p.rawGold>=1?'<div class="tiny">Tope alcanzado: lo AFK no pasa del 50 % de tu Oro del Cazador de los últimos 7 días (hábitos, salas, semanas perfectas, jefes, misiones y niveles).</div>':''}</div>
+      ${p.capLeft<=0&&!r.wage&&p.rawGold>=1?'<div class="tiny">Tope alcanzado: lo AFK no pasa del '+fmtPc(afkCapPct(S))+' % de tu Oro del Cazador de los últimos 7 días (hábitos, salas, semanas perfectas, jefes, misiones y niveles).</div>':''}</div>
     <button class="btn vio" data-act="afk">Recoger</button></div></section>
   ${S.frags?`<p class="small" style="margin:4px 2px">Tienes <b>${S.frags}</b> ${S.frags===1?'Fragmento':'Fragmentos'} de Sombra: tócale a una sombra sin extraer para sumarle 3 días.</p>`:''}
   <div class="sh-grid">`;
@@ -6169,7 +6215,7 @@ function showNext(){
     const shards = [...Array(8)].map((_,i)=>{ const a = i/8*Math.PI*2; const poly = `polygon(50% 50%, ${50+70*Math.cos(a)}% ${50+70*Math.sin(a)}%, ${50+70*Math.cos(a+Math.PI/4)}% ${50+70*Math.sin(a+Math.PI/4)}%)`;
       return `<div class="p" style="clip-path:${poly}; --dx:${Math.round(Math.cos(a+0.4)*160)}px; --dy:${Math.round(Math.sin(a+0.4)*160)}px; --rot:${Math.round((Math.random()-.5)*120)}deg">${bossFace(b)}</div>`; }).join('');
     cine(`<div class="shatter"><div class="sh-base">${bossFace(b)}</div>${shards}</div><div class="big-num red" style="font-size:34px; margin-top:4px">Grieta conquistada</div><div class="sysmsg" style="margin-top:16px">Has derrotado a ${esc(b.n)}${e.w.bosses.length>1?' y a su compañero':''}.</div>${lootCards(e.loot)}`, {color:'red', n:160}); }
-  else if (e.type==='fug') { const b = BOSS[e.boss]; cine(`${bossFig(b)}<div class="big-num red" style="font-size:34px">Ruptura de Mazmorra</div><div class="sysmsg" style="margin-top:16px">${esc(b.n)} ha escapado. Esta semana aparece como Jefe Fugado: un 50 % más de vida y botín doble.</div>`, {color:'red', n:60}); }
+  else if (e.type==='fug') { const b = BOSS[e.boss]; cine(`${bossFig(b)}<div class="big-num red" style="font-size:34px">Ruptura de Mazmorra</div><div class="sysmsg" style="margin-top:16px">${esc(b.n)} ha escapado. Esta semana aparece como Jefe Fugado: un 10 % más de vida y botín doble.</div>`, {color:'red', n:60}); }
   else if (e.type==='perfect') { pushLog(S, 'Semana perfecta.'); cine(`<div class="big-num gold" style="font-size:40px">Semana perfecta</div><div class="sysmsg" style="margin-top:16px">Has cumplido el 100 % de la semana.</div>${lootCards(e.loot)}`, {color:'gold', n:120}); }
   else if (e.type==='room') { cine(`<div style="font-size:90px; color:var(--gold); filter:drop-shadow(0 0 20px var(--gold)); display:inline-block">${ic(e.icon||'open-treasure-chest')}</div><div class="sysmsg">${esc(e.msg||'Cofre de sala abierto.')}</div>${lootCards(e.loot)}`, {color:'gold', n:50}); }
   else if (e.type==='arise') { const [n,form,icn] = SHADOWS[e.hid]; pushLog(S, 'Sombra extraída: '+n+'.');
@@ -6182,7 +6228,7 @@ function showNext(){
   else if (e.type==='exp') { const R0 = e.r; const D = DEST[R0.e.dest]; const ok = R0.ok; const RG = D.reg && REGIONS[D.reg] ? REGIONS[D.reg] : null; const rc = RG ? RG.c : '#a98bff';
     pushLog(S, 'Expedición, '+D.n+': '+(ok?'éxito':'fracaso')+'.');
     const team = (R0.e.team||[]).map(x=>SHADOWS[x] ? `<span class="xr-sh">${ic(SHADOWS[x][2])}<small>${esc(SHADOWS[x][0].split(',')[0])}</small></span>` : '').join('');
-    const extras = (R0.gcap ? `<div class="xr-chip gcap">${ic('two-coins')}<span><b>${R0.gcap.got ? 'Oro recortado: '+nf(R0.gcap.got)+' de '+nf(R0.gcap.raw) : 'Oro: 0 de '+nf(R0.gcap.raw)}</b><small>Tus sombras ya habían traído en 7 días el tope de ${nf(R0.gcap.cap)} de oro (lo mismo que ganaste tú con tus hábitos). Lo que pasa del tope se pierde.</small></span></div>` : '') + (R0.frag ? `<div class="xr-chip frag">${ic('spell-book')}<span><b>Fragmento del Diario</b><small>${esc(REG_NAME(R0.frag.reg))} · ${R0.frag.n}/10</small></span></div>` : '') + (R0.fav ? `<div class="xr-chip fav" style="--rc:${REGIONS[R0.fav.reg].c}">${ic('laurel-crown')}<span><b>+${R0.fav.n} de favor</b><small>${esc(REG_NAME(R0.fav.reg))}</small></span></div>` : '');
+    const extras = (R0.gcap ? `<div class="xr-chip gcap">${ic('two-coins')}<span><b>${R0.gcap.got ? 'Oro recortado: '+nf(R0.gcap.got)+' de '+nf(R0.gcap.raw) : 'Oro: 0 de '+nf(R0.gcap.raw)}</b><small>Tus sombras ya habían traído en 7 días el tope de ${nf(R0.gcap.cap)} de oro (el 60 % de lo que ganaste tú). Lo que pasa del tope se pierde.</small></span></div>` : '') + (R0.frag ? `<div class="xr-chip frag">${ic('spell-book')}<span><b>Fragmento del Diario</b><small>${esc(REG_NAME(R0.frag.reg))} · ${R0.frag.n}/10</small></span></div>` : '') + (R0.fav ? `<div class="xr-chip fav" style="--rc:${REGIONS[R0.fav.reg].c}">${ic('laurel-crown')}<span><b>+${R0.fav.n} de favor</b><small>${esc(REG_NAME(R0.fav.reg))}</small></span></div>` : '');
     cine(`<div class="xr ${ok?'ok':'ko'}" style="--rc:${rc}">
       <div class="xr-head"><span class="xr-reg">${RG?esc(RG.n):''}${R0.e.lv!=null?' · Nivel '+LV_ROMAN[R0.e.lv]:''}</span></div>
       <div class="xr-ic">${ic(D.ic)}<span class="xr-seal">${ok?'✓':'✗'}</span></div>
@@ -6406,7 +6452,7 @@ function act(name, v, el){
       (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(()=>toast('<b>Sistema</b> Código copiado.'), ()=>{ $('#imp').value = code; toast('<b>Sistema</b> Copia el código del campo de abajo.'); }); break; }
     case 'import': { restoreFromText($('#imp').value); break; }
     case 'exportfile': { S.lastBackup = today(); const code = 'ARISE1:' + btoa(unescape(encodeURIComponent(JSON.stringify(S)))); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([code], {type:'text/plain'})); a.download = 'arise-copia-' + today() + '.txt'; S.lastBackup = today(); save(); render(); document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500); toast('<b>Sistema</b> Copia guardada en un archivo.'); break; }
-    case 'reset': openSheet(`<h3>¿Reiniciar el progreso?</h3><p class="small muted">Se borra todo: nivel, oro, equipo, sombras y jefes derrotados. Si quieres conservar una copia, usa antes «Copiar código» en el perfil.</p><div class="row" style="flex-wrap:wrap; margin-top:12px"><button class="btn primary red" data-act="resetok">Sí, borrar todo</button><button class="btn" data-act="profile">Cancelar</button></div>`); break;
+    case 'reset': openSheet(`<h3>¿Reiniciar el progreso?</h3><p class="small muted">Se borra todo: nivel, oro, equipo, sombras y jefes derrotados. Si quieres conservar una copia, usa antes «Guardar copia en archivo» en el perfil. En este dispositivo quedan las copias automáticas.</p><div class="row" style="flex-wrap:wrap; margin-top:12px"><button class="btn primary red" data-act="resetok">Sí, borrar todo</button><button class="btn" data-act="profile">Cancelar</button></div>`); break;
     case 'resetok': { S = null; PEND = {}; QUEUE = []; TAB = 'hoy'; try{ localStorage.removeItem(LS); }catch(e){} if (DOC) DOC.set({s:'null', at:Date.now()}).catch(()=>{}); closeSheet(); render(); scrollTo({top:0}); break; }
     case 'gateok': { const g = $('#gateov'); if (g) { g.classList.add('out'); setTimeout(()=>g.remove(), 450); } SHOWING = false; save(); setTimeout(()=>{ render(); showNext(); }, 460); break; }
     case 'cineok': { const c = $('#cine'); if (c) c.remove(); SHOWING = false; save(); render(); showNext(); break; }
@@ -7670,15 +7716,20 @@ function cazInit(s){
   s.xg = s.xg || []; return s; }
 const sum7 = (arr) => { const cut = addD(today(),-7); return (arr||[]).filter(x=>x[0] > cut).reduce((a,x)=>a+x[1], 0); };
 const cazGold7 = s => Math.max(0, sum7(cazInit(s).hg));
-const expGold7 = s => sum7(cazInit(s).xg);
-const expGoldCap = s => Math.floor(cazGold7(s));
+const expGold7 = s => Math.round(sum7((cazInit(s).xg||[]).map(x=>[x[0], x[1]*capW(s,x[0])])));
+const expGoldCap = s => Math.floor(cazGold7(s)*EXP_CAP);
 { const _ag = addGold; addGold = function(s, n, src){ const r = _ag(s, n, src); const k = (src==='act' || src==='lvl') ? src : GSRC;
     if (r && k && CAZ_SRC.has(k)) { cazInit(s); const cut = addD(today(),-10); s.hg = s.hg.filter(x=>x[0] > cut); s.hg.push([today(), r]); }
     return r; }; }
-// AFK: hasta el 50 % del Oro del Cazador de los últimos 7 días
+// v7.29.0 · Topes: expediciones 60 %, AFK 30 % (+0,25 por cada ascenso de sombra). Lo traído antes del cambio pesa un 60 % para no bloquear los topes de golpe
+const EXP_CAP = 0.6;
+const capW = (s, d) => s.v729 && d < s.v729 ? 0.6 : 1;
+const afkCapPct = s => 30 + 0.25*Object.values(s.shadows||{}).reduce((a,x)=>a + (x.ext ? (x.rank||0) : 0), 0) + petSum(s,'afkCap');
+const fmtPc = n => (Math.round(n*100)/100).toLocaleString('es-ES');
+// AFK: hasta ese porcentaje del Oro del Cazador de los últimos 7 días
 { const _ap = afkPending; afkPending = function(s){ const p = _ap(s); if (p.rates.wage) return p;
-    const cut = addD(today(),-7); const afk7 = s.goldLog.filter(x=>x[0]>cut && x[2]==='afk').reduce((a,x)=>a+x[1],0);
-    const capLeft = Math.max(0, Math.floor(cazGold7(s)*(0.5 + petSum(s,'afkCap')/100)) - afk7);
+    const cut = addD(today(),-7); const afk7 = s.goldLog.filter(x=>x[0]>cut && x[2]==='afk').reduce((a,x)=>a+x[1]*capW(s,x[0]),0);
+    const capLeft = Math.max(0, Math.floor(cazGold7(s)*afkCapPct(s)/100) - Math.round(afk7));
     p.capLeft = capLeft; p.gold = Math.min(Math.floor(p.rawGold), capLeft); return p; }; }
 // Expediciones: oro hasta el 100 % del Oro del Cazador de 7 días; lo que pasa del tope se pierde
 { const _el = expLoot; expLoot = function(s, D, lv, ok, f){ const L = _el(s, D, lv, ok, f);
@@ -7690,7 +7741,7 @@ const expGoldCap = s => Math.floor(cazGold7(s));
 { const _col = collectExp; collectExp = function(s, id){ delete s._gcap; const r = _col(s, id); if (s._gcap) { if (r && typeof r === 'object') r.gcap = s._gcap; delete s._gcap; } return r; }; }
 // Barra del tope en la pantalla de expediciones
 { const _se = screenExp; screenExp = function(){ const h = _se(); if (!Object.values(S.shadows).some(v=>v.ext)) return h; const cap = expGoldCap(S), used = expGold7(S); const pc = cap ? Math.min(100, used/cap*100) : 100;
-    const bar = `<div class="win vio gcapw"><div class="spread small"><span>${ic('two-coins')} Oro de expediciones (7 días)</span><b>${nf(used)} / ${nf(cap)}</b></div><span class="gcapbar ${used>=cap?'full':''}"><i style="width:${pc}%"></i></span>${used>=cap?'<p class="small" style="margin:6px 0 0; color:var(--gold)"><b>Tope alcanzado:</b> hasta que ganes más tú, las expediciones no traen oro. Aprovecha para ir a por Esencia, Núcleos o fragmentos.</p>':''}<p class="tiny" style="margin:6px 0 0">Tus sombras traen como mucho el oro que ganaste tú en los últimos 7 días con tus hábitos, salas, jefes y misiones. Lo que pasa del tope se pierde. La Esencia, los Núcleos, los fragmentos y el favor no tienen tope.</p></div>`;
+    const bar = `<div class="win vio gcapw"><div class="spread small"><span>${ic('two-coins')} Oro de expediciones (7 días)</span><b>${nf(used)} / ${nf(cap)}</b></div><span class="gcapbar ${used>=cap?'full':''}"><i style="width:${pc}%"></i></span>${used>=cap?'<p class="small" style="margin:6px 0 0; color:var(--gold)"><b>Tope alcanzado:</b> hasta que ganes más tú, las expediciones no traen oro. Aprovecha para ir a por Esencia, Núcleos o fragmentos.</p>':''}<p class="tiny" style="margin:6px 0 0">Tus sombras traen como mucho el 60 % del oro que ganaste tú en los últimos 7 días con tus hábitos, salas, jefes y misiones. Lo que pasa del tope se pierde. La Esencia, los Núcleos, los fragmentos y el favor no tienen tope.</p></div>`;
     return h.replace('Mientras están fuera, tus sombras no farmean AFK.</p>', 'Mientras están fuera, tus sombras no farmean AFK.</p>' + bar); }; }
 // Cupos semanales: si el día que toca cae en estasis (o en Vendas para pesas y running), ese cupo se perdona
 { const _q = quotaFor; quotaFor = function(s, ws, h){ if (ws < '2026-11-30' || !h.days) return _q(s, ws, h);
@@ -8409,7 +8460,7 @@ Object.assign(ICONS, {'tiger-head':"M425.479 25.666c.695.03 1.233.235 1.6.637c28
 // Comidas libres: 3 por semana, 4 si esa semana tienes el Sello del Festín
 function libreMax(s, d){ return 3 + (((s && s.festin) || {})[wstart(d || today())] ? 1 : 0); }
 SHOP.push(
-  {id:'alambique', n:'Alambique del Sistema', p:60, ic:'chemical-drop', d:'Destila 60 de oro en 8 de Esencia. Uno al día.', kind:'alambique'},
+  {id:'alambique', n:'Alambique del Sistema', p:60, ic:'chemical-drop', d:'Destila 60 de oro en 12 de Esencia. Uno al día.', kind:'alambique'},
   {id:'festin', n:'Sello del Festín', p:150, ic:'hot-meal', d:'Esta semana tienes 4 comidas libres en lugar de 3. Uno por semana.', kind:'festin'});
 Object.assign(SHOP_C, {alambique:'#a98bff', festin:'#ff8a3d'});
 { const _cb = canBuy; canBuy = function(s, it, price){ const r = _cb(s, it, price); if (!r.ok) return r;
@@ -9200,7 +9251,7 @@ function foldWh(sec, key, open){ return sec.replace(/<div class="wh"([^>]*)>([\s
   const endTxt = 'no tienen tope.</p></div>'; const b = h.indexOf(endTxt, a); if (b < 0) return h;
   const cap = expGoldCap(S), used = expGold7(S); const pc = cap ? Math.min(100, used/cap*100) : 100; const full = used >= cap; const open = isOpen('gcap', false);
   const mini = `<div class="gcapmini ${full?'full':''}" data-act="fold" data-v="gcap" role="button" aria-expanded="${open}"><div class="spread small"><span>${ic('two-coins')} Oro de expediciones (7 días)${full?' · <b style="color:var(--gold)">tope</b>':''}</span><span><b>${nf(used)} / ${nf(cap)}</b> ${chev(open)}</span></div><span class="gcapbar ${full?'full':''}"><i style="width:${pc}%"></i></span>
-    ${open ? `${full?'<p class="small" style="margin:6px 0 0; color:var(--gold)"><b>Tope alcanzado:</b> hasta que ganes más tú, las expediciones no traen oro. Aprovecha para ir a por Esencia, Núcleos o fragmentos.</p>':''}<p class="tiny" style="margin:6px 0 0">Tus sombras traen como mucho el oro que ganaste tú en los últimos 7 días con tus hábitos, salas, jefes y misiones. Lo que pasa del tope se pierde. La Esencia, los Núcleos, los fragmentos y el favor no tienen tope.</p>` : ''}</div>`;
+    ${open ? `${full?'<p class="small" style="margin:6px 0 0; color:var(--gold)"><b>Tope alcanzado:</b> hasta que ganes más tú, las expediciones no traen oro. Aprovecha para ir a por Esencia, Núcleos o fragmentos.</p>':''}<p class="tiny" style="margin:6px 0 0">Tus sombras traen como mucho el 60 % del oro que ganaste tú en los últimos 7 días con tus hábitos, salas, jefes y misiones. Lo que pasa del tope se pierde. La Esencia, los Núcleos, los fragmentos y el favor no tienen tope.</p>` : ''}</div>`;
   return h.slice(0, a) + mini + h.slice(b + endTxt.length); }; }
 
 // ==== v7.3: 3.ª y 4.ª incubadora con el Jardín de Criaturas ====
@@ -9983,6 +10034,157 @@ const ITEM_V3 = new Set(["item_k_arma", "item_bastion_guanteletes", "item_archiv
 { const _cp281 = contratosPanel; contratosPanel = function(){ const h = _cp281.apply(this, arguments);
     if (S.ctSeen !== today()) setTimeout(()=>{ if (S.ctSeen !== today()) { S.ctSeen = today(); S.dirty = 1; try { save(); } catch(e) {} } }, 0);
     return h; }; }
+
+// ===================== v7.28.3 · Arreglos y copia automática =====================
+// Daño de ayer: si cambian los hábitos marcados de un día (p. ej. el sueño, que se marca a la mañana siguiente), sus golpes se recalculan.
+// Al añadir un hábito, un golpe nunca baja.
+{ const _hd = hitDmg; hitDmg = function(s, d, hid, weak, w, stats, bid){
+    if (!d || d >= today()) return _hd(s, d, hid, weak, w, stats, bid);
+    const dy = dayR(s, d) || {c:{}}; const sg = Object.keys(dy.c||{}).sort().join(','); s.hitFz = s.hitFz || {}; let F = s.hitFz[d];
+    if (!F) F = s.hitFz[d] = {_c:sg};
+    else if (F._c === undefined) F._c = sg;
+    else if (F._c !== sg) { const now = new Set(sg.split(',')); const add = F._c.split(',').every(h=>!h || now.has(h)); const old = {};
+      if (add) for (const k in F) if (k[0] !== '_') old[k] = F[k]; F = s.hitFz[d] = {_c:sg}; if (add) F._o = old; }
+    const r = _hd(s, d, hid, weak, w, stats, bid); const k = hid+'|'+bid+'|'+(weak||''); const o = F._o && F._o[k];
+    if (o && o[0] > r.dmg) { F[k] = o; return {dmg:o[0], crit:!!o[1], res:!!o[2], rune:!!o[3]}; }
+    return r; }; }
+// Semanas cerradas: el resultado de la Grieta queda guardado y un jefe que escapó ya no puede «morir» después
+const sumBattle = b => { b.total = b.bosses.reduce((a,x)=>a+x.hp,0); b.dealt = b.bosses.reduce((a,x)=>a+Math.min(x.dmg,x.hp),0); b.allDead = b.bosses.length > 0 && b.bosses.every(x=>x.dead); return b; };
+{ const _bt = battle; battle = function(s, ws){ const b = _bt(s, ws); const w = b && b.w; if (!w || !w.resolved || w.special==='horda' || !b.bosses.length) return b;
+    if (w.fin && w.fin.length === b.bosses.length) { b.bosses.forEach((x,i)=>{ const [hp, dmg, on] = w.fin[i]; x.hp = hp; x.dmg = dmg; x.dead = !!on; if (on) x.deadOn = on; else delete x.deadOn; }); return sumBattle(b); }
+    if (!w.claimed && b.allDead) { const x = b.bosses[b.bosses.length-1]; x.dead = false; delete x.deadOn; x.dmg = Math.min(x.dmg, Math.round(x.hp*0.99)); sumBattle(b); }
+    return b; }; }
+{ const _tk = tick; tick = function(s){ try { if (s) for (const ws in s.weeks||{}) { const w = s.weeks[ws]; if (!w.resolved || w.fin || w.special==='horda' || !(w.bosses||[]).length) continue;
+      const b = battle(s, ws); const end = addD(ws,6); w.fin = b.bosses.map(x=>[x.hp, x.dmg, x.dead ? (x.deadOn && x.deadOn < end ? x.deadOn : end) : 0]); } } catch(e) { console.error(e); } return _tk(s); }; }
+// Trueque: el Alambique y el Sello del Festín también van a mitad de precio y gastan la runa. El Alambique da 12 de Esencia (v7.29.0)
+{ const _b = buy; buy = function(s, id, price){ const it = SHOP.find(x=>x.id===id); if (!it || (it.kind!=='alambique' && it.kind!=='festin')) return _b(s, id, price);
+    let p = price===undefined ? priceOf(s, it) : price; const half = (s.shopHalf||0) > 0; if (half) p = Math.round(p/2);
+    const r = _b(s, id, p); if (r.ok) { if (half) s.shopHalf--; if (it.kind==='alambique') { s.ess += 4; r.msg = p+' de oro → 12 de Esencia'; } } return r; }; }
+// Contratos: solo cuentan las Bayas que de verdad se come la mascota
+{ const _fp = feedPet; feedPet = function(s, uid, n){ const b0 = s.bayas||0; const r = _fp(s, uid, n); if (r && r.ok) { const a = actLog(s); a.fed = Math.max(0, (a.fed||0) - (n||1) + (b0 - s.bayas)); } return r; }; }
+// Copia automática en este dispositivo: una al día (las 3 últimas) y otra justo antes de restaurar
+const BK = 'arise_bk_', BK_PRE = 'arise_bk_pre';
+const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+const validSave = o => isObj(o) && isObj(o.days) && isObj(o.weeks) && isObj(o.shadows) && Array.isArray(o.inv) && /^\d{4}-\d\d-\d\d$/.test(o.start||'') && Number.isFinite(o.xp) && Number.isFinite(o.gold);
+function bkList(){ const out = []; try { for (let i=0;i<localStorage.length;i++) { const k = localStorage.key(i); if (/^arise_bk_\d{4}-\d\d-\d\d$/.test(k)) out.push(k); } } catch(e) {} return out.sort().reverse(); }
+function bkGet(k){ try { const o = JSON.parse(localStorage.getItem(k)); return validSave(o) ? o : null; } catch(e) { return null; } }
+function bkSet(k, txt){ try { localStorage.setItem(k, txt); return true; } catch(e) { return false; } }
+function bkAuto(){ try { if (!validSave(S)) return; const k = BK + today(); if (localStorage.getItem(k)) return; if (bkSet(k, JSON.stringify(S))) for (const o of bkList().slice(3)) localStorage.removeItem(o); } catch(e) {} }
+{ const _al = afterLoad; afterLoad = function(){ bkAuto(); return _al(); }; }
+{ const _rt = runTick; runTick = function(){ bkAuto(); return _rt(); }; }
+// La partida manda: si no cabe, se borran copias automáticas hasta que quepa
+lsSet = function(v){ const t = JSON.stringify(v); if (bkSet(LS, t)) return; for (const k of bkList().reverse().concat(BK_PRE)) { try { localStorage.removeItem(k); } catch(e) {} if (bkSet(LS, t)) return; } };
+let RESTP = null;
+const bkInfo = o => `${esc(o.name||'Cazador')} · nivel ${levelInfo(o.xp).lvl} · ${nf(o.gold)} de oro · ${Object.keys(o.days).filter(d=>Object.keys((o.days[d]||{}).c||{}).length).length} días jugados`;
+function restoreAsk(o){ RESTP = o; const at = o.saved ? new Date(o.saved) : null;
+  openSheet(`<h3>¿Restaurar esta copia?</h3><div class="win"><b>La copia</b><p class="small" style="margin:4px 0 0">${bkInfo(o)}${at ? '<br>Guardada el '+dLabel(dkey(at))+' a las '+String(at.getHours()).padStart(2,'0')+':'+String(at.getMinutes()).padStart(2,'0') : ''}</p></div><div class="win"><b>Tu partida de ahora</b><p class="small" style="margin:4px 0 0">${bkInfo(S)}</p></div><p class="small muted">La copia sustituye a tu partida. Podrás deshacerlo desde el perfil.</p><div class="row" style="flex-wrap:wrap; margin-top:12px"><button class="btn gold" data-act="restok">Restaurar</button><button class="btn" data-act="profile">Cancelar</button></div>`); }
+function restoreApply(o){ const prev = S, raw = JSON.stringify(S); let ev = [];
+  try { S = o; PEND = {}; VIEWDAY = null; if (S.start <= today()) ev = tick(S) || []; closeSheet(); applyTheme(); render(); }
+  catch(e) { console.error(e); S = prev; closeSheet(); applyTheme(); render(); toast('Esa copia no se puede cargar. Tu partida sigue como estaba.','red'); return false; }
+  const undo = bkSet(BK_PRE, raw); QUEUE = []; save();
+  openSheet(`<h3>Progreso restaurado</h3><p class="small">${bkInfo(S)}</p><div class="row" style="flex-wrap:wrap; margin-top:12px"><button class="btn gold" data-act="close">Continuar</button>${undo ? '<button class="btn" data-act="bkundo">Deshacer</button>' : ''}</div>`);
+  handleEvents(ev); return true; }
+restoreFromText = function(txt){ let o = null; try { let t = String(txt||''); const i = t.indexOf('ARISE1:'); if (i >= 0) t = t.slice(i+7); o = JSON.parse(decodeURIComponent(escape(atob(t.replace(/[^A-Za-z0-9+/=]/g, ''))))); } catch(e) {}
+  if (!validSave(o)) return toast('Código no válido: parece incompleto o dañado (' + String(txt||'').replace(/\s/g,'').length + ' caracteres). Tu partida no ha cambiado.','red');
+  restoreAsk(o); };
+{ const _ac = act; act = function(name, v, el){
+    if (name==='restok') { const o = RESTP; RESTP = null; if (o) restoreApply(o); return; }
+    if (name==='bkrest') { const o = bkGet(v); if (!o) return toast('Esa copia ya no está disponible.','red'); restoreAsk(o); return; }
+    if (name==='bkundo') { const o = bkGet(BK_PRE); if (!o) return toast('No hay nada que deshacer.','red'); restoreApply(o); return; }
+    if (name==='resetok' && validSave(S)) { try { localStorage.setItem(BK + today(), JSON.stringify(S)); } catch(e) {} }
+    return _ac(name, v, el); }; }
+{ const _pf = profileSheet; profileSheet = function(){ const h = _pf(); const l = bkList(); const pre = bkGet(BK_PRE); const mk = 'data-chg="impfile" hidden></label></div>';
+    const b = `<div class="bk-auto"><b class="small">Copias automáticas</b><p class="tiny" style="margin:2px 0 6px">Una al día en este dispositivo. No te cubren si pierdes el móvil o borras los datos del navegador: para eso, guarda el archivo.</p>${l.map(k=>`<div class="spread small"><span>${esc(dLabel(k.slice(BK.length)))}</span><button class="btn sm" data-act="bkrest" data-v="${k}">Restaurar</button></div>`).join('') || '<p class="tiny">Aún no hay ninguna.</p>'}${pre ? '<div class="spread small"><span>Antes de la última restauración</span><button class="btn sm" data-act="bkundo">Deshacer</button></div>' : ''}</div>`;
+    return h.replace(mk, ()=>mk + b); }; }
+
+// ===================== v7.29.0 · Equilibrio: jefes a tu medida y oro por rango =====================
+const BAL29 = '2026-12-28'; // los jefes cambian desde esta semana
+const BOSS_K = 0.82;        // vida = 82 % del daño de una semana completa
+// Daño «de referencia» de un golpe: la misma cuenta que potential(), para un solo hábito
+function hitUnit(s, w, bid, d, hid){ const h = HB[hid], rb = RANK_BASE[w.rank], {res, tr} = bossMods(bid);
+  const bs = 1 + (w.ref ? (rb + Math.max(rb, w.ref[h.s]||0))/2 : rb)/100;
+  return h.xp*DMG_SCALE*bs*(h.s===res?RESIST:1)*(h.w ? (tr==='piedra'?1.5:2) : (tr==='escudo'?0.85:1))*(tr==='caparazon' && dow(d)<=2 ? 0.75 : 1); }
+// Fuerza de una semana: cuánto pegas por hábito cumplido frente a la referencia. No depende de cuántos cumplas.
+function weekPower(s, ws){ const w = s.weeks[ws]; if (!w || w.special==='horda' || !(w.bosses||[]).length) return 0;
+  const lg = battle(s, ws).log.filter(x=>x.hid); if (lg.length < 20) return 0; const bid = w.bosses[w.bosses.length-1].id; let a = 0, u = 0;
+  for (const l of lg) { a += l.dmg; u += hitUnit(s, w, bid, l.d, l.hid); } return u ? Math.round(a/u*1000)/1000 : 0; }
+{ const _tk = tick; tick = function(s){ try { if (s) { if (!s.v729) s.v729 = today();
+      for (const ws in s.weeks||{}) { const w = s.weeks[ws]; if (ws >= '2026-11-30' && w.resolved && w.rr === undefined) w.rr = weekPower(s, ws); } } } catch(e) { console.error(e); } return _tk(s); }; }
+function heroPower(s, w){ if (w.pw) return w.pw;
+  const rs = Object.keys(s.weeks).filter(k=>k < w.ws && s.weeks[k].rr > 0).sort().slice(-4).map(k=>s.weeks[k].rr);
+  return w.pw = rs.length ? Math.round(rs.reduce((a,b)=>a+b,0)/rs.length*1000)/1000 : 1.2; }
+{ const _bh = bossHp; bossHp = function(s, w){ if (!w || w.ws < BAL29) return _bh(s, w);
+    let m = BOSS_K * heroPower(s, w) * (1 - (s.pets ? petSum(s,'hp') : 0)/100) * (1 - (w.hpCut||0)); const th = w.theme && THEMES[w.theme];
+    if (th && th.hp) m *= th.hp; if (w.event && EVENTS[w.event].hp) m *= EVENTS[w.event].hp; if (w.special==='doble') m *= 0.5;
+    return w.bosses.map(b => Math.max(1, Math.round(potential(s, w, b.id)*m*(b.fug?1.1:1)*(1 + Math.min(0.15, 0.05*(b.asc||0)))))); }; }
+// Semana perfecta: el jefe cae siempre
+{ const _bt = battle; battle = function(s, ws){ const b = _bt(s, ws); const w = b && b.w;
+    if (!w || ws < BAL29 || w.resolved || b.allDead || w.special==='horda' || !b.bosses.length || !b.log.some(x=>x.hid) || !weekPerfect(s, ws)) return b;
+    const last = b.log.filter(x=>x.hid).pop().d; for (const x of b.bosses) if (!x.dead) { x.dmg = x.hp; x.dead = true; x.deadOn = last; }
+    return sumBattle(b); }; }
+// Oro de hábitos, salas y semana perfecta según tu rango (el del jefe ya sube con el rango por su cuenta)
+const RANK_GOLD = [1.7, 2, 2.4, 2.9, 3.5, 4.2]; let NO_RG = 0;
+{ const _gm = goldMul; goldMul = function(s, d){ return _gm(s, d) * (NO_RG ? 1 : (RANK_GOLD[curRank(s)] || 1)); }; }
+{ const _lb = lootBosses; lootBosses = function(s, w){ NO_RG++; try { return _lb(s, w); } finally { NO_RG--; } }; }
+// Almacén de las Sombras: el tope de oro, siempre a la vista
+{ const _ss = screenSombras; screenSombras = function(){ const h = _ss(); if (SHT !== 'army') return h; const p = afkPending(S); if (p.rates.wage) return h; const cap = Math.floor(cazGold7(S)*afkCapPct(S)/100);
+    return h.replace('<button class="btn vio" data-act="afk">', m => `</div><p class="tiny" style="margin:8px 0">Tope de oro AFK: <b>${fmtPc(afkCapPct(S))} %</b> de lo que ganas tú en 7 días (te quedan ${nf(p.capLeft)} de ${nf(cap)}). Cada rango que sube una sombra suma un 0,25 %.</p><div class="afk-b">` + m); }; }
+
+// ===================== v7.29.1 · Encuentros ilustrados =====================
+const encBg = N => { const k = 'reg_' + (N.reg && picHD('reg_'+N.reg) ? N.reg : 'taberna'); return `--img:url(${picHD(k)}), url(${pic(k)})`; };
+const encCol = N => N.reg && REGIONS[N.reg] ? REGIONS[N.reg].c : '#e0b07a';
+const encSteps = D => D.chainName ? `<span class="er-steps">${Array.from({length:D.steps}, (_,i)=>`<i class="${i < D.stepN ? 'on' : ''}"></i>`).join('')}</span>` : '';
+// Escena común de resultado: fondo, retrato o icono, qué pasó y lo que te llevas
+function erScene(o){ let k = 0; const row = x => `<div class="er-row" style="--rc:${x.c}; animation-delay:${(0.75 + 0.14*k++).toFixed(2)}s"><span class="er-ic">${ic(x.ic)}</span><div><b>${x.t}</b>${x.x||''}</div>${x.v ? `<em>${x.v}</em>` : ''}</div>`;
+  const cards = o.loot ? lootCards(o.loot) : '';
+  return `<div class="er ${o.bad?'bad':''}" style="--rc:${o.col}"><div class="er-scene" style="${o.bg}"><span class="er-face">${o.face}</span></div>
+    <div class="er-tag">${o.tag}</div><h3>${esc(o.name)}</h3><p class="er-role">${esc(o.role)}</p>${o.chain||''}
+    ${o.pick ? `<div class="er-pick"><small>${o.pickT}</small><b>${esc(o.pick)}</b></div>` : ''}<p class="er-text">${esc(o.text)}</p>
+    ${/lcard/.test(cards) ? cards : ''}${o.rows && o.rows.length ? `<div class="er-rows">${o.rows.map(row).join('')}</div>` : ''}${o.end||''}<button class="btn primary wide" data-act="close">Continuar</button></div>`; }
+function amiRow(a0, a1){ if (!(a1 > a0)) return []; const L = amiLv(a1), nx = AMI[L+1]; return [{c:'#f4c652', ic:'laurel-crown', t:'Amistad · '+esc(AMI[L][1]), v:'+'+(a1-a0), x: nx ? `<span class="er-bar"><i style="width:${Math.min(100, (a1-AMI[L][0])/(nx[0]-AMI[L][0])*100)}%"></i></span><small>${nx[0]-a1} para ${esc(nx[1])}</small>` : ''}]; }
+const PAID = {gold:['two-coins','Oro entregado'], bayas:['round-potion','Bayas entregadas'], ess:['chemical-drop','Esencia entregada'], cores:['crystal-shine','Núcleos entregados'], frags:['bottled-shadow','Fragmentos entregados']};
+const paidRows = c => Object.entries(c||{}).filter(([k,v])=>PAID[k] && v).map(([k,v])=>({c:'#8d98b3', ic:PAID[k][0], t:PAID[k][1], v:'−'+v}));
+const npcRole = N => `${N.r} · ${N.reg && REGIONS[N.reg] ? REGIONS[N.reg].n : 'Errante'}`;
+function encResult(D, o, r, a0, a1){ const N = NPC[D.npc];
+  return erScene({bad:!r.win, col:encCol(N), bg:encBg(N), face:face(D.npc), tag:r.win?'Así salió':'No salió del todo bien', name:N.n, role:npcRole(N), pickT:'Tu decisión', pick:o.l, text:r.text, loot:r.loot,
+    chain: D.chainName ? `<div class="er-chain">${encSteps(D)}<span>${esc(D.chainName)}</span></div>` : '', end: D.chainName && o.next && !o.end ? '<p class="er-next">La historia continuará…</p>' : '',
+    rows: Object.entries(r.rep||{}).filter(([g,v])=>v && REGIONS[g]).map(([g,v])=>({c:REGIONS[g].c, ic:REGIONS[g].ic, t:'Favor de '+esc(REGIONS[g].n), v:(v>0?'+':'')+v})).concat(amiRow(a0, a1), paidRows(o.c))}); }
+{ const _ac = act; act = function(name, v, el){ if (name!=='encgo') return _ac(name, v, el);
+    const [i, oi] = v.split(':').map(Number); const x = encInit(S).cur[i]; const D = x ? encData(x) : null; const o = D && D.o[oi]; const a0 = D ? (amiInit(S)[D.npc]||0) : 0;
+    const r = encResolve(S, i, oi); if (!r.ok) return toast(r.why,'red'); save(); render(); openSheet(encResult(D, o, r, a0, amiInit(S)[D.npc]||0)); if (r.win && r.loot) particles({color:'gold', n:60}); }; }
+// Aviso de la mañana: la misma escena con el retrato
+{ const _ea = encAlert; encAlert = function(x){ _ea(x); const m = document.querySelector('#malert.enc .mawin'); if (!m) return; const D = encData(x), N = NPC[D.npc]; const old = m.querySelector('.enc-ic'); if (!old) return;
+    const sc = document.createElement('div'); sc.className = 'er-scene'; sc.setAttribute('style', encBg(N) + `; --rc:${encCol(N)}`); sc.innerHTML = `<span class="er-face">${face(D.npc)}</span>`; old.replaceWith(sc); }; }
+
+// ===================== v7.30.0 · Fichas con escena: Kurz, contratos, objetos e incidentes =====================
+const dstImg = (...ks) => { const k = ks.find(x=>picHD(x)) || 'reg_taberna'; return `--img:url(${picHD(k)}), url(${pic(k)})`; };
+{ const _ac = act; act = function(name, v, el){
+    if (name==='ctgo') { const c = CT_ALL[v], N = c && NPC[c.npc]; if (!N) return _ac(name, v, el); const a0 = amiInit(S)[c.npc]||0; const r = claimContract(S, v); if (!r.ok) return toast(r.why,'red'); save(); render();
+      openSheet(erScene({col:encCol(N), bg:encBg(N), face:face(c.npc), tag:'Contrato cumplido', name:N.n, role:npcRole(N), pickT:'El encargo', pick:c.n, text:N.n+' te paga lo acordado.', loot:r.loot, rows:amiRow(a0, amiInit(S)[c.npc]||0).concat(paidRows(c.give))})); particles({color:'gold', n:60}); return; }
+    if (name==='kurzgo') { const r = encargoClaim(S); if (!r.ok) return toast(r.why,'red'); save(); render(); closeSheet(); const N = NPC.kurz;
+      openSheet(erScene({col:encCol(N), bg:kurzBg(), face:face('kurz'), tag:'Encargo terminado', name:N.n, role:npcRole(N), text:'«No la rompas el primer día.»', loot:r.loot})); particles({color:'gold', n:80}); return; }
+    if (name==='incgo') { const [eid, at, ch] = v.split('|'); if (ch!=='risk') return _ac(name, v, el); const e = (S.exps||[]).find(x=>x.id===eid), i = e && (e.incs||[]).find(x=>Math.round(x.at)===Math.round(+at)); if (!i) return _ac(name, v, el);
+      const I = INC[i.id], D = DEST[e.dest]; let L = null; const g0 = grantLoot; grantLoot = function(...a){ return L = g0.apply(this, a); }; let r; try { r = resolveIncident(S, eid, at, ch); } finally { grantLoot = g0; } if (!r.ok) return toast(r.why,'red');
+      const go = $('#gateov'); if (go) { go.remove(); SHOWING = false; } save(); render(); closeSheet(); const R = (r.win ? I.w : I.l) || {};
+      if (r.win && !L && (R.bayas || R.cobre)) L = {bayas:R.bayas, cobre:R.cobre};
+      openSheet(erScene({bad:!r.win, col:r.win?'#a98bff':'#ff5d73', bg:dstImg('dst_'+e.dest), face:ic(I.ic), tag:r.win?'¡Éxito!':'Ha salido mal', name:I.n, role:D.n, pickT:'Tu decisión', pick:'Arriesgar', text:I.d, loot:r.win?L:null,
+        rows:(r.win && L ? [] : [{c:r.win?'#4fd2a0':'#ff5d73', ic:I.ic, t:esc((r.win?I.win:I.lose) + (i.got ? ' · '+i.got : ''))}]).concat(r.win ? paidRows(I.cost ? {gold:I.cost} : null) : [])})); if (r.win) particles({color:'gold', n:70}); return; }
+    return _ac(name, v, el); }; }
+const kurzBg = () => { const u = (REF_LV.forja||[])[Math.max(1, Math.min(5, refLv(S,'forja')))]; return u ? `--img:url(${u})` : encBg(NPC.kurz); };
+// Cabecera ilustrada para las fichas de un objeto o ritual: fondo, medallón y el texto de ayuda dentro
+function rhHead(h, o){ return h.replace(/^\s*<h3>([\s\S]*?)<\/h3>\s*(<p class="small[^"]*"[^>]*>[\s\S]*?<\/p>)?/, (m, t, p) => `<div class="rh" style="--rc:${o.c}; ${o.bg}"><span class="rh-art ${o.pic?'pic':''}">${o.art}</span><h3>${t.replace(/<svg[\s\S]*?<\/svg>/, '').replace(/^[^\p{L}¿¡]+/u, '')}</h3>${p||''}</div>`); }
+const rhWrap = (f, o) => function(...a){ const h = f.apply(this, a); try { return rhHead(h, o()); } catch(e) { console.error(e); return h; } };
+const rhRune = () => { const R = RUNES.find(x=>runeLevel(S, x.id) && pic('rune_'+x.id)); return R ? {pic:1, art:`<img src="${pic('rune_'+R.id)}" alt="">`} : {art:ic('rune-stone')}; };
+tallaSheet = rhWrap(tallaSheet, () => ({c:'#6ea8ff', bg:dstImg('dst_cripta'), ...rhRune()}));
+cobreSheet = rhWrap(cobreSheet, () => ({c:'#d98953', bg:dstImg('dst_mina'), art:ic('rune-stone')}));
+portalSheet = rhWrap(portalSheet, () => ({c:'#4fd2c8', bg:dstImg('dst_grietap'), art:ic('magic-portal')}));
+recallSheet = rhWrap(recallSheet, () => ({c:'#e0c07a', bg:dstImg('dst_biblioteca'), art:ic('scroll-quill')}));
+ceboSheet = rhWrap(ceboSheet, () => ({c:'#f4c652', bg:dstImg('dst_mercsub'), art:ic('hooded-figure')}));
+hdirSheet = rhWrap(hdirSheet, () => ({c:'#c49bff', bg:dstImg('dst_nido'), art:ic('egg-clutch')}));
+dupSheet = rhWrap(dupSheet, () => ({c:'#8fd8a8', bg:dstImg('dst_bosque'), art:ic('egg-clutch')}));
+useSheet = rhWrap(useSheet, () => ({c:'#5cb8ff', bg:dstImg('dst_puesto'), art:ic('open-treasure-chest')}));
+respecSheet = rhWrap(respecSheet, () => ({c:'#ff9a5c', bg:dstImg('dst_templo'), art:ic('upgrade')}));
+encargoSheet = rhWrap(encargoSheet, () => ({c:encCol(NPC.kurz), bg:kurzBg(), pic:1, art:face('kurz')}));
 
 function boot(){
   setInterval(tickTimers, 1000);
