@@ -2119,6 +2119,12 @@ body.nofit .ic.item-pic:has(img.fit){-webkit-mask-image:radial-gradient(ellipse 
 .atl-gt{font-size:9.5px}
 .atl-big.obj img{object-fit:contain; padding:14px; box-sizing:border-box; -webkit-mask-image:none; mask-image:none}
 .atl-t img[src*="_shop_"], .atl-t img[src*="t_res_"]{padding:6px; box-sizing:border-box; object-fit:contain}
+/* v7.33.0 · escenas de la Campaña */
+.ban.cap{-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent); mask-image:linear-gradient(180deg,#000 86%,transparent)}
+.ban.cap.low{-webkit-mask-image:linear-gradient(180deg,#000 96%,transparent); mask-image:linear-gradient(180deg,#000 96%,transparent)}
+.capr.scn{margin:8px 0; padding:12px; border:1px solid var(--line); border-radius:10px; background-image:linear-gradient(90deg, rgba(6,11,26,.88) 25%, rgba(6,11,26,.12)), var(--cap); background-size:cover; background-position:center 40%}
+.capr.scn b, .capr.scn small, .capr.scn .tiny{text-shadow:0 1px 4px #000, 0 0 8px #000} .capr.scn small, .capr.scn .tiny{color:var(--tx2)}
+.capr.scn .btn{background-color:rgba(6,11,26,.8)}
 </style>
 </head>
 <body>
@@ -5602,7 +5608,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.32.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.35.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -10222,6 +10228,28 @@ ATL_GROUPS.push(['Bazar', 'shop', ['shop','res']]);
      ['frags','Fragmentos de Sombra','Esquirlas de lo que un día fue una sombra.'], ['bayas','Bayas Lunares','El bocado favorito de tus mascotas: las hace crecer.']].forEach(([id, n, txt]) => add('res_' + id, 'res', n, txt));
     const A = atlasInit(arguments[0] || S); if (!A.sh0) { for (const x of L) if (x.cat==='shop' || x.cat==='res') A.v[x.k] = 1; A.sh0 = 1; } // sin 38 avisos de «Nueva» de golpe
   } catch(e) {}
+  return L; }; }
+
+// ===================== v7.33.0 · Escenas de la Campaña =====================
+// Añadir aquí cada escena nueva (img/camp_<id>.webp y img/t_camp_<id>.webp). El capítulo sin escena sigue con el fondo de su región.
+for (const k of ['p0','a1c1','a1c2','a1c3','a1c4','a1c5','a2c1','a2c2','a2c3','a2c4','a2c5',
+  'a3c1','a3c2','a3c3','a3c4','a3c5','a4c1','a4c2','a4c3','a4c4','a4c5', // v7.34.0 · Actos III y IV
+  'a5c1','a5c2','a5c3','a5c4','a5c5','a6c1','a6c2','a6c3','a6c4','a6c5','ep']) PIC_KEYS.add('camp_' + k); // v7.35.0 · Actos V y VI y Epílogo (Campaña completa: 32)
+const CAP_LOW = {a2c3:1}; // escenas con lo importante abajo: casi sin fundido
+{ const _cr = capReader; capReader = function(id){ const h = _cr.apply(this, arguments); const u = picHD('camp_' + id); if (!u) return h;
+    return h.replace(/(<div class="reader[^>]*>)(?:<div class="ban[^>]*><\/div>|<span class="expic big"[^>]*>[\s\S]*?<\/span>)/, (m, a) => a + banner(u, 'rd cap' + (CAP_LOW[id] ? ' low' : ''))); };
+  const _sc = screenCampana; screenCampana = function(){ let h = _sc.apply(this, arguments);
+    for (const cap of CAMP) { const u = pic('camp_' + cap.id); if (!u || !S.camp.read[cap.id]) continue;
+      const at = h.indexOf(`data-act="campread" data-v="${cap.id}"`); const i = at < 0 ? -1 : h.lastIndexOf('<div class="capr st-read"', at); if (i < 0) continue;
+      h = h.slice(0, i) + `<div class="capr st-read scn" style="--cap:url(${u})"` + h.slice(i + '<div class="capr st-read"'.length); }
+    return h; }; }
+ATLAS_CAT.push(['camp','Campaña','spell-book']);
+ATL_GROUPS[0][2].splice(1, 0, 'camp');
+// En el Atlas solo salen las escenas de capítulos leídos; las demás, con candado y sin título, para no destripar
+{ const _al = atlasList; atlasList = function(){ const L = _al.apply(this, arguments); const s = arguments[0] || S;
+  try { const c = campInit(s); for (const cap of CAMP) { const k = 'camp_' + cap.id; if (!PIC_KEYS.has(k)) continue; const A = CAMP_ACTS.find(a => a.acto === cap.acto); const n = CAMP.filter(x => x.acto === cap.acto).indexOf(cap) + 1;
+      const where = cap.acto === 0 || cap.acto === 7 ? A.n : `Acto ${['','I','II','III','IV','V','VI'][cap.acto]} · Cap. ${n}`;
+      L.push({k, cat:'camp', n:cap.n, src:pic(k), hd:picHD(k), ok:!!c.read[cap.id], hint:where, txt:where}); } } catch(e) {}
   return L; }; }
 
 function boot(){
