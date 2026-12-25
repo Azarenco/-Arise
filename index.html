@@ -5619,7 +5619,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.38.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.40.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -8635,7 +8635,7 @@ function sastreBuy(s, key){ const x = SASTRE.find(y=>y.t+':'+y.id===key); if (!x
   s.gold -= x.p; s.saSpent = (s.saSpent||0) + x.p; if (x.t==='title') { s.titles.push('sa_'+x.id); } else { s.cos = s.cos||[]; s.cos.push(x.t+':'+x.id); } return {ok:true, x}; }
 const SA_T = {frame:'Marco', aura:'Aura', emblem:'Emblema', title:'Título'};
 function screenSastre(){ const r = curRank(S); const lk = lookOf(S);
-  let h = heroBn(HB_IMG.bazar, 'Sastre del Sistema', 'Marcos, auras, emblemas y títulos. Cada rango abre una colección nueva', 'center 45%');
+  let h = heroBn(HB_IMG.sastre, 'Sastre del Sistema', 'Marcos, auras, emblemas y títulos. Cada rango abre una colección nueva', 'center 40%');
   for (let k = 0; k <= 5; k++) { const L = SASTRE.filter(x=>x.rank===k); const open = r >= k;
     h += `<section class="win sastw ${open?'':'locked'}"><div class="wh">${ic(open?'sewing-needle':'padlock')}<h2>Colección de rango ${RANKS[k]}</h2>${open?'':`<span class="tiny">Se abre en rango ${RANKS[k]}</span>`}</div><div class="sa-grid">
       ${L.map(x=>{ const own = saOwned(S,x); const can = open && !own && S.gold >= x.p;
@@ -10298,6 +10298,40 @@ ATL_GROUPS[0][2].splice(3, 0, 'evt');
 { const _al = atlasList; atlasList = function(){ const L = _al.apply(this, arguments);
   try { const ev = evtSeen(arguments[0] || S); for (const k of Object.keys(EVENTS)) { const E = EVENTS[k], dm = E.md.split('-'); L.push({k:'evt_' + k, cat:'evt', n:E.n, src:pic('evt_' + k), hd:picHD('evt_' + k), ok:!!ev[k], hint:'Evento de ' + MON[dm[0]-1], txt:E.d}); } } catch(e) {}
   return L; }; }
+
+// ===================== v7.38.1 · Banner propio del Sastre =====================
+PIC_KEYS.add('hb_sastre');
+HB_IMG.sastre = picHD('hb_sastre');
+HB_KEY.set(HB_IMG.sastre, 'sastre'); // para que se desbloquee en el Atlas al visitarlo
+HB_N.sastre = ['Sastre del Sistema','Visita el Sastre'];
+
+// ===================== v7.39.0 y v7.40.0 · Escenas de las Grietas temáticas y especiales =====================
+// img/tema_<clave de THEMES>.webp (todas menos la Grieta Gris, que se queda con el fondo de siempre) e img/esp_<clave de SPECIALS>.webp
+for (const k of Object.keys(THEMES)) if (k !== 'gris') PIC_KEYS.add('tema_' + k);
+for (const k of Object.keys(SPECIALS)) PIC_KEYS.add('esp_' + k);
+// Si la semana tiene tema y especial, manda la especial (es más rara). Los Eventos ya ponen la suya (v7.38.0)
+function gateScene(w){ return !w || w.event ? '' : (w.special && picHD('esp_' + w.special)) || (w.theme && picHD('tema_' + w.theme)) || ''; }
+// Grietas jugadas: como los Eventos, se apuntan en S.atlas.gr porque las semanas viejas se borran
+function gateSeen(s){ const A = atlasInit(s); A.gr = A.gr || {}; const t = today();
+  for (const ws in s.weeks || {}) { const w = s.weeks[ws]; if (ws > t || w.event) continue; if (THEMES[w.theme]) A.gr[w.theme] = 1; if (SPECIALS[w.special]) A.gr['esp_' + w.special] = 1; } return A.gr; }
+{ const _go = gateOpenHTML; gateOpenHTML = function(ws){ const h = _go.apply(this, arguments), u = gateScene(S.weeks[ws]);
+    return u ? h.replace('<div class="go-th">', () => '<div class="go-th scn">' + banner(u, 'evb')) : h; }; }
+{ const _sp = screenPuerta; screenPuerta = function(){ const h = _sp.apply(this, arguments); if (GATET !== 'puerta') return h;
+    const u = gateScene(S.weeks[wstart(today())]); return u ? h.replace(`url(${HB_IMG.semanal})`, () => `url(${u})`) : h; }; }
+ATLAS_CAT.push(['gate','Grietas','magic-portal']);
+ATL_GROUPS[0][2].splice(4, 0, 'gate');
+{ const _al = atlasList; atlasList = function(){ const L = _al.apply(this, arguments);
+  try { const gr = gateSeen(arguments[0] || S);
+    const add = (key, X, ok, hint) => { if (PIC_KEYS.has(key)) L.push({k:key, cat:'gate', n:X.n, src:pic(key), hd:picHD(key), ok:!!ok, hint, txt:X.d}); };
+    for (const k of Object.keys(THEMES)) add('tema_' + k, THEMES[k], gr[k], 'Grieta temática');
+    for (const k of Object.keys(SPECIALS)) add('esp_' + k, SPECIALS[k], gr['esp_' + k], 'Grieta especial'); } catch(e) {}
+  return L; }; }
+// Estoque de la Rosa rehecho: ?v=4 para que el móvil no se quede con la imagen antigua, y encuadre nuevo
+{ const v4 = u => u ? u.replace('?v=3', '?v=4') : u, K4 = 'item_f_rosa';
+  const _p = pic; pic = function(k){ const u = _p(k); return k === K4 ? v4(u) : u; };
+  const _ph = picHD; picHD = function(k){ const u = _ph(k); return k === K4 ? v4(u) : u; };
+  const _ia = itemArt; itemArt = function(it){ const h = _ia.apply(this, arguments); return it && it.id === 'f_rosa' ? h.replace('.webp?v=3', '.webp?v=4') : h; };
+  ITEM_FIT2[K4] = [1.01, 0, 0.4]; }
 
 function boot(){
   setInterval(tickTimers, 1000);
