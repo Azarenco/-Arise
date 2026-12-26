@@ -2136,6 +2136,20 @@ body.nofit .ic.item-pic:has(img.fit){-webkit-mask-image:radial-gradient(ellipse 
 .evcal .evnow.scn{min-height:130px; margin:-12px -12px 14px; padding:12px; align-items:flex-end; align-content:flex-end; font-size:13px; color:#fff; text-shadow:0 1px 4px #000, 0 0 10px #000; background:linear-gradient(180deg, rgba(6,11,26,0) 25%, rgba(6,11,26,.9)), var(--img) center/cover}
 .evcal .evnow.scn span{flex-basis:100%}
 .go-th.scn .ban.evb{flex:none; width:100%}
+/* v7.41.0 · Presagios ilustrados */
+.presagio.pri{width:100%; box-sizing:border-box; font:inherit; color:inherit; text-align:left; cursor:pointer; border-radius:0}
+.presagio.pri > div{flex:1; min-width:0} .presagio.pri > .pr-ic{color:var(--pc)} .presagio.pri > .pr-i{flex:none; font-size:20px; line-height:1; color:var(--pc); opacity:.9}
+.presagio.pri.scn{min-height:104px; background:linear-gradient(90deg, rgba(5,8,18,.88) 0%, rgba(5,8,18,.66) 50%, rgba(5,8,18,.2) 100%), var(--img) center 38%/cover}
+.presagio.pri.scn > div span{color:#dfe6f5; text-shadow:0 1px 3px #000} .presagio.pri.scn small{color:#b9c4da} .presagio.pri.scn b{text-shadow:0 1px 5px #000}
+.presagio.pri.scn > .pr-i{align-self:flex-start; color:#fff; filter:drop-shadow(0 0 4px #000)}
+.rs-pres button{display:flex; flex-direction:column; align-items:center; gap:1px; padding:6px 4px; margin:0; min-width:0; font:inherit; color:inherit; font-size:11px; cursor:pointer; border:1px solid color-mix(in srgb, var(--pc) 45%, var(--line)); background:rgba(0,0,0,.2)}
+.rs-pres button.scn{background:linear-gradient(rgba(5,8,18,.5), rgba(5,8,18,.82)), var(--img) center 35%/cover} .rs-pres button.scn small{text-shadow:0 1px 3px #000}
+.prs{text-align:center} .prs .pr-k{display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--tx3)} .sheet .prs h3{display:block; padding:0; margin:2px 0 8px; font-size:22px; color:var(--pc)}
+.prs .pr-ef{display:inline-flex; align-items:center; gap:8px; margin:0 0 12px; padding:7px 12px; border:1px solid color-mix(in srgb, var(--pc) 50%, var(--line)); background:color-mix(in srgb, var(--pc) 14%, transparent); font-size:13.5px}
+.prs .pr-lo{margin:0 0 12px; font-size:14px; font-style:italic; line-height:1.5} .prs .pr-n{margin:0 0 12px; font-size:12px; color:var(--tx3)}
+.sheet .ban.pr-no{display:grid; place-items:center; background:radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--pc) 30%, transparent), rgba(5,7,14,.85) 72%); font-size:76px; color:var(--pc)} .sheet .ban.pr-no.lk{font-size:44px; color:var(--tx3); aspect-ratio:2/1}
+.pgal .atl-t .pg-ic{display:grid; place-items:center; width:100%; aspect-ratio:16/9; font-size:38px; color:var(--pc); background:radial-gradient(circle, color-mix(in srgb, var(--pc) 26%, transparent), transparent 75%)}
+.pgal .atl-t b{padding:6px 8px 0; font-size:13px; color:var(--pc)} .pgal .atl-t small{padding:1px 8px 7px; white-space:normal} .pgal .atl-t{border-color:color-mix(in srgb, var(--pc, #8a93a8) 35%, var(--line))}
 </style>
 </head>
 <body>
@@ -5619,7 +5633,7 @@ if (typeof itemSheet === 'function') { const _is = itemSheet; itemSheet = functi
 if (typeof armItemSheet === 'function') { const _as = armItemSheet; armItemSheet = function(id){ return _as(id) + loreBox(itemLore(id), !(S.seen||{})[id]); }; }
 
 // ===================== ARISE · INTERFAZ =====================
-let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.40.0'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
+let HOYT = 'dia', GATET = 'puerta'; const APP_VERSION = '7.41.3'; let PEND = {}; let S = null, TAB = 'hoy', VIEWDAY = null, INVF = 'todo', SHOPT = 'obj', QUEUE = [], SHOWING = false;
 const $ = (q, el=document) => el.querySelector(q);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON_VB = {"cog": "49.4 49.5 157.1 157.1", "sun": "44.4 44.4 167.2 167.2", "crown": "56.3 55.3 143.4 143.4", "cloud": "39.3 39.3 177.3 177.3", "moon": "63.4 46.2 163.5 163.5", "anvil": "47.8 49.8 160.5 160.5"};
@@ -9347,7 +9361,7 @@ let ATLC = null;
 function atlasSheet(){ const L = atlasList(S), A = atlasInit(S); const ok = L.filter(x=>x.ok).length;
   if (!ATLC) ATLC = (ATLAS_CAT.find(([c])=>L.some(x=>x.cat===c && x.ok && !A.v[x.k])) || ATLAS_CAT[0])[0];
   const list = L.filter(x=>x.cat===ATLC);
-  return `<h3>${ic('treasure-map')} Atlas del Cazador</h3><p class="small muted" style="margin:0 0 8px">Todas las ilustraciones del reino. Se desbloquean al verlas en el juego.</p>
+  return `<h3>${ic('treasure-map')} Atlas del Cazador</h3><p class="small muted" style="padding-right:52px; margin:0 0 8px">Todas las ilustraciones del reino. Se desbloquean al verlas en el juego.</p>
     <div class="spread small"><span><b>${ok}</b> / ${L.length} descubiertas</span><span>${Math.round(ok/L.length*100)} %</span></div><div class="ami-bar"><i style="width:${Math.max(2, ok/L.length*100)}%"></i></div>
     <div class="atl-chips">${ATLAS_CAT.map(([c,n])=>{ const cl = L.filter(x=>x.cat===c); const nw = cl.filter(x=>x.ok && !A.v[x.k]).length;
       return `<button class="chip ${ATLC===c?'on':''}" data-act="atlcat" data-v="${c}">${n} <small>${cl.filter(x=>x.ok).length}/${cl.length}</small>${nw?'<i class="atl-dot"></i>':''}</button>`; }).join('')}</div>
@@ -10332,6 +10346,35 @@ ATL_GROUPS[0][2].splice(4, 0, 'gate');
   const _ph = picHD; picHD = function(k){ const u = _ph(k); return k === K4 ? v4(u) : u; };
   const _ia = itemArt; itemArt = function(it){ const h = _ia.apply(this, arguments); return it && it.id === 'f_rosa' ? h.replace('.webp?v=3', '.webp?v=4') : h; };
   ITEM_FIT2[K4] = [1.01, 0, 0.4]; }
+
+// ===================== v7.41.0 · Presagios ilustrados: ficha, Observatorio, galería y Atlas =====================
+// img/pre_<id de PRESAGIOS>.webp. Los que aún no tienen escena salen con su icono; al llegar, basta con sumarlos a esta lista
+for (const k of ['lunallena','brisa','noche','estrella','aurora','alba','dorado','eclipse','forja','niebla','tranquilo','viento','marea','rocio','cosecha','sombra','furia','tierra','mente','porte','ancestral','paso','hierro','llama','tinta','rafaga','corriente','calma','mercader','mana']) PIC_KEYS.add('pre_' + k);
+presagioBanner = function(d){ const D = d || today(), P = presagio(D), u = pic('pre_' + P.id);
+  return `<button class="presagio pri ${u?'scn':''}" style="--pc:${P.c}${u?`;--img:url(${u})`:''}" data-act="presinfo" data-v="${P.id}|${D}"><span class="pr-ic">${ic(P.ic)}</span><div><small>Presagio del día</small><b>${esc(P.n)}</b><span>${esc(P.d)}</span></div><span class="pr-i" aria-hidden="true">ⓘ</span></button>`; };
+// Ficha: v = id|fecha (con fecha si viene del Tablón o de la previsión; sin ella, desde la galería)
+function presSheet(v){ const [id, d] = String(v).split('|'); const P = PRESAGIOS.find(x=>x.id===id); if (!P) return presChronSheet();
+  const n = presSeen(S)[id] || 0, u = picHD('pre_' + id), t = today();
+  const k = !d ? 'Presagio' : d === t ? 'Presagio de hoy' : `Presagio del ${dLabel(d).split(' ')[0]}`;
+  const top = !n ? `<div class="ban pr-no lk">${ic('padlock')}</div>` : u ? banner(u, 'prb') : `<div class="ban pr-no">${ic(P.ic)}</div>`;
+  return `<div class="prs" style="--pc:${P.c}">${top}<span class="pr-k">${esc(k)}</span><h3>${esc(P.n)}</h3><div class="pr-ef">${ic(P.ic)} ${esc(P.d)}</div>
+    ${n ? `<p class="pr-lo">${esc(PRES_LORE[id]||'')}</p><p class="pr-n">Ha cruzado tu cielo ${n} ${n===1?'vez':'veces'}</p>` : '<p class="pr-n">Nunca ha cruzado tu cielo. Cuando llegue su día, verás su escena y su historia.</p>'}
+    ${refLv(S,'observatorio') ? `<button class="btn wide" data-act="preschron">${ic('telescope')} Crónicas del cielo</button>` : ''}</div>`; }
+{ const _rs = refStrip; refStrip = function(id, L){ const h = _rs.apply(this, arguments); if (id !== 'observatorio' || !L) return h;
+    const seen = presSeen(S); const days = [0,1,2,3,4,5].slice(0, L+1);
+    return h.replace(/<div class="rs-pres">[\s\S]*?<\/div>/, () => `<div class="rs-pres">${days.map(k=>{ const d = addD(today(),k), P = presagio(d), u = seen[P.id] ? pic('pre_' + P.id) : '';
+      return `<button class="${u?'scn':''}" style="--pc:${P.c}${u?`;--img:url(${u})`:''}" data-act="presinfo" data-v="${P.id}|${d}">${ic(P.ic)}<b>${k?esc(dLabel(d).split(' ')[0]):'Hoy'}</b><small>${esc(P.n)}</small></button>`; }).join('')}</div>`); }; }
+presChronSheet = dxWrap(function(){ const seen = presSeen(S), n = PRESAGIOS.filter(P=>seen[P.id]).length;
+  return `<h3>${ic('telescope')} Crónicas del cielo</h3><p class="small muted" style="margin:0 0 12px; padding-right:52px">Cada presagio que ha cruzado tu cielo queda guardado aquí. Tócalo para leer su historia. ${n}/${PRESAGIOS.length} vistos.</p>
+    <div class="atl-grid pgal">${PRESAGIOS.map(P=>{ const k = seen[P.id], u = pic('pre_' + P.id);
+      return k ? `<button class="atl-t" style="--pc:${P.c}" data-act="presinfo" data-v="${P.id}">${u?`<img src="${u}" alt="" loading="lazy">`:`<span class="pg-ic">${ic(P.ic)}</span>`}<b>${esc(P.n)}</b><small>${k} ${k===1?'vez':'veces'}</small></button>`
+        : `<div class="atl-t lock"><span class="ph">${ic('padlock')}</span><small>Aún no ha cruzado tu cielo</small></div>`; }).join('')}</div>`; }, 'preschron');
+{ const _a = act; act = function(name, v, el){ if (name === 'presinfo') { openSheet(presSheet(v)); return; } return _a.apply(this, arguments); }; }
+ATLAS_CAT.push(['pre','Presagios','night-sky']);
+ATL_GROUPS[0][2].splice(5, 0, 'pre');
+{ const _al = atlasList; atlasList = function(){ const L = _al.apply(this, arguments);
+  try { const seen = presSeen(arguments[0] || S); for (const P of PRESAGIOS) { const key = 'pre_' + P.id; if (PIC_KEYS.has(key)) L.push({k:key, cat:'pre', n:P.n, src:pic(key), hd:picHD(key), ok:!!seen[P.id], hint:'Presagio', txt:P.d}); } } catch(e) {}
+  return L; }; }
 
 function boot(){
   setInterval(tickTimers, 1000);
